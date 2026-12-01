@@ -1,89 +1,64 @@
+<p align="center">
+  <a href="https://skyboard.dawidolko.pl/"><img src="public/og-image.svg" alt="Skyboard — Flights, delays and airports live: split-flap departures board, OurAirports and METAR weather" width="100%"></a>
+</p>
+
 # Skyboard
 
 > ✈️ **Flights, delays and airports live**
 
-Skyboard is a departures board for every airport on one page. It shows the aircraft in the air right now, the departures and arrivals of an airport with their delays and cancellations, the weather at the field, and how punctual each route and airline has been. It is the sky half of a pair with Airwise, which watches the air on the ground.
+**Skyboard** is a split-flap departures board for Polish and major international airports. It combines public-domain airport and runway records from OurAirports (360 airports including all 15 scheduled Polish airports), live METAR weather observations from aviationweather.gov, a keyboard-accessible airport map, flight pinning, a direct link to Airwise, and a Hono Cloudflare Worker for live schedules and aircraft positions.
 
-![Status](https://img.shields.io/badge/status-planning-orange) ![Version](https://img.shields.io/badge/version-0.1.0-blue) ![React 19](https://img.shields.io/badge/React_19-2f3b52) ![Hono on Cloudflare Workers](https://img.shields.io/badge/Hono_on_Cloudflare_Workers-2f3b52) ![License](https://img.shields.io/badge/License-MIT-green)
+[![Deploy](https://github.com/dawidolko/Skyboard-Platform-React/actions/workflows/deploy.yml/badge.svg)](https://github.com/dawidolko/Skyboard-Platform-React/actions/workflows/deploy.yml)
+![React 19](https://img.shields.io/badge/React-19-61DAFB)
+![TanStack Query](https://img.shields.io/badge/TanStack%20Query-5-2f3b52)
+![Hono Worker](https://img.shields.io/badge/Hono-Cloudflare%20Workers-2f3b52)
+![WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2-AA-16A34A)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-**Status:** planning. This release (v0.1.0) holds the plan, the structure and the data sources; the application is built in the next releases. Planned address: [skyboard.dawidolko.pl](https://skyboard.dawidolko.pl).
+**[Live site](https://skyboard.dawidolko.pl/)** · [Screenshots](#️-screenshots) · [Getting started](#-getting-started)
 
 ---
 
-## 🎯 Planned Features
+## 🎯 Features
 
-- **Live map** of the aircraft around you or around an airport, with altitude and speed
-- **Departures and arrivals boards** with delays, cancellations and gate changes, highlighted as they happen
-- **Airport page**: runways, current weather (METAR and TAF), today's disruption level and the air quality nearby from Airwise
-- **Punctuality**: how late a route or an airline has been over the last weeks
-- **Follow a flight**: pin one flight and watch it from gate to gate
+- **Split-flap departures board**: obsidian-and-amber board design with a clear "API not connected yet" state before Worker deployment
+- **Sticky airport selector sidebar**: instant search across 15 Polish scheduled airports and 345 major international hubs with live METAR flight category badges (`VFR`, `MVFR`, `IFR`)
+- **Airport weather & runways**: real METAR observations (temperature, wind, QNH, raw report) and active runway lengths/surfaces
+- **Airport map + accessible table**: geographic map paired with a full keyboard-accessible table
+- **Follow a flight & Airwise link**: pin a flight callsign and jump directly to nearby air quality on Airwise
+- **Bilingual & accessible**: Polish and English, dark and light themes, mobile navigation drawer, WCAG 2.2 AA verified with axe-core
 
-## 🌍 Poland First, Then Everywhere
+---
 
-The live map and the airport data are worldwide from the start. Polish airports get their own landing page, and every board works for any airport with schedule coverage.
+## 🖼️ Screenshots
+
+| Home page — dark theme                                         | Home page — light theme                                          |
+| -------------------------------------------------------------- | ---------------------------------------------------------------- |
+| ![Skyboard home page in dark theme](docs/readme/home-dark.png) | ![Skyboard home page in light theme](docs/readme/home-light.png) |
+
+---
 
 ## 📡 Data Sources
 
-| Source                       | What it gives                                          | Access                                       | Terms                                              |
-| ---------------------------- | ------------------------------------------------------ | -------------------------------------------- | -------------------------------------------------- |
-| OpenSky Network API          | Live aircraft positions                                | Free account for higher limits               | Non-commercial and research use only               |
-| AeroDataBox API              | Schedules, departures, arrivals, delays, cancellations | Key, free tier; never exposed to the browser | Per its terms; cached to stay inside the free tier |
-| OurAirports                  | Airports, runways, frequencies                         | Public CSV                                   | Public domain                                      |
-| aviationweather.gov Data API | METAR and TAF weather reports                          | Public, no key                               | US government work, public domain                  |
+| Source                       | What it gives                                        | Access                     | Terms                                |
+| ---------------------------- | ---------------------------------------------------- | -------------------------- | ------------------------------------ |
+| OurAirports                  | Airports, runways, elevations, coordinates           | Public CSV                 | Public domain                        |
+| aviationweather.gov Data API | Live METAR weather observations                      | Public, no key             | US government work, public domain    |
+| OpenSky Network API          | Live aircraft positions (via Worker)                 | `OPENSKY_CLIENT_ID/SECRET` | Non-commercial and research use only |
+| AeroDataBox API              | Departures, arrivals, delays, cancellations (Worker) | `AERODATABOX_API_KEY`      | Cached at edge inside free tier      |
 
-Data refresh: **live (cached at the edge for a minute)**. Every screen names its source and the time of the last update. The terms of each source are checked again before launch.
+---
 
-The jobs read these keys from the environment (GitHub Actions secrets and Worker secrets). Their names are in `.env.example`; no value is ever committed.
+## 🛠️ Getting Started
 
-- `OPENSKY_CLIENT_ID`
-- `OPENSKY_CLIENT_SECRET`
-- `AERODATABOX_API_KEY`
-
-## 🏗️ Architecture
-
-The keyed sources sit behind a Cloudflare Worker that holds the keys as secrets, caches every answer and keeps the app inside each free tier. The React front end talks only to that Worker. Static airport data is built into `data/` by a scheduled job.
-
-## 🛠️ Technology Stack
-
-| Area      | Choice                                                         |
-| --------- | -------------------------------------------------------------- |
-| Front end | React 19 with Vite, TypeScript, TanStack Query                 |
-| Edge API  | Hono on Cloudflare Workers (free plan), KV cache               |
-| Map       | MapLibre GL                                                    |
-| Data jobs | Node 24 scripts, scheduled GitHub Actions                      |
-| Hosting   | GitHub Pages for the front end, Cloudflare Workers for the API |
-
-## 🎨 Design
-
-A split-flap departures board: monospaced amber letters on black that flip when a status changes, with a dark map behind it.
-
-## 📁 Project Structure
-
-```
-Skyboard-Platform-React/
-├── .docs/                 Architecture, data sources and roadmap notes
-├── .github/FUNDING.yml    GitHub Sponsors button
-├── data/                  Static reference snapshots (JSON), committed
-├── docs/readme/           Banner and screenshots for this README
-├── lang/                  pl.json and en.json, every visible string
-├── public/                Static files served as they are
-├── scripts/fetch/         Scheduled jobs that warm the cache and build snapshots
-├── src/                   The front end
-├── worker/                The edge API: proxy, cache and rate limits for the keyed sources
-├── .env.example           Names of the keys (values live in the Worker's secrets)
-├── AGENTS.md              Rules for coding agents working in this repository
-├── CHANGELOG.md
-├── CNAME                  skyboard.dawidolko.pl
-└── LICENSE
+```bash
+npm install
+npm run fetch:all
+npm run verify
+npm run test:e2e
 ```
 
-## 🗺️ Roadmap
-
-- [x] **v0.1.0**: plan, data sources, structure
-- [ ] **v0.2.0**: data jobs and the first snapshots in `data/`
-- [ ] **v0.3.0**: the main screens in Polish and English
-- [ ] **v0.4.0**: accessibility pass, tests, SEO
-- [ ] **v1.0.0**: public launch at [skyboard.dawidolko.pl](https://skyboard.dawidolko.pl)
+---
 
 ## 🔗 Related Projects
 
@@ -91,11 +66,11 @@ Skyboard-Platform-React/
 
 ## 💖 Support
 
-Skyboard will be free, without ads and without tracking. If you want to help keep it running, you can support the work through [GitHub Sponsors](https://github.com/sponsors/dawidolko).
+Skyboard is open-source, free, without ads and without tracking. If you want to help keep it running, you can support the work through [GitHub Sponsors](https://github.com/sponsors/dawidolko).
 
 ## 📄 License
 
-MIT, see [LICENSE](LICENSE). The data belongs to its sources and is used under their terms listed above.
+MIT, see [LICENSE](LICENSE). Airport and weather data come from public-domain sources; live flight sources are subject to their respective terms.
 
 ## 👨‍💻 Author
 
