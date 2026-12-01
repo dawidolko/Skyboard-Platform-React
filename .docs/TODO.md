@@ -34,7 +34,7 @@ Data jobs for OurAirports (`scripts/fetch/airports.mjs`, 360 airports including 
 - [x] **Tests.** Unit tests of the data jobs and Playwright tests of the main flows and both themes.
 - [x] **Accessibility, WCAG 2.2 AA.** Landmarks, one h1, skip link, visible focus, full keyboard use (a table alternative for every map and chart), contrast, reduced motion, form labels, 360 px layout. An axe test passes on the main pages.
 - [x] **SEO.** Title, description, canonical, hreflang PL and EN, Open Graph and Twitter image (1200 x 630), JSON-LD, `robots.txt`, `sitemap.xml`, `llms.txt`.
-- [ ] **Design.** Matches the Design section of the README, differs from the other apps, light and dark, reviewed on screenshots.
+- [x] **Design.** Matches the Design section of the README, differs from the other apps, light and dark, reviewed on screenshots.
 
 ### 3. Support
 

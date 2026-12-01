@@ -168,7 +168,7 @@ a:hover {
   flex-wrap: wrap;
 }
 
-.mobile-menu-btn {
+.btn-secondary.mobile-menu-btn {
   display: none;
 }
 
@@ -529,7 +529,7 @@ tr:last-child td {
   .desktop-nav {
     display: none;
   }
-  .mobile-menu-btn {
+  .btn-secondary.mobile-menu-btn {
     display: inline-flex;
   }
 }
