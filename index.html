@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pl" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skyboard — Loty, opóźnienia i lotniska na żywo</title>
+    <meta
+      name="description"
+      content="Tablica odlotów i przylotów, pogoda lotniskowa METAR (aviationweather.gov), pasy startowe (OurAirports) i mapa lotów."
+    />
+    <link rel="canonical" href="https://skyboard.dawidolko.pl/" />
+    <link rel="alternate" hreflang="pl" href="https://skyboard.dawidolko.pl/?lang=pl" />
+    <link rel="alternate" hreflang="en" href="https://skyboard.dawidolko.pl/?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://skyboard.dawidolko.pl/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Skyboard" />
+    <meta property="og:title" content="Skyboard — Flights, delays and airports live" />
+    <meta
+      property="og:description"
+      content="Split-flap departures board, real METAR weather and airport reference data."
+    />
+    <meta property="og:url" content="https://skyboard.dawidolko.pl/" />
+    <meta property="og:image" content="https://skyboard.dawidolko.pl/og-image.svg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Skyboard — Flights, delays and airports live" />
+    <meta
+      name="twitter:description"
+      content="Split-flap departures board, real METAR weather and airport reference data."
+    />
+    <meta name="twitter:image" content="https://skyboard.dawidolko.pl/og-image.svg" />
+    <link rel="stylesheet" href="/a11y/a11y-panel.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Skyboard",
+        "url": "https://skyboard.dawidolko.pl/",
+        "applicationCategory": "TravelApplication",
+        "operatingSystem": "Web",
+        "inLanguage": ["pl", "en"],
+        "author": {
+          "@type": "Person",
+          "name": "Dawid Olko",
+          "url": "https://dawidolko.pl"
+        }
+      }
+    </script>
+    <script>
+      (function () {
+        var saved = localStorage.getItem('skyboard-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script defer src="/a11y/a11y-panel.js"></script>
+  </body>
+</html>

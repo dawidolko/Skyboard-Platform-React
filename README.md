@@ -24,12 +24,12 @@ The live map and the airport data are worldwide from the start. Polish airports 
 
 ## 📡 Data Sources
 
-| Source | What it gives | Access | Terms |
-| ------ | ------------- | ------ | ----- |
-| OpenSky Network API | Live aircraft positions | Free account for higher limits | Non-commercial and research use only |
-| AeroDataBox API | Schedules, departures, arrivals, delays, cancellations | Key, free tier; never exposed to the browser | Per its terms; cached to stay inside the free tier |
-| OurAirports | Airports, runways, frequencies | Public CSV | Public domain |
-| aviationweather.gov Data API | METAR and TAF weather reports | Public, no key | US government work, public domain |
+| Source                       | What it gives                                          | Access                                       | Terms                                              |
+| ---------------------------- | ------------------------------------------------------ | -------------------------------------------- | -------------------------------------------------- |
+| OpenSky Network API          | Live aircraft positions                                | Free account for higher limits               | Non-commercial and research use only               |
+| AeroDataBox API              | Schedules, departures, arrivals, delays, cancellations | Key, free tier; never exposed to the browser | Per its terms; cached to stay inside the free tier |
+| OurAirports                  | Airports, runways, frequencies                         | Public CSV                                   | Public domain                                      |
+| aviationweather.gov Data API | METAR and TAF weather reports                          | Public, no key                               | US government work, public domain                  |
 
 Data refresh: **live (cached at the edge for a minute)**. Every screen names its source and the time of the last update. The terms of each source are checked again before launch.
 
@@ -45,13 +45,13 @@ The keyed sources sit behind a Cloudflare Worker that holds the keys as secrets,
 
 ## 🛠️ Technology Stack
 
-| Area | Choice |
-| ---- | ------ |
-| Front end | React 19 with Vite, TypeScript, TanStack Query |
-| Edge API | Hono on Cloudflare Workers (free plan), KV cache |
-| Map | MapLibre GL |
-| Data jobs | Node 24 scripts, scheduled GitHub Actions |
-| Hosting | GitHub Pages for the front end, Cloudflare Workers for the API |
+| Area      | Choice                                                         |
+| --------- | -------------------------------------------------------------- |
+| Front end | React 19 with Vite, TypeScript, TanStack Query                 |
+| Edge API  | Hono on Cloudflare Workers (free plan), KV cache               |
+| Map       | MapLibre GL                                                    |
+| Data jobs | Node 24 scripts, scheduled GitHub Actions                      |
+| Hosting   | GitHub Pages for the front end, Cloudflare Workers for the API |
 
 ## 🎨 Design
 

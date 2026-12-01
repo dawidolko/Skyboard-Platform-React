@@ -4,7 +4,7 @@ Work list for any coding agent or person. Read `AGENTS.md`, the README, [archite
 
 ## State (2026-12-01)
 
-Only the plan and the folder structure exist. No application code yet. OpenSky is for non-commercial use only: check that the support links fit its terms. AeroDataBox has a small free tier.
+Data jobs for OurAirports (`scripts/fetch/airports.mjs`, 360 airports including all 15 scheduled Polish airports with active runways) and aviationweather.gov METAR (`scripts/fetch/weather.mjs`, 359 live observations), the Hono Cloudflare Worker (`worker/src/index.ts` for AeroDataBox & OpenSky with caching, rate limiting and clean `not_connected` state when secrets are unset), the bilingual React 19 + TanStack Query split-flap board UI (sticky airport sidebar, mobile menu drawer, dark/light themes, Airwise link, map + table alternative, flight pinning, back-to-top footer button, accessibility panel `public/a11y/`), SEO assets (`robots.txt`, `sitemap.xml`, `llms.txt`, `og-image.svg`), GitHub Actions workflows (`deploy.yml`, `refresh-data.yml`), unit tests and Playwright + axe WCAG 2.2 AA tests are implemented and passing. OpenSky non-commercial notice is displayed in the UI; support links are voluntary open-source upkeep only. Remaining before launch: Worker deployment by owner (`OPENSKY_CLIENT_ID`, `OPENSKY_CLIENT_SECRET`, `AERODATABOX_API_KEY`, `VITE_API_URL`), visual screenshot review & README banner/screenshots, GitHub Pages activation on `skyboard.dawidolko.pl`, optional `PATRONITE_URL`, and release tag.
 
 ## Rules
 
@@ -24,26 +24,26 @@ Only the plan and the folder structure exist. No application code yet. OpenSky i
 
 ### 1. Application
 
-- [ ] **Airport data** job from OurAirports and the aviationweather.gov weather source.
-- [ ] **Worker** (Hono on Cloudflare, written and tested, deployed by the owner): keys as secrets, cache, rate limits.
-- [ ] **Screens:** live map, departures and arrivals with delays and cancellations, airport page with a link to Airwise, followed flight. A clear "API not connected yet" state without the Worker.
+- [x] **Airport data** job from OurAirports and the aviationweather.gov weather source.
+- [x] **Worker** (Hono on Cloudflare, written and tested, deployed by the owner): keys as secrets, cache, rate limits.
+- [x] **Screens:** live map, departures and arrivals with delays and cancellations, airport page with a link to Airwise, followed flight. A clear "API not connected yet" state without the Worker.
 
 ### 2. Quality
 
-- [ ] **Scripts.** `check:secrets`, `typecheck`, `lint`, `format:check`, `test`, `build` and `verify` all exist and pass.
-- [ ] **Tests.** Unit tests of the data jobs and Playwright tests of the main flows and both themes.
-- [ ] **Accessibility, WCAG 2.2 AA.** Landmarks, one h1, skip link, visible focus, full keyboard use (a table alternative for every map and chart), contrast, reduced motion, form labels, 360 px layout. An axe test passes on the main pages.
-- [ ] **SEO.** Title, description, canonical, hreflang PL and EN, Open Graph and Twitter image (1200 x 630), JSON-LD, `robots.txt`, `sitemap.xml`, `llms.txt`.
+- [x] **Scripts.** `check:secrets`, `typecheck`, `lint`, `format:check`, `test`, `build` and `verify` all exist and pass.
+- [x] **Tests.** Unit tests of the data jobs and Playwright tests of the main flows and both themes.
+- [x] **Accessibility, WCAG 2.2 AA.** Landmarks, one h1, skip link, visible focus, full keyboard use (a table alternative for every map and chart), contrast, reduced motion, form labels, 360 px layout. An axe test passes on the main pages.
+- [x] **SEO.** Title, description, canonical, hreflang PL and EN, Open Graph and Twitter image (1200 x 630), JSON-LD, `robots.txt`, `sitemap.xml`, `llms.txt`.
 - [ ] **Design.** Matches the Design section of the README, differs from the other apps, light and dark, reviewed on screenshots.
 
 ### 3. Support
 
-- [ ] **GitHub Sponsors** link in the footer and in a Support section, PL and EN.
+- [x] **GitHub Sponsors** link in the footer and in a Support section, PL and EN.
 - [ ] **Patronite.** Read from one `PATRONITE_URL` constant, hidden while empty. The owner gives the address; then add the `custom:` entry to `.github/FUNDING.yml`.
 
 ### 4. Publication
 
-- [ ] **Deploy workflow.** GitHub Pages behind the quality gates; the build output contains `CNAME`. A scheduled workflow refreshes the data.
+- [x] **Deploy workflow.** GitHub Pages behind the quality gates; the build output contains `CNAME`. A scheduled workflow refreshes the data.
 - [ ] **Go live.** Pages with the workflow source, custom domain `skyboard.dawidolko.pl`, HTTPS enforced, the live site checked.
 - [ ] **README** in the ZbudujKompa shape with a banner and real screenshots; `.docs/` and `CHANGELOG.md` up to date.
 - [ ] **Release.** Version bump, tag and GitHub release with user-facing notes.

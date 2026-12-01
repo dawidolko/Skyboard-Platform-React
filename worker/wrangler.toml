@@ -1,0 +1,6 @@
+name = "skyboard-api"
+main = "src/index.ts"
+compatibility_date = "2025-03-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://skyboard.dawidolko.pl"

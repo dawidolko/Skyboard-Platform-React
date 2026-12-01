@@ -1,0 +1,8 @@
+# Skyboard
+
+> Live split-flap departures board, airport weather (METAR from aviationweather.gov) and runway data (OurAirports) for Polish and major international airports.
+
+## Main Address
+- https://skyboard.dawidolko.pl/
+- Polish: https://skyboard.dawidolko.pl/?lang=pl
+- English: https://skyboard.dawidolko.pl/?lang=en
