@@ -4,7 +4,7 @@ Work list for any coding agent or person. Read `AGENTS.md`, the README, [archite
 
 ## State (2026-12-01)
 
-Data jobs for OurAirports (`scripts/fetch/airports.mjs`, 360 airports including all 15 scheduled Polish airports with active runways) and aviationweather.gov METAR (`scripts/fetch/weather.mjs`, 359 live observations), the Hono Cloudflare Worker (`worker/src/index.ts` for AeroDataBox & OpenSky with caching, rate limiting and clean `not_connected` state when secrets are unset), the bilingual React 19 + TanStack Query split-flap board UI (sticky airport sidebar, mobile menu drawer, dark/light themes, Airwise link, map + table alternative, flight pinning, back-to-top footer button, accessibility panel `public/a11y/`), SEO assets (`robots.txt`, `sitemap.xml`, `llms.txt`, `og-image.svg`), GitHub Actions workflows (`deploy.yml`, `refresh-data.yml`), unit tests and Playwright + axe WCAG 2.2 AA tests are implemented and passing. OpenSky non-commercial notice is displayed in the UI; support links are voluntary open-source upkeep only. Remaining before launch: Worker deployment by owner (`OPENSKY_CLIENT_ID`, `OPENSKY_CLIENT_SECRET`, `AERODATABOX_API_KEY`, `VITE_API_URL`), visual screenshot review & README banner/screenshots, GitHub Pages activation on `skyboard.dawidolko.pl`, optional `PATRONITE_URL`, and release tag.
+Data jobs for OurAirports (`scripts/fetch/airports.mjs`, 360 airports including all 15 scheduled Polish airports with active runways) and aviationweather.gov METAR (`scripts/fetch/weather.mjs`, 359 live observations), the Hono Cloudflare Worker (`worker/src/index.ts` for AeroDataBox & OpenSky with caching, rate limiting and clean `not_connected` state when secrets are unset), the bilingual React 19 + TanStack Query split-flap board UI (sticky airport sidebar, mobile menu drawer, dark/light themes, Airwise link, map + table alternative, flight pinning, back-to-top footer button, accessibility panel `public/a11y/`), SEO assets (`robots.txt`, `sitemap.xml`, `llms.txt`, `og-image.svg`), README banner and screenshots, GitHub Actions workflows (`deploy.yml`, `refresh-data.yml`), unit tests and Playwright + axe WCAG 2.2 AA tests are implemented and passing. OpenSky non-commercial notice is displayed in the UI; support links are voluntary open-source upkeep only. Live on `https://skyboard.dawidolko.pl` via GitHub Pages with HTTPS enforced. Remaining: Worker deployment by owner (`OPENSKY_CLIENT_ID`, `OPENSKY_CLIENT_SECRET`, `AERODATABOX_API_KEY`, `VITE_API_URL`), optional `PATRONITE_URL`, and `v0.2.0` release tag.
 
 ## Rules
 
@@ -44,6 +44,6 @@ Data jobs for OurAirports (`scripts/fetch/airports.mjs`, 360 airports including 
 ### 4. Publication
 
 - [x] **Deploy workflow.** GitHub Pages behind the quality gates; the build output contains `CNAME`. A scheduled workflow refreshes the data.
-- [ ] **Go live.** Pages with the workflow source, custom domain `skyboard.dawidolko.pl`, HTTPS enforced, the live site checked.
+- [x] **Go live.** Pages with the workflow source, custom domain `skyboard.dawidolko.pl`, HTTPS enforced, the live site checked.
 - [x] **README** in the ZbudujKompa shape with a banner and real screenshots; `.docs/` and `CHANGELOG.md` up to date.
 - [ ] **Release.** Version bump, tag and GitHub release with user-facing notes.
