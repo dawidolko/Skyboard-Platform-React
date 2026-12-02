@@ -30,7 +30,7 @@ try {
       preset,
       url,
       JSON.stringify(scores),
-      `LCP ${lhr.audits['largest-contentful-paint'].displayValue}`,
+      `LCP ${lhr.audits['largest-contentful-paint'].displayValue} CLS ${lhr.audits['cumulative-layout-shift'].displayValue} TBT ${lhr.audits['total-blocking-time'].displayValue}`,
     );
   }
 } finally {
