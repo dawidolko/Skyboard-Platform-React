@@ -40,11 +40,17 @@ export function FlapBoard() {
               <th scope="row">
                 <Link href={buildPath(locale, 'airport', row.icao)} className="flap-link">
                   <Flap text={row.iata} index={index} />
-                  <span className="flap-city">{row.city}</span>
+                  <span className="flap-city">
+                    {locale === 'pl' ? (row.cityPl ?? row.city) : row.city}
+                  </span>
                 </Link>
               </th>
               <td>{row.tempC !== null ? `${row.tempC}°C` : '—'}</td>
-              <td>{row.windKt !== null ? `${row.windDir ?? 'VRB'}° ${row.windKt} kt` : '—'}</td>
+              <td>
+                {row.windKt !== null
+                  ? `${row.windDir !== null ? `${row.windDir}°` : t(locale, 'weather.variable')} ${row.windKt} kt`
+                  : '—'}
+              </td>
               <td>
                 <Pill category={row.flightCategory} />
               </td>

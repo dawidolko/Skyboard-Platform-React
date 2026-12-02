@@ -1,5 +1,5 @@
 /*
- * ESLint flat configuration for Skyboard React 19 frontend, Hono Worker and data jobs.
+ * ESLint flat configuration for Skyboard React 19 frontend and data jobs.
  */
 import js from '@eslint/js';
 import globals from 'globals';

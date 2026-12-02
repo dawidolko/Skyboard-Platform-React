@@ -1,0 +1,1557 @@
+{
+  "source": "Wikidata",
+  "sourceUrl": "https://www.wikidata.org/",
+  "licence": "CC0 1.0",
+  "updatedAt": "2026-12-02T18:19:16.265Z",
+  "count": 387,
+  "airports": {
+    "BIAR": {
+      "name": "Port lotniczy Akureyri",
+      "city": "Akureyri"
+    },
+    "BIKF": {
+      "name": "Port lotniczy Keflavík",
+      "city": "Keflavík"
+    },
+    "BKPR": {
+      "name": "Port lotniczy Prisztina",
+      "city": "Prisztina"
+    },
+    "EBBR": {
+      "name": "Port lotniczy Bruksela",
+      "city": "Bruksela"
+    },
+    "EBCI": {
+      "name": "Port lotniczy Bruksela-Charleroi",
+      "city": "Charleroi"
+    },
+    "EBOS": {
+      "name": "Port lotniczy Ostenda-Brugia",
+      "city": "Brugia"
+    },
+    "EDDB": {
+      "name": "Port lotniczy Berlin-Brandenburg",
+      "city": "Berlin"
+    },
+    "EDDC": {
+      "name": "Port lotniczy Drezno",
+      "city": "Drezno"
+    },
+    "EDDE": {
+      "name": "Port lotniczy Erfurt-Weimar",
+      "city": "Erfurt"
+    },
+    "EDDF": {
+      "name": "Port lotniczy Frankfurt",
+      "city": "Frankfurt nad Menem"
+    },
+    "EDDG": {
+      "name": "Port lotniczy Münster/Osnabrück",
+      "city": "Münster"
+    },
+    "EDDH": {
+      "name": "Port lotniczy Hamburg-Fuhlsbüttel",
+      "city": "Hamburg"
+    },
+    "EDDK": {
+      "name": "Port lotniczy Kolonia/Bonn",
+      "city": "Kolonia"
+    },
+    "EDDL": {
+      "name": "Port lotniczy Düsseldorf",
+      "city": "Düsseldorf"
+    },
+    "EDDM": {
+      "name": "Port lotniczy Monachium",
+      "city": "Monachium"
+    },
+    "EDDN": {
+      "name": "Port lotniczy Norymberga",
+      "city": "Norymberga"
+    },
+    "EDDP": {
+      "name": "Port lotniczy Lipsk/Halle",
+      "city": "Lipsk"
+    },
+    "EDDS": {
+      "name": "Port lotniczy Stuttgart",
+      "city": "Stuttgart"
+    },
+    "EDDV": {
+      "name": "Port lotniczy Hanower",
+      "city": "Hanower"
+    },
+    "EDDW": {
+      "name": "Port lotniczy Brema",
+      "city": "Brema"
+    },
+    "EDFH": {
+      "name": "Port lotniczy Frankfurt-Hahn",
+      "city": "Nadrenia-Palatynat"
+    },
+    "EDJA": {
+      "name": "Port lotniczy Memmingen",
+      "city": "Memmingen"
+    },
+    "EDLP": {
+      "name": "Port lotniczy Paderborn/Lippstadt",
+      "city": "Paderborn"
+    },
+    "EDLV": {
+      "name": "Port lotniczy Niederrhein",
+      "city": "Kreis Kleve"
+    },
+    "EDLW": {
+      "name": "Port lotniczy Dortmund",
+      "city": "Dortmund"
+    },
+    "EDNY": {
+      "name": "Port lotniczy Friedrichshafen",
+      "city": "Friedrichshafen"
+    },
+    "EDSB": {
+      "name": "Port lotniczy Karlsruhe/Baden-Baden",
+      "city": "Karlsruhe"
+    },
+    "EDVK": {
+      "name": "Port lotniczy Kassel-Calden",
+      "city": "Kassel"
+    },
+    "EETN": {
+      "name": "Port lotniczy Tallinn",
+      "city": "Tallinn"
+    },
+    "EFHK": {
+      "name": "Port lotniczy Helsinki-Vantaa",
+      "city": "Helsinki"
+    },
+    "EFIV": {
+      "name": "Port lotniczy Ivalo",
+      "city": "Ivalo"
+    },
+    "EFKT": {
+      "name": "Port lotniczy Kittilä",
+      "city": "Kittilä"
+    },
+    "EFKU": {
+      "name": "Port lotniczy Kuopio",
+      "city": "Kuopio"
+    },
+    "EFLP": {
+      "name": "Port lotniczy Lappeenranta",
+      "city": "Lappeenranta"
+    },
+    "EFOU": {
+      "name": "Port lotniczy Oulu",
+      "city": "Oulu"
+    },
+    "EFRO": {
+      "name": "Port lotniczy Rovaniemi",
+      "city": "Rovaniemi"
+    },
+    "EFTP": {
+      "name": "Port lotniczy Tampere-Pirkkala",
+      "city": "Tampere"
+    },
+    "EFTU": {
+      "name": "Port lotniczy Turku",
+      "city": "Turku"
+    },
+    "EFVA": {
+      "name": "Port lotniczy Vaasa",
+      "city": "Vaasa"
+    },
+    "EGAA": {
+      "name": "Port lotniczy Belfast-International",
+      "city": "Belfast"
+    },
+    "EGBB": {
+      "name": "Port lotniczy Birmingham",
+      "city": "Birmingham"
+    },
+    "EGCC": {
+      "name": "Port lotniczy Manchester",
+      "city": "Manchester"
+    },
+    "EGFF": {
+      "name": "Port lotniczy Cardiff",
+      "city": "Walia"
+    },
+    "EGGD": {
+      "name": "Port lotniczy Bristol",
+      "city": "Bristol"
+    },
+    "EGGP": {
+      "name": "Port lotniczy Liverpool-John Lennon",
+      "city": "Liverpool"
+    },
+    "EGGW": {
+      "name": "Port lotniczy Londyn-Luton",
+      "city": "Londyn"
+    },
+    "EGKK": {
+      "name": "Port lotniczy Londyn-Gatwick",
+      "city": "Londyn"
+    },
+    "EGLL": {
+      "name": "Port lotniczy Londyn-Heathrow",
+      "city": "Londyn"
+    },
+    "EGNM": {
+      "name": "Port lotniczy Leeds/Bradford",
+      "city": "Leeds"
+    },
+    "EGNS": {
+      "name": "Lotnisko Ronaldsway",
+      "city": "Wyspa Man"
+    },
+    "EGNT": {
+      "name": "Port lotniczy Newcastle",
+      "city": "Tyne and Wear"
+    },
+    "EGNX": {
+      "name": "Port lotniczy East Midlands",
+      "city": "Nottingham"
+    },
+    "EGPD": {
+      "name": "Port lotniczy Aberdeen",
+      "city": "Aberdeen"
+    },
+    "EGPF": {
+      "name": "Port lotniczy Glasgow",
+      "city": "Glasgow"
+    },
+    "EGPH": {
+      "name": "Port lotniczy Edynburg",
+      "city": "Edynburg"
+    },
+    "EGPK": {
+      "name": "Port lotniczy Glasgow-Prestwick",
+      "city": "Glasgow"
+    },
+    "EGSS": {
+      "name": "Port lotniczy Londyn-Stansted",
+      "city": "Londyn"
+    },
+    "EHAM": {
+      "name": "Port lotniczy Amsterdam-Schiphol",
+      "city": "Amsterdam"
+    },
+    "EHBK": {
+      "name": "Port lotniczy Maastricht Aachen",
+      "city": "Maastricht"
+    },
+    "EHEH": {
+      "name": "Port lotniczy Eindhoven",
+      "city": "Eindhoven"
+    },
+    "EHGG": {
+      "name": "Port lotniczy Groningen-Eelde",
+      "city": "Groningen"
+    },
+    "EHRD": {
+      "name": "Port lotniczy Rotterdam",
+      "city": "Rotterdam"
+    },
+    "EICK": {
+      "name": "Port lotniczy Cork",
+      "city": "Cork"
+    },
+    "EIDW": {
+      "name": "Port lotniczy Dublin",
+      "city": "Dublin"
+    },
+    "EIKN": {
+      "name": "Port lotniczy Knock",
+      "city": "zegar"
+    },
+    "EINN": {
+      "name": "Port lotniczy Shannon",
+      "city": "Limerick"
+    },
+    "EKAH": {
+      "name": "Port lotniczy Aarhus",
+      "city": "Aarhus"
+    },
+    "EKBI": {
+      "name": "Port lotniczy Billund",
+      "city": "Billund"
+    },
+    "EKCH": {
+      "name": "Port lotniczy Kopenhaga-Kastrup",
+      "city": "Kopenhaga"
+    },
+    "EKOD": {
+      "name": "Port lotniczy Odense",
+      "city": "Odense"
+    },
+    "EKVG": {
+      "name": "Port lotniczy Vágar",
+      "city": "Vágar"
+    },
+    "EKYT": {
+      "name": "Port lotniczy Aalborg",
+      "city": null
+    },
+    "ELLX": {
+      "name": "Port lotniczy Luksemburg",
+      "city": "Luksemburg"
+    },
+    "ENAL": {
+      "name": "Port lotniczy Ålesund",
+      "city": "Ålesund"
+    },
+    "ENBO": {
+      "name": "Port lotniczy Bodø",
+      "city": "Bodø"
+    },
+    "ENBR": {
+      "name": "Port lotniczy Bergen-Flesland",
+      "city": "Bergen"
+    },
+    "ENCN": {
+      "name": "Port lotniczy Kristiansand",
+      "city": "Kristiansand"
+    },
+    "ENEV": {
+      "name": "Port lotniczy Harstad/Narwik",
+      "city": "Harstad"
+    },
+    "ENGM": {
+      "name": "Port lotniczy Oslo-Gardermoen",
+      "city": "Østlandet"
+    },
+    "ENTC": {
+      "name": "Port lotniczy Tromsø",
+      "city": "Tromsø"
+    },
+    "ENTO": {
+      "name": "Port lotniczy Sandefjord-Torp",
+      "city": "Sandefjord"
+    },
+    "ENVA": {
+      "name": "Port lotniczy Trondheim-Værnes",
+      "city": "Trondheim"
+    },
+    "ENZV": {
+      "name": "Port lotniczy Stavanger",
+      "city": "Stavanger"
+    },
+    "EPBY": {
+      "name": "Port Lotniczy Bydgoszcz",
+      "city": "Bydgoszcz"
+    },
+    "EPGD": {
+      "name": "Port lotniczy Gdańsk im. Lecha Wałęsy",
+      "city": "Gdańsk"
+    },
+    "EPKK": {
+      "name": "Port lotniczy Kraków-Balice",
+      "city": "Kraków"
+    },
+    "EPKT": {
+      "name": "Międzynarodowy Port Lotniczy Katowice w Pyrzowicach",
+      "city": "Katowice"
+    },
+    "EPLB": {
+      "name": "Port lotniczy Lublin",
+      "city": "Lublin"
+    },
+    "EPLL": {
+      "name": "Port lotniczy Łódź-Lublinek",
+      "city": "Łódź"
+    },
+    "EPMO": {
+      "name": "Port lotniczy Modlin",
+      "city": "Nowy Dwór Mazowiecki"
+    },
+    "EPPO": {
+      "name": "Port lotniczy Poznań-Ławica",
+      "city": "Poznań"
+    },
+    "EPRA": {
+      "name": "Port lotniczy Warszawa-Radom",
+      "city": "Radom"
+    },
+    "EPRZ": {
+      "name": "Port lotniczy Rzeszów-Jasionka",
+      "city": "Jasionka"
+    },
+    "EPSC": {
+      "name": "Port lotniczy Szczecin-Goleniów",
+      "city": "Szczecin"
+    },
+    "EPSY": {
+      "name": "Port lotniczy Mazury",
+      "city": "Szymany"
+    },
+    "EPWA": {
+      "name": "Lotnisko Chopina w Warszawie",
+      "city": "Warszawa"
+    },
+    "EPWR": {
+      "name": "Port lotniczy Wrocław-Strachowice",
+      "city": "Wrocław"
+    },
+    "EPZG": {
+      "name": "Port lotniczy Zielona Góra-Babimost",
+      "city": "Nowe Kramsko"
+    },
+    "ESGG": {
+      "name": "Port lotniczy Göteborg-Landvetter",
+      "city": "Göteborg"
+    },
+    "ESKN": {
+      "name": "Port lotniczy Sztokholm-Skavsta",
+      "city": "Sztokholm"
+    },
+    "ESKS": {
+      "name": null,
+      "city": "Trysil"
+    },
+    "ESMS": {
+      "name": "Port lotniczy Malmö-Sturup",
+      "city": "Malmö"
+    },
+    "ESNQ": {
+      "name": "Port lotniczy Kiruna",
+      "city": "Kiruna"
+    },
+    "ESNU": {
+      "name": "Port lotniczy Umeå",
+      "city": "Umeå"
+    },
+    "ESOW": {
+      "name": "Port lotniczy Västerås",
+      "city": "Sztokholm"
+    },
+    "ESPA": {
+      "name": "Port lotniczy Luleå",
+      "city": "Luleå"
+    },
+    "ESSA": {
+      "name": "Port lotniczy Sztokholm-Arlanda",
+      "city": "Sztokholm"
+    },
+    "ESSL": {
+      "name": "Port lotniczy Linköping City",
+      "city": "Linköping"
+    },
+    "ESSV": {
+      "name": "Port lotniczy Visby",
+      "city": "Visby"
+    },
+    "EVRA": {
+      "name": "Port lotniczy Ryga",
+      "city": "Ryga"
+    },
+    "EYKA": {
+      "name": "Port lotniczy Kowno",
+      "city": "Kowno"
+    },
+    "EYPA": {
+      "name": "Port lotniczy Połąga",
+      "city": "Połąga"
+    },
+    "EYVI": {
+      "name": "Port lotniczy Wilno",
+      "city": "Wilno"
+    },
+    "KABQ": {
+      "name": "Port lotniczy Albuquerque",
+      "city": "Albuquerque"
+    },
+    "KALB": {
+      "name": "Port lotniczy Albany",
+      "city": "Albany"
+    },
+    "KATL": {
+      "name": "Port lotniczy Atlanta - Hartsfield-Jackson",
+      "city": "Atlanta"
+    },
+    "KAUS": {
+      "name": "Port lotniczy Austin-Bergstrom",
+      "city": "Austin"
+    },
+    "KBDL": {
+      "name": "Port lotniczy Bradley",
+      "city": "Hartford"
+    },
+    "KBHM": {
+      "name": "Port lotniczy Birmingham-Shuttlesworth",
+      "city": "Birmingham"
+    },
+    "KBNA": {
+      "name": null,
+      "city": "Nashville"
+    },
+    "KBOI": {
+      "name": "Port lotniczy Boise",
+      "city": "Boise"
+    },
+    "KBOS": {
+      "name": "Port lotniczy Boston",
+      "city": "Boston"
+    },
+    "KBUF": {
+      "name": "Port lotniczy Buffalo Niagara",
+      "city": "Buffalo"
+    },
+    "KBUR": {
+      "name": "Port lotniczy Hollywood Burbank",
+      "city": "Burbank"
+    },
+    "KBWI": {
+      "name": "Port lotniczy Baltimore/Waszyngton",
+      "city": "Baltimore"
+    },
+    "KCHS": {
+      "name": "Port lotniczy Charleston",
+      "city": "Charleston"
+    },
+    "KCLE": {
+      "name": "Port lotniczy Cleveland-Hopkins",
+      "city": "Cleveland"
+    },
+    "KCLT": {
+      "name": "Port lotniczy Charlotte",
+      "city": "Charlotte"
+    },
+    "KCMH": {
+      "name": "Port lotniczy John Glenn Columbus",
+      "city": "Columbus"
+    },
+    "KCOS": {
+      "name": "Port lotniczy Colorado Springs",
+      "city": "Colorado Springs"
+    },
+    "KCVG": {
+      "name": "Port lotniczy Cincinnati-Northern Kentucky",
+      "city": "Cincinnati"
+    },
+    "KDAL": {
+      "name": "Port lotniczy Dallas-Love",
+      "city": "Dallas"
+    },
+    "KDCA": {
+      "name": "Port lotniczy Waszyngton-Reagan-National",
+      "city": "Waszyngton"
+    },
+    "KDEN": {
+      "name": "Port lotniczy Denver",
+      "city": "Denver"
+    },
+    "KDFW": {
+      "name": "Port lotniczy Dallas-Fort Worth",
+      "city": "Metroplex Dallas–Fort Worth"
+    },
+    "KDJT": {
+      "name": "Port lotniczy Palm Beach",
+      "city": "West Palm Beach"
+    },
+    "KDSM": {
+      "name": "Port lotniczy Des Moines",
+      "city": "Des Moines"
+    },
+    "KDTW": {
+      "name": "Port lotniczy Detroit",
+      "city": "Detroit"
+    },
+    "KELP": {
+      "name": "Port lotniczy El Paso",
+      "city": "El Paso"
+    },
+    "KEWR": {
+      "name": "Port lotniczy Newark-Liberty",
+      "city": "Newark"
+    },
+    "KFAT": {
+      "name": "Port lotniczy Fresno Yosemite",
+      "city": "Fresno"
+    },
+    "KFLL": {
+      "name": "Port lotniczy Fort Lauderdale/Hollywood",
+      "city": "Fort Lauderdale"
+    },
+    "KGEG": {
+      "name": null,
+      "city": "Spokane"
+    },
+    "KGRR": {
+      "name": "Port lotniczy Gerald R. Ford",
+      "city": "Grand Rapids"
+    },
+    "KGSO": {
+      "name": null,
+      "city": "Greensboro"
+    },
+    "KHOU": {
+      "name": "Port lotniczy Houston-William P. Hobby",
+      "city": "Houston"
+    },
+    "KIAD": {
+      "name": "Port lotniczy Waszyngton-Dulles",
+      "city": "Waszyngton"
+    },
+    "KIAH": {
+      "name": "Port lotniczy Houston-George Bush",
+      "city": "Houston"
+    },
+    "KIND": {
+      "name": "Port lotniczy Indianapolis",
+      "city": "Indianapolis"
+    },
+    "KJAX": {
+      "name": "Port lotniczy Jacksonville",
+      "city": "Greater Jacksonville"
+    },
+    "KJFK": {
+      "name": "Port lotniczy Johna F. Kennedy’ego",
+      "city": "Nowy Jork"
+    },
+    "KLAS": {
+      "name": "Port lotniczy Las Vegas-Harry Reid",
+      "city": "Las Vegas"
+    },
+    "KLAX": {
+      "name": "Port lotniczy Los Angeles",
+      "city": "Los Angeles"
+    },
+    "KLGA": {
+      "name": "Port lotniczy LaGuardia",
+      "city": "Nowy Jork"
+    },
+    "KLGB": {
+      "name": "Port lotniczy Long Beach",
+      "city": "Long Beach"
+    },
+    "KMCI": {
+      "name": "Port lotniczy Kansas City",
+      "city": "Kansas City"
+    },
+    "KMCO": {
+      "name": "Port lotniczy Orlando",
+      "city": "Orlando"
+    },
+    "KMDW": {
+      "name": "Port lotniczy Chicago-Midway",
+      "city": "Chicago"
+    },
+    "KMEM": {
+      "name": "Port lotniczy Memphis",
+      "city": "Memphis"
+    },
+    "KMIA": {
+      "name": "Port lotniczy Miami",
+      "city": "Miami"
+    },
+    "KMKE": {
+      "name": "Port lotniczy Milwaukee",
+      "city": "Milwaukee"
+    },
+    "KMSP": {
+      "name": "Port lotniczy Minneapolis-St. Paul",
+      "city": "Minneapolis"
+    },
+    "KMSY": {
+      "name": "Port lotniczy Nowy Orlean-Louis Armstrong",
+      "city": "Nowy Orlean"
+    },
+    "KMYR": {
+      "name": null,
+      "city": "Myrtle Beach"
+    },
+    "KOAK": {
+      "name": "Port lotniczy Oakland",
+      "city": "San Francisco Bay Area"
+    },
+    "KOKC": {
+      "name": "Port lotniczy Will Rogers",
+      "city": "Oklahoma City"
+    },
+    "KOMA": {
+      "name": "Port lotniczy Omaha-Eppley",
+      "city": "Omaha"
+    },
+    "KONT": {
+      "name": "Port lotniczy Ontario",
+      "city": "Ontario"
+    },
+    "KORD": {
+      "name": "Port lotniczy Chicago-O'Hare",
+      "city": "Chicago"
+    },
+    "KORF": {
+      "name": null,
+      "city": "Hampton Roads"
+    },
+    "KPDX": {
+      "name": "Port lotniczy Portland",
+      "city": "Portland"
+    },
+    "KPHL": {
+      "name": "Port lotniczy Filadelfia",
+      "city": "Filadelfia"
+    },
+    "KPHX": {
+      "name": "Port lotniczy Phoenix-Sky Harbor",
+      "city": "Phoenix"
+    },
+    "KPIE": {
+      "name": null,
+      "city": "St. Petersburg"
+    },
+    "KPIT": {
+      "name": "Port lotniczy Pittsburgh",
+      "city": "Pittsburgh"
+    },
+    "KPNS": {
+      "name": null,
+      "city": "Pensacola"
+    },
+    "KPSP": {
+      "name": null,
+      "city": "Palm Springs"
+    },
+    "KPVD": {
+      "name": "Port lotniczy T. F. Green",
+      "city": "Warwick"
+    },
+    "KPWM": {
+      "name": null,
+      "city": "Portland"
+    },
+    "KRDU": {
+      "name": null,
+      "city": "Raleigh"
+    },
+    "KRIC": {
+      "name": "Port lotniczy Richmond",
+      "city": "Richmond"
+    },
+    "KRNO": {
+      "name": "Port lotniczy Reno-Tahoe",
+      "city": "Reno"
+    },
+    "KROC": {
+      "name": null,
+      "city": "Rochester"
+    },
+    "KRSW": {
+      "name": "Port lotniczy Southwest Florida",
+      "city": "Fort Myers"
+    },
+    "KSAN": {
+      "name": "Port lotniczy San Diego",
+      "city": "San Diego"
+    },
+    "KSAT": {
+      "name": "Port lotniczy San Antonio",
+      "city": null
+    },
+    "KSAV": {
+      "name": "Port lotniczy Savannah/Hilton Head",
+      "city": "Savannah"
+    },
+    "KSBD": {
+      "name": null,
+      "city": "San Bernardino"
+    },
+    "KSDF": {
+      "name": "Port lotniczy Louisville",
+      "city": "Louisville"
+    },
+    "KSEA": {
+      "name": "Port lotniczy Seattle-Tacoma",
+      "city": "Seattle"
+    },
+    "KSFB": {
+      "name": null,
+      "city": "Orlando"
+    },
+    "KSFO": {
+      "name": "Port lotniczy San Francisco",
+      "city": "San Francisco"
+    },
+    "KSJC": {
+      "name": "Port lotniczy w San Jose",
+      "city": "San Jose"
+    },
+    "KSLC": {
+      "name": "Port lotniczy Salt Lake City",
+      "city": "Salt Lake City"
+    },
+    "KSMF": {
+      "name": "Port lotniczy Sacramento",
+      "city": "Sacramento"
+    },
+    "KSNA": {
+      "name": "Port lotniczy John Wayne",
+      "city": "Santa Ana"
+    },
+    "KSRQ": {
+      "name": null,
+      "city": "Sarasota"
+    },
+    "KSTL": {
+      "name": "Port lotniczy Saint Louis-Lambert",
+      "city": "St. Louis"
+    },
+    "KSYR": {
+      "name": null,
+      "city": "Syracuse"
+    },
+    "KTPA": {
+      "name": "Port lotniczy Tampa",
+      "city": null
+    },
+    "KTUL": {
+      "name": null,
+      "city": "Tulsa"
+    },
+    "KTUS": {
+      "name": null,
+      "city": "Tucson"
+    },
+    "KTYS": {
+      "name": null,
+      "city": "Knoxville"
+    },
+    "LATI": {
+      "name": "Port lotniczy Rinas",
+      "city": "Tirana"
+    },
+    "LBBG": {
+      "name": "Port lotniczy Burgas",
+      "city": "Burgas"
+    },
+    "LBPD": {
+      "name": "Port lotniczy Płowdiw",
+      "city": "Płowdiw"
+    },
+    "LBSF": {
+      "name": "Port lotniczy Sofia",
+      "city": "Sofia"
+    },
+    "LBWN": {
+      "name": "Port lotniczy Warna",
+      "city": "Warna"
+    },
+    "LDDU": {
+      "name": "Port lotniczy Dubrownik",
+      "city": "Dubrownik"
+    },
+    "LDPL": {
+      "name": "Port lotniczy Pula",
+      "city": "Pula"
+    },
+    "LDRI": {
+      "name": "Port lotniczy Rijeka",
+      "city": "Rijeka"
+    },
+    "LDSP": {
+      "name": "Port lotniczy Split",
+      "city": "Split"
+    },
+    "LDZA": {
+      "name": "Port lotniczy Zagrzeb",
+      "city": "Zagrzeb"
+    },
+    "LDZD": {
+      "name": "Port lotniczy Zadar",
+      "city": "Zadar"
+    },
+    "LEAL": {
+      "name": "Port lotniczy Alicante",
+      "city": "Alicante"
+    },
+    "LEAS": {
+      "name": "Port lotniczy Asturia",
+      "city": "Oviedo"
+    },
+    "LEBB": {
+      "name": "Port lotniczy Bilbao",
+      "city": "Bilbao"
+    },
+    "LEBL": {
+      "name": "Port lotniczy Barcelona",
+      "city": "Barcelona"
+    },
+    "LEGE": {
+      "name": "Port lotniczy Girona",
+      "city": "Girona"
+    },
+    "LEIB": {
+      "name": "Port lotniczy Ibiza",
+      "city": "Ibiza"
+    },
+    "LEMD": {
+      "name": "Port lotniczy Madryt-Barajas",
+      "city": "Madryt"
+    },
+    "LEMG": {
+      "name": "Port lotniczy Málaga",
+      "city": "Malaga"
+    },
+    "LEMH": {
+      "name": "Port lotniczy Minorka",
+      "city": "Maó"
+    },
+    "LEMI": {
+      "name": "Port lotniczy Región de Murcia",
+      "city": "Murcja"
+    },
+    "LEPA": {
+      "name": "Port lotniczy Palma de Mallorca",
+      "city": "Palma"
+    },
+    "LERS": {
+      "name": "Port lotniczy Reus",
+      "city": "Reus"
+    },
+    "LEST": {
+      "name": "Port lotniczy Santiago-Rosalía de Castro",
+      "city": "Galicja"
+    },
+    "LEVC": {
+      "name": "Port lotniczy Walencja",
+      "city": "Walencja"
+    },
+    "LEZG": {
+      "name": "Port lotniczy Saragossa",
+      "city": "Saragossa"
+    },
+    "LEZL": {
+      "name": "Port lotniczy Sewilla-San Pablo",
+      "city": "Sewilla"
+    },
+    "LFBD": {
+      "name": "Port lotniczy Bordeaux-Mérignac",
+      "city": "Bordeaux"
+    },
+    "LFBO": {
+      "name": "Port lotniczy Tuluza-Blagnac",
+      "city": "Tuluza"
+    },
+    "LFKB": {
+      "name": "Port lotniczy Bastia-Poretta",
+      "city": "Bastia"
+    },
+    "LFKF": {
+      "name": "Port lotniczy Figari-Korsyka Południowa",
+      "city": "Porto-Vecchio"
+    },
+    "LFLC": {
+      "name": "Port lotniczy Clermont-Ferrand",
+      "city": "Clermont-Ferrand"
+    },
+    "LFLL": {
+      "name": "Port lotniczy Lyon-Saint-Exupéry",
+      "city": "Lyon"
+    },
+    "LFML": {
+      "name": "Port lotniczy Marsylia",
+      "city": "Marsylia"
+    },
+    "LFMN": {
+      "name": "Port lotniczy Nicea-Lazurowe Wybrzeże",
+      "city": "Nicea"
+    },
+    "LFMT": {
+      "name": "Port lotniczy Montpellier",
+      "city": "Montpellier"
+    },
+    "LFOB": {
+      "name": "Port lotniczy Beauvais-Tillé",
+      "city": "Beauvais"
+    },
+    "LFPG": {
+      "name": "Port lotniczy Paryż-Roissy-Charles de Gaulle",
+      "city": "Paryż"
+    },
+    "LFPO": {
+      "name": "Port lotniczy Paryż-Orly",
+      "city": "Paryż"
+    },
+    "LFQQ": {
+      "name": "Port lotniczy Lille-Lesquin",
+      "city": "Lille"
+    },
+    "LFRB": {
+      "name": "Port lotniczy Brest",
+      "city": "Brest"
+    },
+    "LFRS": {
+      "name": "Port lotniczy Nantes",
+      "city": "Nantes"
+    },
+    "LFSB": {
+      "name": "Port lotniczy EuroAirport Bazylea-Miluza-Fryburg",
+      "city": "Bazylea"
+    },
+    "LFST": {
+      "name": "Port lotniczy Strasburg",
+      "city": "Strasburg"
+    },
+    "LGAV": {
+      "name": "Port lotniczy Ateny",
+      "city": "Ateny"
+    },
+    "LGIR": {
+      "name": "Port lotniczy Heraklion",
+      "city": "Heraklion"
+    },
+    "LGKR": {
+      "name": "Port lotniczy Korfu",
+      "city": "Korfu"
+    },
+    "LGKV": {
+      "name": "Port lotniczy Kawala",
+      "city": "Kawala"
+    },
+    "LGSA": {
+      "name": "Port lotniczy Chania",
+      "city": "Chania"
+    },
+    "LGSR": {
+      "name": "Port lotniczy Santoryn",
+      "city": "Santoryn"
+    },
+    "LGTS": {
+      "name": "Port lotniczy Saloniki-Macedonia",
+      "city": "Saloniki"
+    },
+    "LHBP": {
+      "name": "Port lotniczy Budapest Liszt Ferenc",
+      "city": "Budapeszt"
+    },
+    "LHDC": {
+      "name": "Port lotniczy Debreczyn",
+      "city": "Debreczyn"
+    },
+    "LHPP": {
+      "name": "Port lotniczy Pecz-Pogány",
+      "city": "Pecz"
+    },
+    "LIBD": {
+      "name": "Port lotniczy Bari",
+      "city": "Bari"
+    },
+    "LIBP": {
+      "name": "Port lotniczy Pescara",
+      "city": "Pescara"
+    },
+    "LIBR": {
+      "name": "Port lotniczy Brindisi",
+      "city": "Brindisi"
+    },
+    "LICA": {
+      "name": "Port lotniczy Lamezia Terme",
+      "city": "Lamezia Terme"
+    },
+    "LICC": {
+      "name": "Port lotniczy Katania-Fontanarossa",
+      "city": "Katania"
+    },
+    "LICJ": {
+      "name": "Port lotniczy Palermo",
+      "city": "Palermo"
+    },
+    "LIEE": {
+      "name": "Port lotniczy Cagliari-Elmas",
+      "city": "Cagliari"
+    },
+    "LIEO": {
+      "name": "Port lotniczy Olbia",
+      "city": "Olbia (Włochy)"
+    },
+    "LIMC": {
+      "name": "Port lotniczy Mediolan-Malpensa",
+      "city": "Mediolan"
+    },
+    "LIME": {
+      "name": "Port lotniczy Bergamo-Orio al Serio",
+      "city": "Bergamo"
+    },
+    "LIMF": {
+      "name": "Port lotniczy Turyn",
+      "city": "Turyn"
+    },
+    "LIMJ": {
+      "name": "Port lotniczy Genua",
+      "city": "Genua"
+    },
+    "LIML": {
+      "name": "Port lotniczy Mediolan-Linate",
+      "city": "Mediolan"
+    },
+    "LIPE": {
+      "name": "Port lotniczy Bolonia",
+      "city": "Bolonia"
+    },
+    "LIPH": {
+      "name": "Port lotniczy Treviso",
+      "city": "Wenecja"
+    },
+    "LIPQ": {
+      "name": "Port lotniczy Triest",
+      "city": "Triest"
+    },
+    "LIPR": {
+      "name": "Port lotniczy Rimini",
+      "city": "Rimini"
+    },
+    "LIPX": {
+      "name": "Port lotniczy Werona-Villafranca",
+      "city": "Werona"
+    },
+    "LIPZ": {
+      "name": "Port lotniczy Wenecja-Marco Polo",
+      "city": "Wenecja"
+    },
+    "LIRA": {
+      "name": "Port lotniczy Rzym-Ciampino",
+      "city": "Rzym"
+    },
+    "LIRF": {
+      "name": "Port lotniczy Rzym-Fiumicino",
+      "city": "Rzym"
+    },
+    "LIRN": {
+      "name": "Port lotniczy Neapol",
+      "city": "Neapol"
+    },
+    "LIRP": {
+      "name": "Port lotniczy Piza",
+      "city": "Piza"
+    },
+    "LIRQ": {
+      "name": "Port lotniczy Florencja-Peretola",
+      "city": "Florencja"
+    },
+    "LIRZ": {
+      "name": "Port lotniczy Perugia-San Egidio",
+      "city": "Perugia"
+    },
+    "LJLJ": {
+      "name": "Port lotniczy Lublana",
+      "city": "Lublana"
+    },
+    "LKCS": {
+      "name": null,
+      "city": "Czeskie Budziejowice"
+    },
+    "LKMT": {
+      "name": "Port lotniczy Ostrawa",
+      "city": "Ostrawa"
+    },
+    "LKPD": {
+      "name": "Port lotniczy Pardubice",
+      "city": "Pardubice"
+    },
+    "LKPR": {
+      "name": "Port lotniczy Praga-Ruzyně",
+      "city": "Praga"
+    },
+    "LMML": {
+      "name": "Port lotniczy Malta",
+      "city": "Valletta"
+    },
+    "LOWG": {
+      "name": "Port lotniczy Graz",
+      "city": "Graz"
+    },
+    "LOWI": {
+      "name": "Port lotniczy Innsbruck",
+      "city": "Innsbruck"
+    },
+    "LOWK": {
+      "name": "Port lotniczy Klagenfurt",
+      "city": "Klagenfurt am Wörthersee"
+    },
+    "LOWL": {
+      "name": "Port lotniczy Linz",
+      "city": "Linz"
+    },
+    "LOWS": {
+      "name": "Port lotniczy Salzburg",
+      "city": null
+    },
+    "LOWW": {
+      "name": "Port lotniczy Wiedeń-Schwechat",
+      "city": "Wiedeń"
+    },
+    "LPFR": {
+      "name": "Port lotniczy Faro",
+      "city": "Faro"
+    },
+    "LPMA": {
+      "name": "Port lotniczy Madera",
+      "city": "Funchal"
+    },
+    "LPPD": {
+      "name": "Port lotniczy Ponta Delgada",
+      "city": "Ponta Delgada"
+    },
+    "LPPR": {
+      "name": "Port lotniczy Porto",
+      "city": "Porto"
+    },
+    "LPPT": {
+      "name": "Port lotniczy Lizbona-Portela",
+      "city": "Lizbona"
+    },
+    "LQBK": {
+      "name": "Port lotniczy Banja Luka",
+      "city": "Banja Luka"
+    },
+    "LQMO": {
+      "name": "Port lotniczy Mostar",
+      "city": "Mostar"
+    },
+    "LQSA": {
+      "name": "Międzynarodowy port lotniczy w Sarajewie (SJJ)",
+      "city": "Sarajewo"
+    },
+    "LQTZ": {
+      "name": "Port lotniczy Tuzla",
+      "city": "Tuzla"
+    },
+    "LRBC": {
+      "name": "Port lotniczy Bacău",
+      "city": "Bacău"
+    },
+    "LRBS": {
+      "name": "Port lotniczy Bukareszt-Băneasa",
+      "city": "Bukareszt"
+    },
+    "LRBV": {
+      "name": "Port lotniczy Braszów-Ghimbav",
+      "city": "Braszów"
+    },
+    "LRCK": {
+      "name": "Port lotniczy Konstanca",
+      "city": "Konstanca"
+    },
+    "LRCL": {
+      "name": "Port lotniczy Kluż-Napoka",
+      "city": "Kluż-Napoka"
+    },
+    "LRCV": {
+      "name": "Port lotniczy Krajowa",
+      "city": "Krajowa"
+    },
+    "LRIA": {
+      "name": "Port lotniczy Jassy",
+      "city": "Jassy"
+    },
+    "LROD": {
+      "name": "Port lotniczy Oradea",
+      "city": "Oradea"
+    },
+    "LROP": {
+      "name": "Port lotniczy Bukareszt-Otopeni",
+      "city": "Bukareszt"
+    },
+    "LRSB": {
+      "name": "Port lotniczy Sybin",
+      "city": "Sybin"
+    },
+    "LRSV": {
+      "name": "Port lotniczy Suczawa",
+      "city": "Suczawa"
+    },
+    "LRTR": {
+      "name": "Port lotniczy Timișoara",
+      "city": "Okręg Temesz"
+    },
+    "LSGG": {
+      "name": "Port lotniczy Genewa-Cointrin",
+      "city": "Genewa"
+    },
+    "LSZH": {
+      "name": "Port lotniczy Zurych-Kloten",
+      "city": "Zurych"
+    },
+    "LTFM": {
+      "name": "Port lotniczy Stambuł",
+      "city": "Stambuł"
+    },
+    "LUKK": {
+      "name": "Port lotniczy Kiszyniów",
+      "city": "Kiszyniów"
+    },
+    "LWOH": {
+      "name": "Port lotniczy Ochryda",
+      "city": "Ochryda"
+    },
+    "LWSK": {
+      "name": "Port lotniczy Skopje",
+      "city": "Skopje"
+    },
+    "LXGB": {
+      "name": "Port lotniczy Gibraltar",
+      "city": "Gibraltar"
+    },
+    "LYBE": {
+      "name": "Port lotniczy Belgrad",
+      "city": "Belgrad"
+    },
+    "LYNI": {
+      "name": "Port lotniczy Nisz",
+      "city": "Nisz"
+    },
+    "LYPG": {
+      "name": "Port lotniczy Podgorica",
+      "city": "Podgorica"
+    },
+    "LZIB": {
+      "name": "Port lotniczy Bratysława",
+      "city": "Bratysława"
+    },
+    "OMAA": {
+      "name": "Port lotniczy Abu Zabi",
+      "city": "Abu Zabi"
+    },
+    "OMAL": {
+      "name": "Port lotniczy Al-Ajn",
+      "city": "Al-Ajn"
+    },
+    "OMDB": {
+      "name": "Port lotniczy Dubaj",
+      "city": "Dubaj"
+    },
+    "OMDW": {
+      "name": "Port lotniczy Dubaj-Al Maktoum",
+      "city": "Dubaj"
+    },
+    "OMFJ": {
+      "name": "Port lotniczy Fudżajra",
+      "city": "Fudżajra"
+    },
+    "OMRK": {
+      "name": "Port lotniczy Ras al-Chajma",
+      "city": null
+    },
+    "OMSJ": {
+      "name": "Port lotniczy Szardża",
+      "city": "Szardża"
+    },
+    "PANC": {
+      "name": "Port lotniczy Anchorage-Ted Stevens",
+      "city": "Anchorage"
+    },
+    "PHKO": {
+      "name": null,
+      "city": "Kailua"
+    },
+    "PHLI": {
+      "name": null,
+      "city": "Lihue"
+    },
+    "PHNL": {
+      "name": "Port lotniczy Honolulu",
+      "city": "Honolulu"
+    },
+    "PHOG": {
+      "name": null,
+      "city": "Kahului"
+    },
+    "RJAA": {
+      "name": "Port lotniczy Narita",
+      "city": "Tokio"
+    },
+    "RJAH": {
+      "name": null,
+      "city": "Tokio"
+    },
+    "RJBB": {
+      "name": "Port lotniczy Kansai",
+      "city": "Osaka"
+    },
+    "RJBE": {
+      "name": "Port lotniczy Kōbe",
+      "city": "Kobe"
+    },
+    "RJCC": {
+      "name": "Nowy port lotniczy Sapporo-Chitose",
+      "city": "Sapporo"
+    },
+    "RJCH": {
+      "name": "Port lotniczy Hakodate",
+      "city": "Hakodate"
+    },
+    "RJFF": {
+      "name": "Port lotniczy Fukuoka",
+      "city": "Fukuoka"
+    },
+    "RJFK": {
+      "name": "Port lotniczy Kagoshima",
+      "city": "Kagoshima"
+    },
+    "RJFM": {
+      "name": "Port lotniczy Miyazaki",
+      "city": "Miyazaki"
+    },
+    "RJFR": {
+      "name": "Nowy port lotniczy Kitakyūshū",
+      "city": "Kitakiusiu"
+    },
+    "RJFS": {
+      "name": "Port lotniczy Saga",
+      "city": "Saga"
+    },
+    "RJFT": {
+      "name": "Port lotniczy Kumamoto",
+      "city": "Kumamoto"
+    },
+    "RJFU": {
+      "name": "Port lotniczy Nagasaki",
+      "city": "Nagasaki"
+    },
+    "RJGG": {
+      "name": "Port lotniczy Chūbu",
+      "city": "Nagoja"
+    },
+    "RJNK": {
+      "name": "Port lotniczy Komatsu",
+      "city": "Prefektura Ishikawa"
+    },
+    "RJNS": {
+      "name": "Port lotniczy Shizuoka",
+      "city": "Shizuoka"
+    },
+    "RJOA": {
+      "name": "Port lotniczy Hiroshima",
+      "city": "Hiroszima"
+    },
+    "RJOB": {
+      "name": "Port lotniczy Okayama",
+      "city": "Okayama"
+    },
+    "RJOK": {
+      "name": "Port lotniczy Kōchi",
+      "city": "Kōchi"
+    },
+    "RJOM": {
+      "name": "Port lotniczy Matsuyama",
+      "city": "Matsuyama"
+    },
+    "RJOO": {
+      "name": "Port lotniczy Ōsaka",
+      "city": "Osaka"
+    },
+    "RJOS": {
+      "name": "Port lotniczy Tokushima",
+      "city": "Tokushima"
+    },
+    "RJOT": {
+      "name": "Port lotniczy Takamatsu",
+      "city": "Takamatsu"
+    },
+    "RJSA": {
+      "name": "Port lotniczy Aomori",
+      "city": "Aomori"
+    },
+    "RJSN": {
+      "name": "Port lotniczy Niigata",
+      "city": "Niigata"
+    },
+    "RJSS": {
+      "name": "Port lotniczy Sendai",
+      "city": "Sendai"
+    },
+    "RJTT": {
+      "name": "Port lotniczy Tokio-Haneda",
+      "city": "Tokio"
+    },
+    "ROAH": {
+      "name": "Port lotniczy Naha",
+      "city": "Naha"
+    },
+    "ULLI": {
+      "name": "Port lotniczy Petersburg-Pułkowo",
+      "city": "Petersburg"
+    },
+    "ULMM": {
+      "name": "Port lotniczy Murmańsk",
+      "city": "Murmańsk"
+    },
+    "UMBB": {
+      "name": "Port lotniczy Brześć",
+      "city": null
+    },
+    "UMKK": {
+      "name": "Port lotniczy Kaliningrad",
+      "city": "Królewiec"
+    },
+    "UMMS": {
+      "name": "Port lotniczy Mińsk",
+      "city": "Mińsk"
+    },
+    "UNNT": {
+      "name": "Port lotniczy Nowosybirsk-Tołmaczowo",
+      "city": "Nowosybirsk"
+    },
+    "URKK": {
+      "name": "Port lotniczy Krasnodar",
+      "city": "Krasnodar"
+    },
+    "URMM": {
+      "name": "Port lotniczy Mineralne Wody",
+      "city": "Czerkiesk"
+    },
+    "URSS": {
+      "name": "Port lotniczy Soczi-Adler",
+      "city": "Soczi"
+    },
+    "URWW": {
+      "name": "Port lotniczy Wołgograd",
+      "city": "Wołgograd"
+    },
+    "UUBW": {
+      "name": "Port lotniczy Żukowskij",
+      "city": "Moskwa"
+    },
+    "UUDD": {
+      "name": "Port lotniczy Moskwa-Domodiedowo",
+      "city": "Moskwa"
+    },
+    "UUDL": {
+      "name": "Port lotniczy Tunoszna",
+      "city": "Jarosław"
+    },
+    "UUEE": {
+      "name": "Port lotniczy Moskwa-Szeremietiewo",
+      "city": "Moskwa"
+    },
+    "UUWW": {
+      "name": "Port lotniczy Moskwa-Wnukowo",
+      "city": "Moskwa"
+    },
+    "UWGG": {
+      "name": "Port lotniczy Niżny Nowogród",
+      "city": "Niżny Nowogród"
+    },
+    "UWPS": {
+      "name": "Port lotniczy Sarańsk",
+      "city": "Sarańsk"
+    },
+    "UWSG": {
+      "name": null,
+      "city": "Saratów"
+    },
+    "UWUU": {
+      "name": "Port lotniczy Ufa",
+      "city": "Ufa"
+    },
+    "UWWW": {
+      "name": "Port lotniczy Samara",
+      "city": "Samara"
+    },
+    "WSSS": {
+      "name": "Port lotniczy Singapur-Changi",
+      "city": "Singapur"
+    }
+  }
+}

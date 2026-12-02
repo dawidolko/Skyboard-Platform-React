@@ -4,6 +4,7 @@
  * meaning. Drawn as SVG so it scales without a charting library.
  */
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { formatNumber } from '../lib/format';
 import { intlLocale, t } from '../lib/i18n';
 import { useLocale } from '../lib/router';
 
@@ -114,7 +115,7 @@ export function TrendChart({ series, unit, title, valueLabel }: TrendChartProps)
         <p id={`${id}-readout`} className="chart-readout" aria-live={keyboard ? 'polite' : 'off'}>
           <span className="chart-readout-time">{formatter.format(new Date(active.t * 1000))}</span>
           <span className="chart-readout-value">
-            {valueLabel}: {active.value} {unit}
+            {valueLabel}: {formatNumber(active.value, locale)} {unit}
           </span>
         </p>
         <svg
@@ -130,7 +131,7 @@ export function TrendChart({ series, unit, title, valueLabel }: TrendChartProps)
             <g key={tick}>
               <line x1={M.left} x2={W - M.right} y1={y(tick)} y2={y(tick)} className="chart-grid" />
               <text x={M.left - 8} y={y(tick) + 4} textAnchor="end" className="chart-tick">
-                {tick}
+                {formatNumber(tick, locale)}
               </text>
             </g>
           ))}
@@ -180,7 +181,7 @@ export function TrendChart({ series, unit, title, valueLabel }: TrendChartProps)
               {series.map((p) => (
                 <tr key={p.t}>
                   <td>{formatter.format(new Date(p.t * 1000))}</td>
-                  <td>{p.value}</td>
+                  <td>{formatNumber(p.value, locale)}</td>
                 </tr>
               ))}
             </tbody>

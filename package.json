@@ -2,7 +2,7 @@
   "name": "skyboard",
   "version": "1.0.0-rc.1",
   "private": true,
-  "description": "Skyboard: airport weather (METAR), runways and a map of airports in Poland and Europe. React 19, TanStack Query, Hono on Cloudflare Workers, OurAirports, aviationweather.gov.",
+  "description": "Skyboard: airport weather (METAR and TAF), runways, aircraft over Poland and a map of airports in Poland and Europe. React 19, TanStack Query, OurAirports, aviationweather.gov, OpenSky, Wikidata.",
   "type": "module",
   "license": "MIT",
   "author": "Dawid Olko",
@@ -20,7 +20,8 @@
     "preview": "vite preview",
     "fetch:airports": "node scripts/fetch/airports.mjs",
     "fetch:weather": "node scripts/fetch/weather.mjs",
-    "fetch:all": "npm run fetch:airports && npm run fetch:weather",
+    "fetch:names": "node scripts/fetch/names-pl.mjs",
+    "fetch:all": "npm run fetch:airports && npm run fetch:names && npm run fetch:weather && npm run fetch:aircraft",
     "check:secrets": "node scripts/check-secrets.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
@@ -30,13 +31,13 @@
     "test:e2e": "node tests/e2e.spec.mjs",
     "test": "npm run test:unit && npm run test:e2e",
     "verify": "npm run check:secrets && npm run typecheck && npm run lint && npm run format:check && npm run test:unit && npm run build",
-    "lighthouse": "node tests/lighthouse.mjs"
+    "lighthouse": "node tests/lighthouse.mjs",
+    "fetch:aircraft": "node scripts/fetch/opensky.mjs"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "@fontsource/ibm-plex-sans": "^5.3.0",
     "@tanstack/react-query": "^5.71.1",
-    "hono": "^4.7.6",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },

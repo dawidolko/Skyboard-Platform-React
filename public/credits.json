@@ -2,6 +2,7 @@
   {
     "file": "hero-wing",
     "title": "Ryanair Boeing 737-800 wing in flight over clouds near Brest, France",
+    "titlePl": "Skrzydło Boeinga 737-800 linii Ryanair w locie nad chmurami w pobliżu Brestu we Francji",
     "author": "Gary Houston",
     "source": "https://commons.wikimedia.org/wiki/File:Boeing-737-800-wing-20060527-001.jpg",
     "license": "CC0 1.0",
@@ -10,9 +11,57 @@
   {
     "file": "closing-wing",
     "title": "Wing of a Saab 340 aircraft in flight, taken from the cabin",
+    "titlePl": "Skrzydło samolotu Saab 340 w locie, widok z kabiny",
     "author": "Gary Houston",
     "source": "https://commons.wikimedia.org/wiki/File:Saab_340_wing_in_flight_20180727-001.jpg",
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "file": "head-apron",
+    "title": "LOT Polish Airlines Embraer aircraft on the apron of Warsaw Chopin Airport",
+    "titlePl": "Embraery PLL LOT na płycie postojowej Lotniska Chopina w Warszawie",
+    "author": "Brandmeister",
+    "source": "https://commons.wikimedia.org/wiki/File:LOT_Polish_Airlines_aircraft_at_Warsaw_Chopin_Airport.jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "file": "head-board",
+    "title": "Departure board at Chicago O'Hare, Terminal C",
+    "titlePl": "Tablica odlotów na lotnisku Chicago O'Hare, terminal C",
+    "author": "Redolta",
+    "source": "https://commons.wikimedia.org/wiki/File:Departure_Board_at_ORD.jpg",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "file": "head-clouds",
+    "title": "Fog and cloud over the Carpathians, MODIS image of 22 December 2025",
+    "titlePl": "Mgła i chmury nad Karpatami, zdjęcie MODIS z 22 grudnia 2025",
+    "author": "MODIS Land Rapid Response Team, NASA GSFC",
+    "source": "https://commons.wikimedia.org/wiki/File:Fog_and_Cloud_Shroud_the_Carpathians_(MODIS_2025-12-23).jpg",
+    "license": "Public domain (NASA)",
+    "licensePl": "Domena publiczna (NASA)",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA"
+  },
+  {
+    "file": "head-night",
+    "title": "City lights of Europe at night, seen from the International Space Station",
+    "titlePl": "Światła miast Europy nocą, widok z Międzynarodowej Stacji Kosmicznej",
+    "author": "NASA",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-65_Europe,_city_lights_from_space.jpg",
+    "license": "Public domain (NASA)",
+    "licensePl": "Domena publiczna (NASA)",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-NASA"
+  },
+  {
+    "file": "head-tower",
+    "title": "Air traffic control tower at Gdynia Babie Doły",
+    "titlePl": "Wieża kontroli lotów w Gdyni-Babich Dołach",
+    "author": "LukaszKatlewa",
+    "source": "https://commons.wikimedia.org/wiki/File:Wie%C5%BCa_kontroli_lot%C3%B3w_Babie_Do%C5%82y.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
   }
 ]

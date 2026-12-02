@@ -1,9 +1,10 @@
 /*
- * Inner-page frame: breadcrumb, page header with purpose and data stamp, a sticky "On this
- * page" section list with scroll-spy (a collapsible bar on phones), the page body and a
+ * Inner-page frame: breadcrumb, page header with purpose and data stamp (as a framed photo
+ * with live figures when the page passes a photo), a sticky "On this page" section list with scroll-spy (a collapsible bar on phones), the page body and a
  * "next steps" strip of related pages.
  */
 import { useEffect, useState, type ReactNode } from 'react';
+import { Photo } from './Photo';
 import { useScrollSpy } from '../hooks/scrollspy';
 import { t, type MessageKey } from '../lib/i18n';
 import { Link, useLocale } from '../lib/router';
@@ -21,7 +22,14 @@ interface PageLayoutProps {
   next: PageId[];
   stamp?: ReactNode;
   breadcrumb?: Array<{ label: string; href: string }>;
+  photo?: string;
+  figures?: HeadFigure[];
   children: ReactNode;
+}
+
+export interface HeadFigure {
+  value: ReactNode;
+  label: string;
 }
 
 const NEXT_LABEL: Record<PageId, MessageKey> = {
@@ -55,6 +63,8 @@ export function PageLayout({
   next,
   stamp,
   breadcrumb,
+  photo,
+  figures,
   children,
 }: PageLayoutProps) {
   const locale = useLocale();
@@ -71,23 +81,40 @@ export function PageLayout({
 
   return (
     <div className="container page">
-      <header className="page-head">
-        <nav aria-label={t(locale, 'nav.breadcrumb')} className="breadcrumb">
-          <ol>
-            <li>
-              <Link href={buildPath(locale, 'home')}>{t(locale, 'nav.home')}</Link>
+      <nav aria-label={t(locale, 'nav.breadcrumb')} className="breadcrumb">
+        <ol>
+          <li>
+            <Link href={buildPath(locale, 'home')}>{t(locale, 'nav.home')}</Link>
+          </li>
+          {(breadcrumb ?? []).map((crumb) => (
+            <li key={crumb.href}>
+              <Link href={crumb.href}>{crumb.label}</Link>
             </li>
-            {(breadcrumb ?? []).map((crumb) => (
-              <li key={crumb.href}>
-                <Link href={crumb.href}>{crumb.label}</Link>
-              </li>
-            ))}
-            <li aria-current="page">{title}</li>
-          </ol>
-        </nav>
-        <h1>{title}</h1>
-        <p className="lead">{lead}</p>
-        {stamp}
+          ))}
+          <li aria-current="page">{title}</li>
+        </ol>
+      </nav>
+      <header className={photo ? 'page-head page-head-photo on-dark' : 'page-head'}>
+        {photo ? (
+          <div className="page-head-media" aria-hidden="true">
+            <Photo name={photo} priority sizes="(min-width: 76rem) 74rem, 100vw" />
+          </div>
+        ) : null}
+        <div className="page-head-body">
+          <h1>{title}</h1>
+          <p className="lead">{lead}</p>
+          {figures?.length ? (
+            <dl className="head-figures">
+              {figures.map((figure) => (
+                <div key={figure.label}>
+                  <dt>{figure.label}</dt>
+                  <dd>{figure.value}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+          {stamp}
+        </div>
       </header>
 
       <div className="page-grid">
