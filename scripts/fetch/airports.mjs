@@ -5,38 +5,13 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { assertShape, parseCsv } from './lib/csv.mjs';
+import { validateAirport } from './lib/validate.mjs';
 
 const AIRPORTS_URL = 'https://davidmegginson.github.io/ourairports-data/airports.csv';
 const RUNWAYS_URL = 'https://davidmegginson.github.io/ourairports-data/runways.csv';
-const USER_AGENT = 'Skyboard/0.2 (+https://skyboard.dawidolko.pl)';
-const EUROPEAN_HUB_COUNTRIES = new Set([
-  'PL',
-  'DE',
-  'GB',
-  'FR',
-  'ES',
-  'IT',
-  'NL',
-  'AT',
-  'CH',
-  'CZ',
-  'SE',
-  'NO',
-  'DK',
-  'FI',
-  'IE',
-  'BE',
-  'PT',
-  'GR',
-  'HU',
-  'RO',
-  'HR',
-  'TR',
-  'US',
-  'AE',
-  'JP',
-  'SG',
-]);
+const USER_AGENT = 'Skyboard/1.0 (+https://github.com/dawidolko/Skyboard-Platform-React)';
+const CITY_OVERRIDES = { EPKK: 'Kraków' };
+const WORLD_HUB_COUNTRIES = new Set(['US', 'AE', 'JP', 'SG']);
 
 async function fetchText(url) {
   const response = await fetch(url, {
@@ -71,7 +46,8 @@ async function main() {
     if (!row.iata_code || !/^[A-Z]{3}$/.test(row.iata_code)) return false;
     if (row.scheduled_service !== 'yes') return false;
     if (row.iso_country === 'PL') return true;
-    return row.type === 'large_airport' && EUROPEAN_HUB_COUNTRIES.has(row.iso_country);
+    if (row.type !== 'large_airport') return false;
+    return row.continent === 'EU' || WORLD_HUB_COUNTRIES.has(row.iso_country);
   });
 
   const selectedIcaos = new Set(selected.map((row) => row.icao_code || row.ident));
@@ -95,9 +71,10 @@ async function main() {
         icao,
         iata: row.iata_code,
         name: row.name,
-        city: row.municipality || row.name,
+        city: CITY_OVERRIDES[icao] ?? (row.municipality || row.name),
         country: row.iso_country,
         type: row.type,
+        continent: row.continent,
         lat: Math.round(Number(row.latitude_deg) * 10000) / 10000,
         lon: Math.round(Number(row.longitude_deg) * 10000) / 10000,
         elevationM: ftToMeters(row.elevation_ft),
@@ -109,6 +86,10 @@ async function main() {
       if (b.country === 'PL' && a.country !== 'PL') return 1;
       return a.icao.localeCompare(b.icao);
     });
+
+  airports.forEach(validateAirport);
+  assertShape(airports.length > 100, 'too few airports selected');
+  assertShape(airports.filter((a) => a.country === 'PL').length >= 10, 'too few Polish airports');
 
   mkdirSync(resolve('data'), { recursive: true });
   const payload = {

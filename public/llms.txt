@@ -1,8 +1,19 @@
 # Skyboard
 
-> Live split-flap departures board, airport weather (METAR from aviationweather.gov) and runway data (OurAirports) for Polish and major international airports.
+> Current METAR airport weather, runways and a map of about 380 airports in Poland and Europe. Data from OurAirports and aviationweather.gov, refreshed every few hours. Free, open source, no ads, no tracking.
 
-## Main Address
-- https://skyboard.dawidolko.pl/
-- Polish: https://skyboard.dawidolko.pl/?lang=pl
-- English: https://skyboard.dawidolko.pl/?lang=en
+## Pages
+- [Home](https://skyboard.dawidolko.pl/): live METAR widgets, conditions, 24 hour trend, map preview
+- [Airports](https://skyboard.dawidolko.pl/airports/): searchable airport list with METAR category
+- [METAR weather](https://skyboard.dawidolko.pl/weather/): flight categories, trend and a sortable METAR table
+- [Map](https://skyboard.dawidolko.pl/map/): airport map with a table alternative
+- [Flight board](https://skyboard.dawidolko.pl/board/): departures and arrivals (needs the Worker, not connected yet)
+- [Sources](https://skyboard.dawidolko.pl/sources/): data sources, licences and credits
+- [Support](https://skyboard.dawidolko.pl/support/)
+- [Accessibility](https://skyboard.dawidolko.pl/accessibility/)
+
+## Languages
+- Polish at `/`, English at `/en/`, same English slugs in both.
+
+## Data
+- Snapshots are plain JSON in the repository: https://github.com/dawidolko/Skyboard-Platform-React/tree/main/data

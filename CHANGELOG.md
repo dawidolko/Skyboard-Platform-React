@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0-rc.1 (2026-12-02)
+
+- Review of the 0.2.0 build: the Worker never sent the OpenSky credentials (it called the API anonymously) and accepted any numeric bounds; it now uses the OAuth2 client flow, validates and caps the bounds, bounds its caches and rate-limit map, sets security headers and has a hardening test suite. The Open Graph image was an SVG (not rendered by social networks) and is now a 1200x630 PNG. The page had no routes, no CSP and only `?lang=` for languages.
+- Photographic hero (CC0 photograph) with a split-flap board and four live stat tiles, conditions, a 24 hour Polish trend, a map preview, how it works, source status, audience, FAQ and a closing section.
+- Pages with English slugs in both languages (`/airports/`, `/weather/`, `/map/`, `/board/`, `/sources/`, `/support/`, `/accessibility/`, `/airports/<icao>/`), redirects from Polish slugs, per-page SEO shells, sitemap with hreflang pairs and JSON-LD.
+- Section sidebar with scroll-spy, pagination with URL state, sortable METAR table, charts with table alternatives, map with a click-to-load interactive view and visible 44 px controls, reveal and flip animations that respect reduced motion.
+- Data jobs validate every record, fetch a 24 hour METAR history for Polish airports and write `data/summary.json` and `data/trend.json`; the refresh runs every three hours and triggers the deploy.
+- A strict Content-Security-Policy, referrer policy and an e2e suite (axe on every page, languages and themes, overflow from 320 px, drawer, map, pagination, redirects, crawl).
+
 ## 0.2.0 (2026-12-01)
 
 - Added public-domain data jobs for OurAirports (`scripts/fetch/airports.mjs`, 360 airports including 15 Polish scheduled airports with runways) and aviationweather.gov METAR (`scripts/fetch/weather.mjs`, 359 weather observations) with committed snapshots in `data/`.

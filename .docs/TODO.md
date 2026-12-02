@@ -2,9 +2,13 @@
 
 Work list for any coding agent or person. Read `AGENTS.md`, the README, [architecture](architecture.md), [data sources](data-sources.md) and [roadmap](roadmap.md) first. Tick a task only after its check passes.
 
-## State (2026-12-01)
+## State (2026-12-02)
 
-Data jobs for OurAirports (`scripts/fetch/airports.mjs`, 360 airports including all 15 scheduled Polish airports with active runways) and aviationweather.gov METAR (`scripts/fetch/weather.mjs`, 359 live observations), the Hono Cloudflare Worker (`worker/src/index.ts` for AeroDataBox & OpenSky with caching, rate limiting and clean `not_connected` state when secrets are unset), the bilingual React 19 + TanStack Query split-flap board UI (sticky airport sidebar, mobile menu drawer, dark/light themes, Airwise link, map + table alternative, flight pinning, back-to-top footer button, accessibility panel `public/a11y/`), SEO assets (`robots.txt`, `sitemap.xml`, `llms.txt`, `og-image.svg`), README banner and screenshots, GitHub Actions workflows (`deploy.yml`, `refresh-data.yml`), unit tests and Playwright + axe WCAG 2.2 AA tests are implemented and passing. OpenSky non-commercial notice is displayed in the UI; support links are voluntary open-source upkeep only. Live on `https://skyboard.dawidolko.pl` via GitHub Pages with HTTPS enforced. Remaining: Worker deployment by owner (`OPENSKY_CLIENT_ID`, `OPENSKY_CLIENT_SECRET`, `AERODATABOX_API_KEY`, `VITE_API_URL`), optional `PATRONITE_URL`, and `v0.2.0` release tag.
+v1.0.0-rc.1: routed bilingual site with English slugs, photographic hero with live METAR widgets, section sidebar with scroll-spy, pagination, map with click-to-load interactive view, charts with table alternatives, validated data jobs refreshed every three hours with a deploy trigger, Worker hardened (OAuth2 for OpenSky, bounds validation, METAR proxy) and not deployed. Live on `https://skyboard.dawidolko.pl`.
+
+Waiting for the owner: deploy the Worker (`OPENSKY_CLIENT_ID`, `OPENSKY_CLIENT_SECRET`, `AERODATABOX_API_KEY`, then `VITE_API_URL`), `PATRONITE_URL`, then the `custom:` entry in `.github/FUNDING.yml`.
+
+Ideas: TAF forecasts for Polish airports, wind rose per runway, history of categories per airport once the snapshots have accumulated.
 
 ## Rules
 

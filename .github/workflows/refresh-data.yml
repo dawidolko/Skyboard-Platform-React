@@ -2,11 +2,12 @@ name: Refresh airport and METAR data
 
 on:
   schedule:
-    - cron: '23 */6 * * *'
+    - cron: '23 */3 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: refresh-data
@@ -31,12 +32,15 @@ jobs:
       - name: Fetch airports and weather
         run: npm run fetch:all
 
-      - name: Commit updated snapshots if changed
+      - name: Commit updated snapshots and trigger the deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ -n "$(git status --porcelain data)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/airports.json data/weather.json
+            git add data/airports.json data/weather.json data/trend.json data/summary.json
             git commit -m "chore(data): refresh OurAirports and METAR snapshots"
             git push
+            gh workflow run deploy.yml --ref main
           fi

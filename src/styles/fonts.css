@@ -1,0 +1,12 @@
+/*
+ * Self-hosted IBM Plex Sans and Plex Mono (SIL Open Font License 1.1), Latin and Latin
+ * Extended subsets so Polish diacritics render in the same face. font-display swap keeps text
+ * visible while the files load.
+ */
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-ext-400.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-sans/latin-ext-600.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+@import '@fontsource/ibm-plex-mono/latin-ext-500.css';
+@import '@fontsource/ibm-plex-mono/latin-600.css';

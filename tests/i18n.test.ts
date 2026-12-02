@@ -30,3 +30,40 @@ describe('Skyboard i18n and support invariants', () => {
     expect(typeof PATRONITE_URL).toBe('string');
   });
 });
+
+describe('Skyboard i18n usage', () => {
+  it('has a translation for every key used in the source and none unused', async () => {
+    const { readdirSync, readFileSync, statSync } = await import('node:fs');
+    const { join } = await import('node:path');
+    const walk = (dir: string): string[] =>
+      readdirSync(dir).flatMap((name) => {
+        const path = join(dir, name);
+        return statSync(path).isDirectory() ? walk(path) : [path];
+      });
+    const source = walk('src')
+      .filter((file) => /\.(ts|tsx)$/.test(file))
+      .map((file) => readFileSync(file, 'utf8'))
+      .join('\n');
+    const used = new Set([...source.matchAll(/'([a-z0-9]+\.[A-Za-z0-9.]+)'/g)].map((m) => m[1]));
+    const dynamic = /^(meta\.|cat\.)/;
+    const keys = Object.keys(en);
+    for (const key of used) {
+      if (
+        /^[a-z0-9]+\.[A-Za-z0-9]+$/.test(key) &&
+        !dynamic.test(key) &&
+        key.split('.')[0] in groups(keys)
+      ) {
+        expect(keys, `missing key ${key}`).toContain(key);
+      }
+    }
+    for (const key of keys.filter((k) => !dynamic.test(k))) {
+      expect(source.includes(`'${key}'`) || source.includes(`"${key}"`), `unused key ${key}`).toBe(
+        true,
+      );
+    }
+  });
+});
+
+function groups(keys: string[]): Record<string, true> {
+  return Object.fromEntries(keys.map((key) => [key.split('.')[0], true as const]));
+}

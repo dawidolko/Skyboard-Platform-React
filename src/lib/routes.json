@@ -1,0 +1,22 @@
+{
+  "slugs": {
+    "home": "",
+    "board": "board",
+    "airports": "airports",
+    "weather": "weather",
+    "map": "map",
+    "sources": "sources",
+    "support": "support",
+    "accessibility": "accessibility"
+  },
+  "redirects": {
+    "/tablica/": "/board/",
+    "/lotniska/": "/airports/",
+    "/pogoda/": "/weather/",
+    "/mapa/": "/map/",
+    "/sledz-lot/": "/board/",
+    "/zrodla/": "/sources/",
+    "/wsparcie/": "/support/",
+    "/dostepnosc/": "/accessibility/"
+  }
+}

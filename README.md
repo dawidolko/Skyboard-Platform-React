@@ -1,12 +1,10 @@
 <p align="center">
-  <a href="https://skyboard.dawidolko.pl/"><img src="public/og-image.svg" alt="Skyboard — Flights, delays and airports live: split-flap departures board, OurAirports and METAR weather" width="100%"></a>
+  <a href="https://skyboard.dawidolko.pl/"><img src="docs/readme/banner.webp" alt="Skyboard: current METAR airport weather, runways and a map of airports in Poland and Europe" width="100%"></a>
 </p>
 
 # Skyboard
 
-> ✈️ **Flights, delays and airports live**
-
-**Skyboard** is a split-flap departures board for Polish and major international airports. It combines public-domain airport and runway records from OurAirports (360 airports including all 15 scheduled Polish airports), live METAR weather observations from aviationweather.gov, a keyboard-accessible airport map, flight pinning, a direct link to Airwise, and a Hono Cloudflare Worker for live schedules and aircraft positions.
+> **What is it like at the airport right now?** Current METAR weather, runways and a map of about 380 airports in Poland and Europe, with the source and time of every number.
 
 [![Deploy](https://github.com/dawidolko/Skyboard-Platform-React/actions/workflows/deploy.yml/badge.svg)](https://github.com/dawidolko/Skyboard-Platform-React/actions/workflows/deploy.yml)
 ![React 19](https://img.shields.io/badge/React-19-61DAFB)
@@ -15,63 +13,94 @@
 ![WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2-AA-16A34A)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**[Live site](https://skyboard.dawidolko.pl/)** · [Screenshots](#️-screenshots) · [Getting started](#-getting-started)
+**[Live site](https://skyboard.dawidolko.pl/)** · [Screenshots](#screenshots) · [Getting started](#getting-started)
 
 ---
 
-## 🎯 Features
+## Features
 
-- **Split-flap departures board**: obsidian-and-amber board design with a clear "API not connected yet" state before Worker deployment
-- **Sticky airport selector sidebar**: instant search across 15 Polish scheduled airports and 345 major international hubs with live METAR flight category badges (`VFR`, `MVFR`, `IFR`)
-- **Airport weather & runways**: real METAR observations (temperature, wind, QNH, raw report) and active runway lengths/surfaces
-- **Airport map + accessible table**: geographic map paired with a full keyboard-accessible table
-- **Follow a flight & Airwise link**: pin a flight callsign and jump directly to nearby air quality on Airwise
-- **Bilingual & accessible**: Polish and English, dark and light themes, mobile navigation drawer, WCAG 2.2 AA verified with axe-core
-
----
-
-## 🖼️ Screenshots
-
-| Home page — dark theme                                         | Home page — light theme                                          |
-| -------------------------------------------------------------- | ---------------------------------------------------------------- |
-| ![Skyboard home page in dark theme](docs/readme/home-dark.png) | ![Skyboard home page in light theme](docs/readme/home-light.png) |
+- **Photographic hero with live widgets**: a split-flap board of the main Polish airports, four stat tiles (airports with a report, restricted conditions, mean temperature with a 24 hour sparkline, strongest wind), each with its date
+- **Airports**: search, country filter and pagination with the state in the URL; an airport page with codes, position, runways, the latest METAR, a 24 hour temperature chart, the board state and the five nearest airports
+- **METAR weather**: flight categories (VFR, MVFR, IFR, LIFR) explained, a 24 hour Polish trend, the airports under restricted conditions and a sortable, filterable METAR table
+- **Map**: country outlines (Natural Earth) with a marker shape per flight category, a static preview that loads the interactive map on click, 44 px zoom, reset and fullscreen controls, a selected-airport panel and a table alternative
+- **Flight board and flight pinning**: departures and arrivals through the Worker; without it a clearly labelled "not connected yet" state and no invented numbers
+- **Sections and motion**: a sticky "On this page" sidebar with scroll-spy on every inner page, section reveals, count-up tiles and split-flap rows, all off under `prefers-reduced-motion`
+- **Bilingual and accessible**: Polish at `/` and English at `/en/` with the same English slugs, redirects from old Polish slugs, dark and light themes, WCAG 2.2 AA verified with axe-core
 
 ---
 
-## 📡 Data Sources
+## Screenshots
 
-| Source                       | What it gives                                        | Access                     | Terms                                |
-| ---------------------------- | ---------------------------------------------------- | -------------------------- | ------------------------------------ |
-| OurAirports                  | Airports, runways, elevations, coordinates           | Public CSV                 | Public domain                        |
-| aviationweather.gov Data API | Live METAR weather observations                      | Public, no key             | US government work, public domain    |
-| OpenSky Network API          | Live aircraft positions (via Worker)                 | `OPENSKY_CLIENT_ID/SECRET` | Non-commercial and research use only |
-| AeroDataBox API              | Departures, arrivals, delays, cancellations (Worker) | `AERODATABOX_API_KEY`      | Cached at edge inside free tier      |
+| Home, dark                                                         | Home, light                                                               |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| ![Skyboard home page in dark theme](docs/readme/home-dark.png)     | ![Skyboard home page in light theme](docs/readme/home-light.png)          |
+| **Map, dark**                                                      | **Airport page, light**                                                   |
+| ![Skyboard map page in dark theme](docs/readme/map-dark.png)       | ![Skyboard airport page in light theme](docs/readme/airport-light.png)    |
+| **Home on a phone, dark**                                          | **Weather on a phone, light**                                             |
+| ![Skyboard home page on a phone](docs/readme/home-mobile-dark.png) | ![Skyboard weather page on a phone](docs/readme/weather-mobile-light.png) |
 
 ---
 
-## 🛠️ Getting Started
+## Stack
+
+React 19, Vite, TypeScript, TanStack Query, a small History API router, self-hosted IBM Plex fonts, Hono on Cloudflare Workers (not deployed yet), Vitest, Playwright with axe-core, Node 24 data jobs and GitHub Actions. No tracking, no third-party scripts.
+
+## Getting started
 
 ```bash
+. ~/.nvm/nvm.sh && nvm use 24
 npm install
-npm run fetch:all
-npm run verify
-npm run test:e2e
+npm run fetch:all   # OurAirports and METAR snapshots into data/
+npm run dev
+npm run verify      # secrets, types, lint, format, unit tests, build
+npm run test:e2e    # axe, overflow, drawer, map, pagination, redirects, crawl
 ```
 
----
+## Data sources
 
-## 🔗 Related Projects
+| Source                       | What it gives                                     | Access                     | Terms                                |
+| ---------------------------- | ------------------------------------------------- | -------------------------- | ------------------------------------ |
+| OurAirports                  | Airports, runways, elevations, coordinates        | Public CSV                 | Public domain                        |
+| aviationweather.gov Data API | METAR reports, flight category, 24 hour history   | Public, no key             | US government work, public domain    |
+| Natural Earth                | Country outlines on the map                       | Public download            | Public domain                        |
+| OpenSky Network API          | Aircraft positions (through the Worker)           | `OPENSKY_CLIENT_ID/SECRET` | Non-commercial and research use only |
+| AeroDataBox API              | Departures, arrivals, delays (through the Worker) | `AERODATABOX_API_KEY`      | Per its terms, cached at the edge    |
 
-- **[Airwise](https://airwise.dawidolko.pl)**: air quality where you are
+A scheduled workflow refreshes the snapshots every three hours and triggers a deploy. A snapshot older than nine hours is labelled as stale in the UI. Every upstream record is validated; a changed shape fails the job.
 
-## 💖 Support
+OpenSky is for non-commercial use only. Skyboard has no ads and no paid features, and its support links are for voluntary support of the open-source work, not a fee for OpenSky data. The Sources page says so.
 
-Skyboard is open-source, free, without ads and without tracking. If you want to help keep it running, you can support the work through [GitHub Sponsors](https://github.com/sponsors/dawidolko).
+## Accessibility
 
-## 📄 License
+WCAG 2.2 AA is the target. Axe runs on every main page in both languages and themes, there is no horizontal scroll from 320 px, maps and charts have table alternatives, and motion stops with `prefers-reduced-motion`. The reader panel in `public/a11y/` is a convenience and is not claimed to make the site compliant.
 
-MIT, see [LICENSE](LICENSE). Airport and weather data come from public-domain sources; live flight sources are subject to their respective terms.
+## Testing
 
-## 👨‍💻 Author
+`npm run test:unit` (CSV parser, i18n parity and usage, routes, Worker hardening) and `npm run test:e2e` (built site in headless Chromium).
+
+## Project structure
+
+```
+src/          React app: pages/, components/, hooks/, lib/, styles/
+worker/       Hono Cloudflare Worker (keys as secrets, not deployed)
+scripts/      fetch/ data jobs, build/ one-off image, geometry and brand scripts, postbuild.mjs
+data/         committed JSON snapshots
+lang/         pl.json and en.json
+.docs/        architecture, data sources, roadmap, TODO
+```
+
+## Deployment
+
+GitHub Pages from `.github/workflows/deploy.yml` (quality gates, then publish) at https://skyboard.dawidolko.pl. The Worker is deployed by the owner with `wrangler`; set `VITE_API_URL` at build time afterwards.
+
+## Support
+
+Skyboard is open source, free, without ads and without tracking. You can support it through [GitHub Sponsors](https://github.com/sponsors/dawidolko).
+
+## License
+
+MIT, see [LICENSE](LICENSE). Hero and closing photographs by Gary Houston, CC0 (Wikimedia Commons); credits on the Sources page.
+
+## Author
 
 **Dawid Olko**: [dawidolko.pl](https://dawidolko.pl) · [GitHub](https://github.com/dawidolko)

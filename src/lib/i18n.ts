@@ -20,3 +20,7 @@ export function t(
     Object.hasOwn(params, token) ? String(params[token]) : `{${token}}`,
   );
 }
+
+export function intlLocale(locale: Locale): string {
+  return locale === 'pl' ? 'pl-PL' : 'en-GB';
+}
