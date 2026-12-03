@@ -1,5 +1,5 @@
 /*
- * Shared data types for the Skyboard snapshots and the Worker responses.
+ * Shared data types for the Skyboard snapshots.
  */
 export interface Runway {
   ident: string;
@@ -13,6 +13,8 @@ export interface Airport {
   iata: string;
   name: string;
   city: string;
+  namePl?: string | null;
+  cityPl?: string | null;
   country: string;
   type: string;
   continent?: string;
@@ -46,6 +48,15 @@ export interface AirportsSnapshot {
   airports: Airport[];
 }
 
+export interface NamesSnapshot {
+  source: string;
+  sourceUrl: string;
+  licence: string;
+  updatedAt: string;
+  count: number;
+  airports: Record<string, { name: string | null; city: string | null }>;
+}
+
 export interface WeatherSnapshot {
   source: string;
   sourceUrl: string;
@@ -67,6 +78,8 @@ export interface TrendSnapshot {
   series: Record<string, TrendPoint[]>;
 }
 
+export type SummaryPlace = Metar & { city?: string | null; cityPl?: string | null };
+
 export interface Summary {
   source: string;
   updatedAt: string;
@@ -74,14 +87,15 @@ export interface Summary {
   observed: number;
   polishObserved: number;
   categories: Record<'VFR' | 'MVFR' | 'IFR' | 'LIFR', number>;
-  warmest: Metar | null;
-  coldest: Metar | null;
-  windiest: Metar | null;
+  warmest: SummaryPlace | null;
+  coldest: SummaryPlace | null;
+  windiest: SummaryPlace | null;
   restricted: string[];
   featured: Array<{
     icao: string;
     iata: string;
     city: string;
+    cityPl?: string;
     tempC: number | null;
     windDir: number | null;
     windKt: number | null;
@@ -92,29 +106,50 @@ export interface Summary {
   polishWindTrend: Array<{ t: number; value: number }>;
 }
 
-export interface BoardFlight {
-  number?: string;
-  status?: string;
-  movement?: {
-    airport?: { iata?: string; name?: string };
-    scheduledTime?: { local?: string };
-    gate?: string;
-  };
+export interface Taf {
+  issueTime: string | null;
+  validFrom: number | null;
+  validTo: number | null;
+  raw: string;
 }
 
-export interface BoardResponse {
-  icao: string;
-  status: 'ok' | 'not_connected' | 'error';
-  departures?: BoardFlight[];
-  arrivals?: BoardFlight[];
+export interface TafSnapshot {
+  source: string;
+  sourceUrl: string;
+  updatedAt: string;
+  count: number;
+  tafs: Record<string, Taf>;
+}
+
+export interface Aircraft {
+  icao24: string;
+  callsign: string | null;
+  country: string | null;
+  countryCode: string | null;
+  lon: number;
+  lat: number;
+  altM: number | null;
+  onGround: boolean;
+  speedMs: number | null;
+  heading: number | null;
+}
+
+export interface AircraftSnapshot {
+  source: string;
+  sourceUrl: string;
+  updatedAt: string;
+  count: number;
+  aircraft: Aircraft[];
 }
 
 export interface Credit {
   file: string;
   title: string;
+  titlePl: string;
   author: string;
   source: string;
   license: string;
+  licensePl?: string;
   licenseUrl: string;
 }
 

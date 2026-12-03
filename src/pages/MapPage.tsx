@@ -9,9 +9,10 @@ import { PageLayout, Section, type SectionDef } from '../components/PageLayout';
 import { paginate, Pagination, readPaging } from '../components/Pagination';
 import { Pill } from '../components/Pill';
 import { SourceNote } from '../components/SourceNote';
-import { useAirports, useWeather } from '../lib/data';
-import { countryName, formatTemp, formatWind } from '../lib/format';
-import { t } from '../lib/i18n';
+import { SUMMARY, useAirports, useWeather } from '../lib/data';
+import { countryName, formatNumber, formatTemp, formatWind } from '../lib/format';
+import { t, type MessageKey } from '../lib/i18n';
+import { airportCity, airportName } from '../lib/names';
 import { Link, useLocale, useSearchParams } from '../lib/router';
 import { buildPath } from '../lib/routes';
 import { CATEGORIES } from '../lib/types';
@@ -56,6 +57,11 @@ export function MapPage() {
       sections={SECTIONS}
       next={['airports', 'weather', 'board']}
       stamp={stamp}
+      photo="head-night"
+      figures={CATEGORIES.map((c) => ({
+        label: `${c}: ${t(locale, `cat.${c.toLowerCase()}` as MessageKey)}`,
+        value: formatNumber(SUMMARY.categories[c], locale, 0),
+      }))}
     >
       <Section id="map" title={t(locale, 'map.section')}>
         <div className="map-layout">
@@ -72,10 +78,11 @@ export function MapPage() {
               <>
                 <p className="eyebrow">{t(locale, 'map.selected')}</p>
                 <h3>
-                  <span className="code">{selected.iata}</span> {selected.name}
+                  <span className="code">{selected.iata}</span> {airportName(selected, locale)}
                 </h3>
                 <p className="muted">
-                  {selected.city}, {countryName(selected.country, locale)} · {selected.icao}
+                  {airportCity(selected, locale)}, {countryName(selected.country, locale)} ·{' '}
+                  {selected.icao}
                 </p>
                 <dl className="facts facts-compact">
                   <div>
@@ -90,7 +97,7 @@ export function MapPage() {
                   </div>
                   <div>
                     <dt>{t(locale, 'weather.wind')}</dt>
-                    <dd>{formatWind(metar)}</dd>
+                    <dd>{formatWind(metar, locale)}</dd>
                   </div>
                   <div>
                     <dt>{t(locale, 'airport.elevation')}</dt>

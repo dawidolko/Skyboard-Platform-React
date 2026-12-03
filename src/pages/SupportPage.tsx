@@ -27,6 +27,7 @@ export function SupportPage() {
       lead={t(locale, 'support.lead')}
       sections={SECTIONS}
       next={['sources', 'accessibility', 'airports']}
+      photo="closing-wing"
     >
       <Section id="why" title={t(locale, 'support.why')}>
         <ul className="plain-list">

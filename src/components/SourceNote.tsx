@@ -4,6 +4,7 @@
  */
 import { formatStamp, isStale } from '../lib/data';
 import { intlLocale, t } from '../lib/i18n';
+import { sourceName } from '../lib/names';
 import { useLocale } from '../lib/router';
 
 interface SourceNoteProps {
@@ -18,7 +19,7 @@ export function SourceNote({ source, updatedAt, note }: SourceNoteProps) {
   return (
     <p className="source-note">
       <span>
-        {t(locale, 'source.label')}: {source}
+        {t(locale, 'source.label')}: {sourceName(source, locale)}
       </span>
       <span>
         {t(locale, 'source.updated', { date: formatStamp(updatedAt, intlLocale(locale)) })} UTC

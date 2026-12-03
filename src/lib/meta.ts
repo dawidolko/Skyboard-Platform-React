@@ -5,13 +5,20 @@
  */
 import { SITE_URL } from './config';
 import { t, type Locale, type MessageKey } from './i18n';
+import { airportCity, airportName } from './names';
 import { buildPath, type PageId } from './routes';
 
 interface MetaInput {
   locale: Locale;
   page: PageId;
   icao?: string;
-  airport?: { name: string; iata: string; city: string };
+  airport?: {
+    name: string;
+    iata: string;
+    city: string;
+    namePl?: string | null;
+    cityPl?: string | null;
+  };
 }
 
 function setTag(selector: string, attribute: string, value: string): void {
@@ -22,7 +29,11 @@ function setTag(selector: string, attribute: string, value: string): void {
 export function applyMeta({ locale, page, icao, airport }: MetaInput): void {
   const key = `meta.${page}` as const;
   const params = airport
-    ? { name: airport.name, iata: airport.iata, city: airport.city }
+    ? {
+        name: airportName(airport, locale),
+        iata: airport.iata,
+        city: airportCity(airport, locale),
+      }
     : undefined;
   const title = t(locale, `${key}.title` as MessageKey, params);
   const description = t(locale, `${key}.description` as MessageKey, params);

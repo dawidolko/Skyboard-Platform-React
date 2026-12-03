@@ -13,6 +13,7 @@ import {
   type WheelEvent,
 } from 'react';
 import { t } from '../lib/i18n';
+import { airportName } from '../lib/names';
 import { useLocale } from '../lib/router';
 import type { Outline } from '../lib/data';
 import type { Airport, Metar } from '../lib/types';
@@ -187,7 +188,7 @@ export default function MapInteractive({
 
       {hovered ? (
         <p className="map-readout">
-          <strong>{hovered.iata}</strong> {hovered.name}
+          <strong>{hovered.iata}</strong> {airportName(hovered, locale)}
           {hoveredMetar?.flightCategory ? ` · ${hoveredMetar.flightCategory}` : ''}
         </p>
       ) : null}

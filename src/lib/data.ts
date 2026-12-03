@@ -1,16 +1,20 @@
 /*
- * Snapshot loading for Skyboard: the small summary is bundled, the airport, weather and trend
- * snapshots and the map outline load on demand through TanStack Query. Also freshness checks
- * and the geographic helpers used by the lists and the map.
+ * Snapshot loading for Skyboard: the small summary is bundled; the airport, weather, TAF,
+ * trend and OpenSky aircraft snapshots and the map outline load on demand through TanStack
+ * Query, and the airports come with their Polish names from the Wikidata snapshot. Also
+ * freshness checks and the geographic helpers used by the lists and the map.
  */
 import { useQuery } from '@tanstack/react-query';
 import summaryJson from '../../data/summary.json';
 import { REFRESH_HOURS, STALE_FACTOR } from './config';
 import type {
+  AircraftSnapshot,
   AirportsSnapshot,
   Airport,
   Metar,
+  NamesSnapshot,
   Summary,
+  TafSnapshot,
   TrendSnapshot,
   WeatherSnapshot,
 } from './types';
@@ -28,8 +32,22 @@ export function useAirports() {
   return useQuery({
     queryKey: ['airports'],
     staleTime: Infinity,
-    queryFn: async () =>
-      (await import('../../data/airports.json')).default as unknown as AirportsSnapshot,
+    queryFn: async () => {
+      const [airports, names] = await Promise.all([
+        import('../../data/airports.json'),
+        import('../../data/names-pl.json'),
+      ]);
+      const snapshot = airports.default as unknown as AirportsSnapshot;
+      const polish = (names.default as unknown as NamesSnapshot).airports;
+      return {
+        ...snapshot,
+        airports: snapshot.airports.map((airport) => ({
+          ...airport,
+          namePl: polish[airport.icao]?.name ?? null,
+          cityPl: polish[airport.icao]?.city ?? null,
+        })),
+      };
+    },
   });
 }
 
@@ -39,6 +57,23 @@ export function useWeather() {
     staleTime: Infinity,
     queryFn: async () =>
       (await import('../../data/weather.json')).default as unknown as WeatherSnapshot,
+  });
+}
+
+export function useTaf() {
+  return useQuery({
+    queryKey: ['taf'],
+    staleTime: Infinity,
+    queryFn: async () => (await import('../../data/taf.json')).default as unknown as TafSnapshot,
+  });
+}
+
+export function useAircraft() {
+  return useQuery({
+    queryKey: ['aircraft'],
+    staleTime: Infinity,
+    queryFn: async () =>
+      (await import('../../data/aircraft.json')).default as unknown as AircraftSnapshot,
   });
 }
 

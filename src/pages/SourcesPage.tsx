@@ -1,12 +1,13 @@
 /*
- * Sources page: every data source with licence, access, refresh and status, the OpenSky
+ * Sources page: a photo header with the live counts, every data source with licence, access, refresh and status, the OpenSky
  * non-commercial terms, and the image, geometry and font credits.
  */
 import { PageLayout, Section, type SectionDef } from '../components/PageLayout';
 import { SourceNote } from '../components/SourceNote';
 import credits from '../../public/credits.json';
 import { SUMMARY } from '../lib/data';
-import { t, type MessageKey } from '../lib/i18n';
+import { formatNumber } from '../lib/format';
+import { intlLocale, t, type MessageKey } from '../lib/i18n';
 import { useLocale } from '../lib/router';
 import type { Credit } from '../lib/types';
 
@@ -40,35 +41,36 @@ const ROWS: SourceRow[] = [
     status: 'status.connected',
   },
   {
-    name: 'AeroDataBox',
-    url: 'https://aerodatabox.com/',
-    gives: 'sources.aerodataboxGives',
-    licence: 'sources.perTerms',
-    status: 'status.notConnected',
+    name: 'Wikidata',
+    url: 'https://www.wikidata.org/',
+    gives: 'sources.wikidataGives',
+    licence: 'sources.cc0',
+    status: 'status.connected',
   },
   {
     name: 'OpenSky Network',
     url: 'https://opensky-network.org/',
     gives: 'sources.openskyGives',
     licence: 'sources.nonCommercial',
-    status: 'status.notConnected',
+    status: 'status.connected',
   },
 ];
 
-const OTHER: Array<{ name: string; url: string; what: MessageKey; licence: string }> = [
-  {
-    name: 'Natural Earth',
-    url: 'https://www.naturalearthdata.com/',
-    what: 'sources.geoWhat',
-    licence: 'Public domain',
-  },
-  {
-    name: 'IBM Plex',
-    url: 'https://github.com/IBM/plex',
-    what: 'sources.fontWhat',
-    licence: 'SIL Open Font License 1.1',
-  },
-];
+const OTHER: Array<{ name: string; url: string; what: MessageKey; licence: MessageKey | string }> =
+  [
+    {
+      name: 'Natural Earth',
+      url: 'https://www.naturalearthdata.com/',
+      what: 'sources.geoWhat',
+      licence: 'sources.publicDomain',
+    },
+    {
+      name: 'IBM Plex',
+      url: 'https://github.com/IBM/plex',
+      what: 'sources.fontWhat',
+      licence: 'SIL Open Font License 1.1',
+    },
+  ];
 
 export function SourcesPage() {
   const locale = useLocale();
@@ -79,6 +81,25 @@ export function SourcesPage() {
       sections={SECTIONS}
       next={['support', 'accessibility', 'airports']}
       stamp={<SourceNote source={SUMMARY.source} updatedAt={SUMMARY.updatedAt} />}
+      photo="hero-wing"
+      figures={[
+        {
+          label: t(locale, 'sources.figureConnected'),
+          value: `${ROWS.filter((row) => row.status === 'status.connected').length} / ${ROWS.length}`,
+        },
+        {
+          label: t(locale, 'sources.figureAirports'),
+          value: formatNumber(SUMMARY.airports, locale, 0),
+        },
+        {
+          label: t(locale, 'sources.figureMetars'),
+          value: formatNumber(SUMMARY.observed, locale, 0),
+        },
+        {
+          label: t(locale, 'sources.figureUpdated'),
+          value: `${new Intl.DateTimeFormat(intlLocale(locale), { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }).format(new Date(SUMMARY.updatedAt))} UTC`,
+        },
+      ]}
     >
       <Section id="data" title={t(locale, 'sources.data')} lead={t(locale, 'sources.dataLead')}>
         <div
@@ -87,7 +108,7 @@ export function SourcesPage() {
           role="region"
           aria-label={t(locale, 'sources.data')}
         >
-          <table>
+          <table className="table-stack">
             <caption className="sr-only">{t(locale, 'sources.data')}</caption>
             <thead>
               <tr>
@@ -105,9 +126,11 @@ export function SourcesPage() {
                       {row.name}
                     </a>
                   </th>
-                  <td>{t(locale, row.gives)}</td>
-                  <td>{t(locale, row.licence)}</td>
-                  <td>{t(locale, row.status)}</td>
+                  <td className="cell-wide" data-label={t(locale, 'sources.colGives')}>
+                    {t(locale, row.gives)}
+                  </td>
+                  <td data-label={t(locale, 'sources.colLicence')}>{t(locale, row.licence)}</td>
+                  <td data-label={t(locale, 'sources.colStatus')}>{t(locale, row.status)}</td>
                 </tr>
               ))}
             </tbody>
@@ -141,12 +164,12 @@ export function SourcesPage() {
           {(credits as Credit[]).map((credit) => (
             <li key={credit.file}>
               <a href={credit.source} rel="noopener noreferrer" target="_blank">
-                {credit.title}
+                {locale === 'pl' ? credit.titlePl : credit.title}
               </a>
               {' — '}
               {credit.author},{' '}
               <a href={credit.licenseUrl} rel="noopener noreferrer" target="_blank">
-                {credit.license}
+                {locale === 'pl' && credit.licensePl ? credit.licensePl : credit.license}
               </a>
             </li>
           ))}
@@ -156,7 +179,10 @@ export function SourcesPage() {
                 {item.name}
               </a>
               {' — '}
-              {t(locale, item.what)}, {item.licence}
+              {t(locale, item.what)},{' '}
+              {item.licence.startsWith('sources.')
+                ? t(locale, item.licence as MessageKey)
+                : item.licence}
             </li>
           ))}
         </ul>

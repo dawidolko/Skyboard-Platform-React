@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   refresh:
-    name: Fetch OurAirports and METAR snapshots
+    name: Fetch OurAirports, METAR, TAF and OpenSky snapshots
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -29,7 +29,7 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: Fetch airports and weather
+      - name: Fetch airports, Polish names, METAR, TAF and aircraft
         run: npm run fetch:all
 
       - name: Commit updated snapshots and trigger the deploy
@@ -39,8 +39,8 @@ jobs:
           if [ -n "$(git status --porcelain data)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/airports.json data/weather.json data/trend.json data/summary.json
-            git commit -m "chore(data): refresh OurAirports and METAR snapshots"
+            git add data/airports.json data/weather.json data/trend.json data/summary.json data/names-pl.json data/taf.json data/aircraft.json
+            git commit -m "chore(data): refresh airport, weather and aircraft snapshots"
             git push
             gh workflow run deploy.yml --ref main
           fi
