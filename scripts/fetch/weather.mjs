@@ -4,7 +4,8 @@
  * report per airport), data/taf.json (the current TAF per airport), data/trend.json
  * (the last 24 hours of reports for Polish airports) and data/summary.json (the figures shown
  * in the home page hero and the Polish extremes, with the Polish city names from data/names-pl.json when present).
- * Every record is validated; a changed upstream shape fails the job.
+ * Every record is validated; a changed upstream shape fails the job. A 5xx answer or a
+ * network error is retried three times with a growing pause before the job gives up.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -21,7 +22,20 @@ const FEATURED = ['EPWA', 'EPKK', 'EPGD', 'EPKT', 'EPWR', 'EPPO'];
 
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 
-async function fetchRecords(ids, hours) {
+async function withRetry(task) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await task();
+    } catch (error) {
+      const transient = !/ 4\d\d$/.test(error.message);
+      if (!transient || attempt === 3) throw error;
+      console.log(`${error.message}, attempt ${attempt} of 3`);
+      await sleep(5000 * attempt);
+    }
+  }
+}
+
+async function fetchRecordsOnce(ids, hours) {
   const query = `ids=${encodeURIComponent(ids.join(','))}&format=json${hours ? `&hours=${hours}` : ''}`;
   const response = await fetch(`${METAR_URL}?${query}`, {
     headers: { Accept: 'application/json', 'User-Agent': USER_AGENT },
@@ -36,6 +50,8 @@ async function fetchRecords(ids, hours) {
   data.forEach(validateMetarRecord);
   return data;
 }
+
+const fetchRecords = (ids, hours) => withRetry(() => fetchRecordsOnce(ids, hours));
 
 async function fetchTafs(ids) {
   const response = await fetch(`${TAF_URL}?ids=${encodeURIComponent(ids.join(','))}&format=json`, {
