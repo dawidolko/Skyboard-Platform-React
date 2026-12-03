@@ -2,25 +2,27 @@
 
 Checked on 2026-11-30. Each source is checked again before v1.0.0: the endpoint, the rate limits, the terms and the attribution text.
 
-| Source                       | What it gives                                          | Access                                       | Terms                                              |
-| ---------------------------- | ------------------------------------------------------ | -------------------------------------------- | -------------------------------------------------- |
-| OpenSky Network API          | Live aircraft positions                                | Free account for higher limits               | Non-commercial and research use only               |
-| AeroDataBox API              | Schedules, departures, arrivals, delays, cancellations | Key, free tier; never exposed to the browser | Per its terms; cached to stay inside the free tier |
-| Natural Earth                | Country outlines (map geometry, built once)            | Public download                              | Public domain                                      |
-| OurAirports                  | Airports, runways, frequencies                         | Public CSV                                   | Public domain                                      |
-| aviationweather.gov Data API | METAR and TAF weather reports                          | Public, no key                               | US government work, public domain                  |
+| Source                       | What it gives                                    | Access                               | Terms                                |
+| ---------------------------- | ------------------------------------------------ | ------------------------------------ | ------------------------------------ |
+| OurAirports                  | Airports, runways                                | Public CSV, no key                   | Public domain                        |
+| aviationweather.gov Data API | METAR and TAF weather reports                    | Public, no key                       | US government work, public domain    |
+| OpenSky Network REST API     | Aircraft over Poland (one state-vector snapshot) | Anonymous access, no account, no key | Non-commercial and research use only |
+| Wikidata                     | Polish airport and city names                    | Public SPARQL endpoint, no key       | CC0                                  |
+| Natural Earth                | Country outlines (map geometry, built once)      | Public download                      | Public domain                        |
 
-Refresh: live (cached at the edge for a minute).
+Refresh: every three hours by the scheduled job; the browser reads only the committed snapshots.
 
 ## Rules
 
-- A source that needs a key is called only by a job or the Worker, never by the browser.
-- Each job stays well inside the source's free limits and caches what it can.
+- No source needs a key; nothing keyed is called by a job or by the browser.
+- Each job stays well inside the source's free limits (OpenSky: one anonymous request per run) and keeps the previous file when a source cannot be reached.
 - Each screen shows the source's attribution and the time of the last update.
 
-## Status (2026-12-02)
+## Status (2026-12-03)
 
 - **OurAirports:** connected, about 387 airports (Poland, European large airports and four world hubs), validated per record.
-- **aviationweather.gov:** connected, latest METAR per airport plus 24 hours of history for Polish airports (`data/trend.json`), summary in `data/summary.json`. No CORS, so the browser reads the committed snapshot; the Worker also offers `/api/metar/:icao`.
-- **AeroDataBox, OpenSky:** not connected; they need keys and the deployed Worker. OpenSky is called with an OAuth2 client and stays inside its non-commercial terms; the Sources page states this.
+- **aviationweather.gov:** connected, latest METAR per airport, 24 hours of history for Polish airports (`data/trend.json`), TAF for Polish airports (`data/taf.json`), summary in `data/summary.json`.
+- **OpenSky Network:** connected anonymously, one snapshot of the aircraft over Poland per run (`data/aircraft.json`), stated as non-commercial use on the Sources page.
+- **Wikidata:** Polish names of airports and cities (`data/names-pl.json`).
+- Scheduled departures and delays (AeroDataBox) are not used: they need a key, and the app stays keyless.
 - Refresh: every three hours; a snapshot older than nine hours is labelled stale.

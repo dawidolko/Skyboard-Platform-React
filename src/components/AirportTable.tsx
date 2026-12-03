@@ -1,10 +1,11 @@
 /*
  * Airport table used by the list and the map alternative: codes link to the airport page, a
  * select button (map page) marks the airport on the map, and the METAR category and
- * temperature come from the latest snapshot.
+ * temperature come from the latest snapshot. On phones each row becomes a labelled card.
  */
 import { countryName, formatTemp } from '../lib/format';
 import { t } from '../lib/i18n';
+import { airportCity, airportName } from '../lib/names';
 import { Link, useLocale } from '../lib/router';
 import { buildPath } from '../lib/routes';
 import type { Airport, Metar } from '../lib/types';
@@ -23,7 +24,7 @@ export function AirportTable({ rows, metars, caption, selected, onSelect }: Airp
   if (rows.length === 0) return <p className="muted">{t(locale, 'common.noResults')}</p>;
   return (
     <div className="table-scroll" tabIndex={0} role="region" aria-label={caption}>
-      <table>
+      <table className="table-stack">
         <caption className="sr-only">{caption}</caption>
         <thead>
           <tr>
@@ -52,18 +53,22 @@ export function AirportTable({ rows, metars, caption, selected, onSelect }: Airp
                   <span className="code-sub">{airport.icao}</span>
                 </Link>
               </th>
-              <td>{airport.name}</td>
-              <td>{airport.city}</td>
-              <td>{countryName(airport.country, locale)}</td>
-              <td>{formatTemp(metars[airport.icao])}</td>
-              <td>
+              <td className="cell-wide" data-label={t(locale, 'table.airport')}>
+                {airportName(airport, locale)}
+              </td>
+              <td data-label={t(locale, 'table.city')}>{airportCity(airport, locale)}</td>
+              <td data-label={t(locale, 'table.country')}>
+                {countryName(airport.country, locale)}
+              </td>
+              <td data-label={t(locale, 'weather.temp')}>{formatTemp(metars[airport.icao])}</td>
+              <td data-label={t(locale, 'weather.category')}>
                 <Pill category={metars[airport.icao]?.flightCategory} />
               </td>
               {onSelect ? (
                 <td>
                   <button
                     type="button"
-                    className="btn btn-small"
+                    className="btn btn-ghost btn-small"
                     aria-pressed={airport.icao === selected}
                     onClick={() => onSelect(airport.icao)}
                   >

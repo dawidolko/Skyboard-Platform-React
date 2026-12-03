@@ -1,17 +1,21 @@
 /*
- * Airport page: codes and position (OurAirports), the latest METAR with a 24 hour temperature
- * trend for Polish airports, runways, the live board state and the five nearest airports.
+ * Airport page: a photo header with the current conditions, codes and position (OurAirports),
+ * the latest METAR read out in words with a 24 hour temperature trend for Polish airports,
+ * runways, the TAF forecast read out in words and a carousel of the ten nearest airports.
  */
 import { useMemo } from 'react';
-import { FlightBoard } from '../components/FlightBoard';
+import { AirportStrip } from '../components/AirportStrip';
 import { PageLayout, Section, type SectionDef } from '../components/PageLayout';
 import { Pill } from '../components/Pill';
 import { SourceNote } from '../components/SourceNote';
 import { StatTile } from '../components/StatTile';
+import { TafForecast } from '../components/TafForecast';
 import { TrendChart } from '../components/TrendChart';
 import { distanceKm, useAirports, useTrend, useWeather } from '../lib/data';
-import { countryName, formatObserved, formatTemp, formatWind } from '../lib/format';
+import { countryName, formatNumber, formatObserved, formatTemp, formatWind } from '../lib/format';
 import { t } from '../lib/i18n';
+import { readMetar } from '../lib/metar';
+import { airportCity, airportName, airportType, runwaySurface } from '../lib/names';
 import { Link, useLocale } from '../lib/router';
 import { buildPath } from '../lib/routes';
 import { RELATED_AIRWISE_URL } from '../lib/support';
@@ -20,8 +24,8 @@ import { NotFoundPage } from './NotFoundPage';
 const SECTIONS: SectionDef[] = [
   { id: 'overview', label: 'airport.overview' },
   { id: 'weather', label: 'airport.weather' },
+  { id: 'forecast', label: 'airport.forecast' },
   { id: 'runways', label: 'airport.runways' },
-  { id: 'board', label: 'airport.board' },
   { id: 'nearby', label: 'airport.nearby' },
 ];
 
@@ -39,7 +43,7 @@ export function AirportPage({ icao }: { icao: string }) {
       .filter((a) => a.icao !== airport.icao)
       .map((a) => ({ airport: a, km: distanceKm(airport, a) }))
       .sort((a, b) => a.km - b.km)
-      .slice(0, 5);
+      .slice(0, 10);
   }, [airport, airports.data]);
 
   if (airports.isLoading) {
@@ -60,16 +64,27 @@ export function AirportPage({ icao }: { icao: string }) {
 
   return (
     <PageLayout
-      title={`${airport.name} (${airport.iata})`}
+      title={`${airportName(airport, locale)} (${airport.iata})`}
       lead={t(locale, 'airport.lead', {
         icao: airport.icao,
-        city: airport.city,
+        city: airportCity(airport, locale),
         country: countryName(airport.country, locale),
       })}
       sections={SECTIONS}
       next={['weather', 'map', 'airports']}
       stamp={stamp}
       breadcrumb={[{ label: t(locale, 'nav.airports'), href: buildPath(locale, 'airports') }]}
+      photo="head-tower"
+      figures={[
+        { label: t(locale, 'weather.category'), value: metar?.flightCategory ?? '—' },
+        { label: t(locale, 'weather.temp'), value: formatTemp(metar) },
+        { label: t(locale, 'weather.wind'), value: formatWind(metar, locale) },
+        {
+          label: t(locale, 'airport.elevation'),
+          value:
+            airport.elevationM !== null ? `${formatNumber(airport.elevationM, locale, 0)} m` : '—',
+        },
+      ]}
     >
       <Section id="overview" title={t(locale, 'airport.overview')}>
         <dl className="facts">
@@ -86,12 +101,12 @@ export function AirportPage({ icao }: { icao: string }) {
           <div>
             <dt>{t(locale, 'airport.coordinates')}</dt>
             <dd>
-              {airport.lat.toFixed(4)}, {airport.lon.toFixed(4)}
+              {formatNumber(airport.lat, locale, 4)}; {formatNumber(airport.lon, locale, 4)}
             </dd>
           </div>
           <div>
             <dt>{t(locale, 'airport.type')}</dt>
-            <dd>{airport.type.replace('_', ' ')}</dd>
+            <dd>{airportType(airport.type, locale)}</dd>
           </div>
         </dl>
         <p className="link-row">
@@ -113,7 +128,7 @@ export function AirportPage({ icao }: { icao: string }) {
           <>
             <div className="tile-grid">
               <StatTile label={t(locale, 'weather.temp')} value={formatTemp(metar)} />
-              <StatTile label={t(locale, 'weather.wind')} value={formatWind(metar)} />
+              <StatTile label={t(locale, 'weather.wind')} value={formatWind(metar, locale)} />
               <StatTile
                 label={t(locale, 'weather.qnh')}
                 value={metar.qnhHpa !== null ? `${metar.qnhHpa}` : '—'}
@@ -130,9 +145,23 @@ export function AirportPage({ icao }: { icao: string }) {
               </div>
             </div>
             {metar.rawOb ? (
-              <p className="raw-metar" aria-label={t(locale, 'weather.raw')}>
-                {metar.rawOb}
-              </p>
+              <>
+                <p className="raw-metar" aria-label={t(locale, 'weather.raw')}>
+                  {metar.rawOb}
+                </p>
+                <div className="metar-reading">
+                  <h3>{t(locale, 'metar.reading')}</h3>
+                  <dl>
+                    {readMetar(metar.rawOb, locale).map((line) => (
+                      <div key={line.label}>
+                        <dt>{line.label}</dt>
+                        <dd>{line.text}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <p className="muted">{t(locale, 'metar.readingNote')}</p>
+                </div>
+              </>
             ) : null}
             <p className="muted">
               <Link href={`${buildPath(locale, 'weather')}#categories`}>
@@ -153,6 +182,14 @@ export function AirportPage({ icao }: { icao: string }) {
         ) : (
           <p className="muted">{t(locale, 'weather.unavailable')}</p>
         )}
+      </Section>
+
+      <Section
+        id="forecast"
+        title={t(locale, 'airport.forecast')}
+        lead={t(locale, 'airport.forecastLead')}
+      >
+        <TafForecast icao={airport.icao} />
       </Section>
 
       <Section id="runways" title={t(locale, 'airport.runways')}>
@@ -181,7 +218,7 @@ export function AirportPage({ icao }: { icao: string }) {
                     </th>
                     <td>{runway.lengthM !== null ? `${runway.lengthM} m` : '—'}</td>
                     <td>{runway.widthM !== null ? `${runway.widthM} m` : '—'}</td>
-                    <td>{runway.surface ?? '—'}</td>
+                    <td>{runwaySurface(runway.surface, locale)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -192,26 +229,21 @@ export function AirportPage({ icao }: { icao: string }) {
         )}
       </Section>
 
-      <Section id="board" title={t(locale, 'airport.board')}>
-        <FlightBoard icao={airport.icao} />
-      </Section>
-
       <Section
         id="nearby"
         title={t(locale, 'airport.nearby')}
         lead={t(locale, 'airport.nearbyLead')}
       >
-        <ul className="nearby">
-          {nearby.map(({ airport: other, km }) => (
-            <li key={other.icao}>
-              <Link href={buildPath(locale, 'airport', other.icao)} className="nearby-card">
-                <span className="code">{other.iata}</span>
-                <span>{other.city}</span>
-                <span className="muted">{Math.round(km)} km</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <AirportStrip
+          key={airport.icao}
+          id="nearby"
+          label={t(locale, 'airport.nearby')}
+          items={nearby.map(({ airport: other, km }) => ({
+            airport: other,
+            km,
+            metar: weather.data?.metars[other.icao],
+          }))}
+        />
       </Section>
     </PageLayout>
   );

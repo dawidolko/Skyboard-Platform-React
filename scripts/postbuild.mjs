@@ -17,7 +17,6 @@ const lang = {
 };
 const airports = JSON.parse(readFileSync(resolve('data/airports.json'), 'utf8')).airports;
 const summary = JSON.parse(readFileSync(resolve('data/summary.json'), 'utf8'));
-const apiUrl = (process.env.VITE_API_URL ?? '').replace(/\/+$/, '');
 const template = readFileSync(resolve(dist, 'index.html'), 'utf8');
 
 const escapeHtml = (value) =>
@@ -45,7 +44,7 @@ const csp = [
   "style-src-attr 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
-  `connect-src 'self'${apiUrl ? ` ${apiUrl}` : ''}`,
+  "connect-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

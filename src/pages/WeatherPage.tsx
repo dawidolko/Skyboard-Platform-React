@@ -1,24 +1,24 @@
 /*
- * Weather page: category overview with the VFR/MVFR/IFR/LIFR legend, the 24 hour Polish trend,
- * the airports under restricted conditions and a sortable, filterable, paginated METAR table.
+ * Weather page: a photo header with the live counts and the Polish extremes, the VFR/MVFR/IFR/LIFR legend, the 24 hour Polish trend,
+ * a carousel and a list of the airports under restricted conditions and a sortable, filterable, paginated METAR table.
  */
 import { useMemo } from 'react';
 import { Link as RouterLink } from '../lib/router';
+import { AirportStrip } from '../components/AirportStrip';
 import { PageLayout, Section, type SectionDef } from '../components/PageLayout';
 import { paginate, Pagination, readPaging } from '../components/Pagination';
 import { Pill } from '../components/Pill';
 import { SourceNote } from '../components/SourceNote';
-import { StatTile } from '../components/StatTile';
 import { TrendChart } from '../components/TrendChart';
 import { SUMMARY, useAirports, useWeather } from '../lib/data';
-import { countryName, formatObserved, formatTemp, formatWind } from '../lib/format';
+import { countryName, formatNumber, formatObserved, formatTemp, formatWind } from '../lib/format';
 import { t, type MessageKey } from '../lib/i18n';
+import { airportCity } from '../lib/names';
 import { useLocale, useSearchParams } from '../lib/router';
 import { buildPath } from '../lib/routes';
 import { CATEGORIES } from '../lib/types';
 
 const SECTIONS: SectionDef[] = [
-  { id: 'overview', label: 'weather.overview' },
   { id: 'categories', label: 'weather.categories' },
   { id: 'trend', label: 'weather.trend' },
   { id: 'restricted', label: 'weather.restricted' },
@@ -102,6 +102,41 @@ export function WeatherPage() {
     );
   };
 
+  const place = (p: typeof SUMMARY.warmest) =>
+    p ? ((locale === 'pl' ? (p.cityPl ?? p.city) : p.city) ?? p.icao) : '—';
+  const figures = [
+    {
+      label: t(locale, 'stat.observed'),
+      value: `${formatNumber(SUMMARY.observed, locale, 0)} / ${formatNumber(SUMMARY.airports, locale, 0)}`,
+    },
+    {
+      label: t(locale, 'weather.restrictedShort'),
+      value: formatNumber(SUMMARY.categories.IFR + SUMMARY.categories.LIFR, locale, 0),
+    },
+    {
+      label: t(locale, 'weather.warmestIn', { city: place(SUMMARY.warmest) }),
+      value: SUMMARY.warmest ? `${formatNumber(SUMMARY.warmest.tempC ?? 0, locale)}°C` : '—',
+    },
+    {
+      label: t(locale, 'weather.coldestIn', { city: place(SUMMARY.coldest) }),
+      value: SUMMARY.coldest ? `${formatNumber(SUMMARY.coldest.tempC ?? 0, locale)}°C` : '—',
+    },
+  ];
+
+  const worst = useMemo(
+    () =>
+      [...restricted]
+        .sort(
+          (a, b) =>
+            Number(b.country === 'PL') - Number(a.country === 'PL') ||
+            (CATEGORY_ORDER[metars[a.icao]?.flightCategory ?? ''] ?? 9) -
+              (CATEGORY_ORDER[metars[b.icao]?.flightCategory ?? ''] ?? 9),
+        )
+        .slice(0, 12)
+        .map((airport) => ({ airport, metar: metars[airport.icao] })),
+    [restricted, metars],
+  );
+
   const stamp = weather.data ? (
     <SourceNote source={weather.data.source} updatedAt={weather.data.updatedAt} />
   ) : null;
@@ -113,34 +148,9 @@ export function WeatherPage() {
       sections={SECTIONS}
       next={['airports', 'map', 'board']}
       stamp={stamp}
+      photo="head-clouds"
+      figures={figures}
     >
-      <Section id="overview" title={t(locale, 'weather.overview')}>
-        <div className="tile-grid">
-          <StatTile
-            label={t(locale, 'stat.observed')}
-            value={SUMMARY.observed}
-            unit={` / ${SUMMARY.airports}`}
-          />
-          <StatTile
-            label={t(locale, 'stat.restricted')}
-            value={SUMMARY.categories.IFR + SUMMARY.categories.LIFR}
-            caption={t(locale, 'stat.restrictedCaption')}
-          />
-          <StatTile
-            label={t(locale, 'weather.warmest')}
-            value={SUMMARY.warmest?.tempC ?? '—'}
-            unit="°C"
-            caption={SUMMARY.warmest?.icao}
-          />
-          <StatTile
-            label={t(locale, 'weather.coldest')}
-            value={SUMMARY.coldest?.tempC ?? '—'}
-            unit="°C"
-            caption={SUMMARY.coldest?.icao}
-          />
-        </div>
-      </Section>
-
       <Section
         id="categories"
         title={t(locale, 'weather.categories')}
@@ -188,11 +198,13 @@ export function WeatherPage() {
           <p className="muted">{t(locale, 'home.watchNone')}</p>
         ) : (
           <>
+            <AirportStrip id="restricted" label={t(locale, 'weather.restricted')} items={worst} />
+            <h3 className="list-title">{t(locale, 'weather.restrictedAll')}</h3>
             <ul className="watch-list watch-wide">
               {paginate(restricted, rPage, rSize).map((a) => (
                 <li key={a.icao}>
                   <RouterLink href={buildPath(locale, 'airport', a.icao)}>
-                    <span className="code">{a.iata}</span> {a.city}
+                    <span className="code">{a.iata}</span> {airportCity(a, locale)}
                   </RouterLink>
                   <span className="muted">{countryName(a.country, locale)}</span>
                   <Pill category={metars[a.icao]?.flightCategory} />
@@ -263,12 +275,12 @@ export function WeatherPage() {
                   <th scope="row">
                     <RouterLink href={buildPath(locale, 'airport', a.icao)} className="code-link">
                       <span className="code">{a.iata}</span>
-                      <span className="code-sub">{a.city}</span>
+                      <span className="code-sub">{airportCity(a, locale)}</span>
                     </RouterLink>
                   </th>
                   <td>{countryName(a.country, locale)}</td>
                   <td>{formatTemp(metars[a.icao])}</td>
-                  <td>{formatWind(metars[a.icao])}</td>
+                  <td>{formatWind(metars[a.icao], locale)}</td>
                   <td>{metars[a.icao]?.qnhHpa ?? '—'}</td>
                   <td>
                     <Pill category={metars[a.icao]?.flightCategory} />

@@ -1,9 +1,9 @@
 /*
- * Small formatting helpers: country names from ISO codes, wind and temperature text and the
- * observation time of a METAR in UTC.
+ * Small formatting helpers: country names from ISO codes, numbers in the visitor's locale,
+ * wind and temperature text and the observation time of a METAR in UTC.
  */
 import type { Metar } from './types';
-import { intlLocale, type Locale } from './i18n';
+import { intlLocale, t, type Locale } from './i18n';
 
 export function countryName(code: string, locale: Locale): string {
   try {
@@ -13,9 +13,14 @@ export function countryName(code: string, locale: Locale): string {
   }
 }
 
-export function formatWind(metar: Metar | undefined): string {
+export function formatNumber(value: number, locale: Locale, digits = 1): string {
+  return new Intl.NumberFormat(intlLocale(locale), { maximumFractionDigits: digits }).format(value);
+}
+
+export function formatWind(metar: Metar | undefined, locale: Locale = 'en'): string {
   if (!metar || metar.windKt === null) return '—';
-  return `${metar.windDir ?? 'VRB'}° ${metar.windKt} kt`;
+  if (metar.windDir === null) return `${t(locale, 'weather.variable')} ${metar.windKt} kt`;
+  return `${metar.windDir}° ${metar.windKt} kt`;
 }
 
 export function formatTemp(metar: Metar | undefined): string {

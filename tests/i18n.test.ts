@@ -45,7 +45,7 @@ describe('Skyboard i18n usage', () => {
       .map((file) => readFileSync(file, 'utf8'))
       .join('\n');
     const used = new Set([...source.matchAll(/'([a-z0-9]+\.[A-Za-z0-9.]+)'/g)].map((m) => m[1]));
-    const dynamic = /^(meta\.|cat\.)/;
+    const dynamic = /^(meta\.|cat\.|metar\.wx\.|metar\.cloud\.)/;
     const keys = Object.keys(en);
     for (const key of used) {
       if (

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased (2026-12-03)
+
+- Keyless: the Cloudflare Worker and its keys are gone. Aircraft over Poland come from one anonymous OpenSky snapshot per refresh, TAF forecasts for Polish airports are decoded into plain words, and Polish airport and city names come from Wikidata.
+- Departure-hall identity: Barlow Semi Condensed headings in the manner of terminal signs, a sign-yellow accent, departure-board tables in board black in both themes, flight-strip airport cards with a band per flight category, square flap tags for categories.
+- Controls: one 44 px height and 3 px radius for inputs, selects, buttons, pagination and the header group; selects have their own chevron with room to spare, labels sit above fields, placeholders are shorter, focus rings use the accent, dark and light set `color-scheme`, numbers use tabular figures and units stay on the number's line.
+
 ## 1.0.0-rc.1 (2026-12-02)
 
 - Review of the 0.2.0 build: the Worker never sent the OpenSky credentials (it called the API anonymously) and accepted any numeric bounds; it now uses the OAuth2 client flow, validates and caps the bounds, bounds its caches and rate-limit map, sets security headers and has a hardening test suite. The Open Graph image was an SVG (not rendered by social networks) and is now a 1200x630 PNG. The page had no routes, no CSP and only `?lang=` for languages.

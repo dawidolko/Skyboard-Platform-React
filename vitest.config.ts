@@ -1,5 +1,5 @@
 /*
- * Vitest configuration for Skyboard unit tests (CSV parser, METAR parser, Hono Worker, i18n).
+ * Vitest configuration for Skyboard unit tests (CSV parser, METAR and TAF readers, i18n).
  */
 import { defineConfig } from 'vitest/config';
 

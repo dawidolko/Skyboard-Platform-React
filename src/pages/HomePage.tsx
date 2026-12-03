@@ -1,10 +1,12 @@
 /*
- * Home page: photographic hero with the airport search and live METAR widgets, conditions across
+ * Home page: photographic hero with the airport search and live METAR widgets, a carousel of
+ * the Polish airports with their latest METAR, conditions across
  * the airports, a 24 hour Polish trend, a map preview, how it works, source status, audience,
  * FAQ and a closing call to action. Every number comes from the latest snapshot.
  */
 import { useState, type FormEvent } from 'react';
 import { AirportMap } from '../components/AirportMap';
+import { AirportStrip } from '../components/AirportStrip';
 import { FlapBoard } from '../components/FlapBoard';
 import { Icon } from '../components/Icons';
 import { LazyOnView } from '../components/LazyOnView';
@@ -16,7 +18,9 @@ import { StatTile } from '../components/StatTile';
 import { TrendChart } from '../components/TrendChart';
 import { useReveal } from '../hooks/motion';
 import { formatStamp, isStale, SUMMARY, useAirports, useWeather } from '../lib/data';
+import { formatNumber } from '../lib/format';
 import { intlLocale, t, type MessageKey } from '../lib/i18n';
+import { airportCity, placeLabel } from '../lib/names';
 import { Link, navigate, useLocale } from '../lib/router';
 import { buildPath } from '../lib/routes';
 import { GITHUB_SPONSORS_URL, PATRONITE_URL } from '../lib/support';
@@ -118,15 +122,15 @@ function Hero() {
         />
         <StatTile
           label={t(locale, 'stat.meanTemp')}
-          value={latest !== undefined ? `${latest}` : '—'}
+          value={latest !== undefined ? formatNumber(latest, locale) : '—'}
           unit="°C"
           caption={t(locale, 'stat.meanTempCaption')}
         >
           <Sparkline
             values={temps}
             label={t(locale, 'stat.sparkLabel', {
-              min: Math.min(...temps),
-              max: Math.max(...temps),
+              min: formatNumber(Math.min(...temps), locale),
+              max: formatNumber(Math.max(...temps), locale),
             })}
           />
         </StatTile>
@@ -134,12 +138,38 @@ function Hero() {
           label={t(locale, 'stat.windiest')}
           value={windiest?.windKt ?? '—'}
           unit=" kt"
-          caption={
-            windiest
-              ? t(locale, 'stat.windiestCaption', { icao: windiest.icao })
-              : t(locale, 'stat.none')
-          }
+          caption={windiest ? placeLabel(windiest, locale) : t(locale, 'stat.none')}
         />
+      </div>
+    </section>
+  );
+}
+
+function PolandNow() {
+  const locale = useLocale();
+  const airports = useAirports();
+  const weather = useWeather();
+  const items = (airports.data?.airports ?? [])
+    .filter((a) => a.country === 'PL' && weather.data?.metars[a.icao])
+    .sort((a, b) => airportCity(a, locale).localeCompare(airportCity(b, locale), locale))
+    .map((airport) => ({ airport, metar: weather.data?.metars[airport.icao] }));
+
+  return (
+    <section id="poland" className="section" aria-labelledby="poland-title">
+      <div className="container">
+        <Reveal>
+          <h2 id="poland-title">{t(locale, 'home.polandTitle')}</h2>
+          <p className="muted section-lead">{t(locale, 'home.polandLead')}</p>
+        </Reveal>
+        <div className="strip-slot">
+          {items.length ? (
+            <AirportStrip id="home-poland" label={t(locale, 'home.polandTitle')} items={items} />
+          ) : (
+            <p className="muted" role="status">
+              {t(locale, 'common.loading')}
+            </p>
+          )}
+        </div>
       </div>
     </section>
   );
@@ -203,7 +233,7 @@ function Conditions() {
                 {watch.map((a) => (
                   <li key={a.icao}>
                     <Link href={buildPath(locale, 'airport', a.icao)}>
-                      <span className="code">{a.iata}</span> {a.city}
+                      <span className="code">{a.iata}</span> {airportCity(a, locale)}
                     </Link>
                     <span className="muted">{a.country}</span>
                   </li>
@@ -274,7 +304,7 @@ function MapSection() {
             <div className="map-frame map-loading" aria-busy="true" />
           )}
         </LazyOnView>
-        <p className="text-center">
+        <p className="text-center map-more">
           <Link className="btn btn-ghost" href={buildPath(locale, 'map')}>
             {t(locale, 'home.mapOpen')}
           </Link>
@@ -313,11 +343,11 @@ function How() {
 function Status() {
   const locale = useLocale();
   const stale = isStale(SUMMARY.updatedAt);
-  const rows: Array<{ name: string; state: 'live' | 'off'; note: MessageKey }> = [
-    { name: 'OurAirports', state: 'live', note: 'status.ourairports' },
-    { name: 'aviationweather.gov', state: 'live', note: 'status.metar' },
-    { name: 'AeroDataBox', state: 'off', note: 'status.aerodatabox' },
-    { name: 'OpenSky Network', state: 'off', note: 'status.opensky' },
+  const rows: Array<{ name: string; note: MessageKey }> = [
+    { name: 'OurAirports', note: 'status.ourairports' },
+    { name: 'aviationweather.gov', note: 'status.metar' },
+    { name: 'OpenSky Network', note: 'status.opensky' },
+    { name: 'Wikidata', note: 'status.wikidata' },
   ];
   return (
     <section id="status" className="section band" aria-labelledby="status-title">
@@ -331,12 +361,8 @@ function Status() {
             <li key={row.name}>
               <Reveal className="card status-card">
                 <p className="status-name">{row.name}</p>
-                <p className={`status-state status-${row.state}`}>
-                  {row.state === 'live'
-                    ? stale
-                      ? t(locale, 'source.stale')
-                      : t(locale, 'status.connected')
-                    : t(locale, 'status.notConnected')}
+                <p className="status-state status-live">
+                  {stale ? t(locale, 'source.stale') : t(locale, 'status.connected')}
                 </p>
                 <p className="muted">{t(locale, row.note)}</p>
               </Reveal>
@@ -434,6 +460,7 @@ export function HomePage() {
   return (
     <>
       <Hero />
+      <PolandNow />
       <Conditions />
       <Trend />
       <MapSection />

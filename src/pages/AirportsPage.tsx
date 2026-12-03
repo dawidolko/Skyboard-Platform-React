@@ -1,21 +1,23 @@
 /*
- * Airports page: summary tiles, a searchable, filterable, paginated list with state in the URL
+ * Airports page: a photo header with the live counts, a carousel of the Polish airports with
+ * their latest METAR, a searchable, filterable, paginated list with state in the URL
  * and a per-country breakdown. Data comes from the OurAirports and METAR snapshots.
  */
 import { useMemo } from 'react';
+import { AirportStrip } from '../components/AirportStrip';
 import { AirportTable } from '../components/AirportTable';
 import { PageLayout, Section, type SectionDef } from '../components/PageLayout';
 import { paginate, Pagination, readPaging } from '../components/Pagination';
 import { SourceNote } from '../components/SourceNote';
-import { StatTile } from '../components/StatTile';
 import { useAirports, useWeather } from '../lib/data';
-import { countryName } from '../lib/format';
+import { countryName, formatNumber } from '../lib/format';
 import { t } from '../lib/i18n';
+import { airportCity } from '../lib/names';
 import { Link, useLocale, useSearchParams } from '../lib/router';
 import { buildPath } from '../lib/routes';
 
 const SECTIONS: SectionDef[] = [
-  { id: 'overview', label: 'airports.overview' },
+  { id: 'poland', label: 'airports.poland' },
   { id: 'list', label: 'airports.list' },
   { id: 'countries', label: 'airports.countries' },
 ];
@@ -42,9 +44,28 @@ export function AirportsPage() {
     return rows.filter((a) => {
       if (country && a.country !== country) return false;
       if (!needle) return true;
-      return `${a.iata} ${a.icao} ${a.city} ${a.name}`.toLowerCase().includes(needle);
+      return `${a.iata} ${a.icao} ${a.city} ${a.name} ${a.cityPl ?? ''} ${a.namePl ?? ''}`
+        .toLowerCase()
+        .includes(needle);
     });
   }, [rows, q, country]);
+
+  const polish = useMemo(
+    () =>
+      rows
+        .filter((a) => a.country === 'PL')
+        .sort((a, b) => airportCity(a, locale).localeCompare(airportCity(b, locale), locale))
+        .map((airport) => ({ airport, metar: metars[airport.icao] })),
+    [rows, metars, locale],
+  );
+
+  const ready = Boolean(airports.data && weather.data);
+  const figures = [
+    { label: t(locale, 'airports.statTotal'), value: rows.length },
+    { label: t(locale, 'airports.statCountries'), value: counts.length },
+    { label: t(locale, 'airports.statPoland'), value: polish.length },
+    { label: t(locale, 'airports.statObserved'), value: Object.keys(metars).length },
+  ].map((figure) => ({ ...figure, value: ready ? formatNumber(figure.value, locale, 0) : '—' }));
 
   const stamp = airports.data ? (
     <SourceNote source={airports.data.source} updatedAt={airports.data.updatedAt} />
@@ -57,16 +78,22 @@ export function AirportsPage() {
       sections={SECTIONS}
       next={['weather', 'map', 'board']}
       stamp={stamp}
+      photo="head-apron"
+      figures={figures}
     >
-      <Section id="overview" title={t(locale, 'airports.overview')}>
-        <div className="tile-grid">
-          <StatTile label={t(locale, 'airports.statTotal')} value={rows.length} />
-          <StatTile label={t(locale, 'airports.statCountries')} value={counts.length} />
-          <StatTile
-            label={t(locale, 'airports.statPoland')}
-            value={rows.filter((a) => a.country === 'PL').length}
-          />
-          <StatTile label={t(locale, 'airports.statObserved')} value={Object.keys(metars).length} />
+      <Section
+        id="poland"
+        title={t(locale, 'airports.poland')}
+        lead={t(locale, 'airports.polandLead')}
+      >
+        <div className="strip-slot">
+          {polish.length ? (
+            <AirportStrip id="poland" label={t(locale, 'airports.poland')} items={polish} />
+          ) : (
+            <p className="muted" role="status">
+              {t(locale, 'common.loading')}
+            </p>
+          )}
         </div>
       </Section>
 

@@ -9,7 +9,7 @@
 [![Deploy](https://github.com/dawidolko/Skyboard-Platform-React/actions/workflows/deploy.yml/badge.svg)](https://github.com/dawidolko/Skyboard-Platform-React/actions/workflows/deploy.yml)
 ![React 19](https://img.shields.io/badge/React-19-61DAFB)
 ![TanStack Query](https://img.shields.io/badge/TanStack%20Query-5-2f3b52)
-![Hono Worker](https://img.shields.io/badge/Hono-Cloudflare%20Workers-2f3b52)
+![No API keys](https://img.shields.io/badge/API%20keys-none-16A34A)
 ![WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2-AA-16A34A)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
@@ -23,7 +23,7 @@
 - **Airports**: search, country filter and pagination with the state in the URL; an airport page with codes, position, runways, the latest METAR, a 24 hour temperature chart, the board state and the five nearest airports
 - **METAR weather**: flight categories (VFR, MVFR, IFR, LIFR) explained, a 24 hour Polish trend, the airports under restricted conditions and a sortable, filterable METAR table
 - **Map**: country outlines (Natural Earth) with a marker shape per flight category, a static preview that loads the interactive map on click, 44 px zoom, reset and fullscreen controls, a selected-airport panel and a table alternative
-- **Flight board and flight pinning**: departures and arrivals through the Worker; without it a clearly labelled "not connected yet" state and no invented numbers
+- **Board**: a departure-board table of every Polish airport, conditions at a chosen airport, its TAF decoded into plain words and the aircraft over Poland from the latest OpenSky snapshot, with a followed callsign
 - **Sections and motion**: a sticky "On this page" sidebar with scroll-spy on every inner page, section reveals, count-up tiles and split-flap rows, all off under `prefers-reduced-motion`
 - **Bilingual and accessible**: Polish at `/` and English at `/en/` with the same English slugs, redirects from old Polish slugs, dark and light themes, WCAG 2.2 AA verified with axe-core
 
@@ -43,14 +43,14 @@
 
 ## Stack
 
-React 19, Vite, TypeScript, TanStack Query, a small History API router, self-hosted IBM Plex fonts, Hono on Cloudflare Workers (not deployed yet), Vitest, Playwright with axe-core, Node 24 data jobs and GitHub Actions. No tracking, no third-party scripts.
+React 19, Vite, TypeScript, TanStack Query, a small History API router, self-hosted Barlow Semi Condensed and IBM Plex fonts, Vitest, Playwright with axe-core, Node 24 data jobs and GitHub Actions. No tracking, no third-party scripts.
 
 ## Getting started
 
 ```bash
 . ~/.nvm/nvm.sh && nvm use 24
 npm install
-npm run fetch:all   # OurAirports and METAR snapshots into data/
+npm run fetch:all   # OurAirports, METAR, TAF, OpenSky and Wikidata snapshots into data/
 npm run dev
 npm run verify      # secrets, types, lint, format, unit tests, build
 npm run test:e2e    # axe, overflow, drawer, map, pagination, redirects, crawl
@@ -58,13 +58,14 @@ npm run test:e2e    # axe, overflow, drawer, map, pagination, redirects, crawl
 
 ## Data sources
 
-| Source                       | What it gives                                     | Access                     | Terms                                |
-| ---------------------------- | ------------------------------------------------- | -------------------------- | ------------------------------------ |
-| OurAirports                  | Airports, runways, elevations, coordinates        | Public CSV                 | Public domain                        |
-| aviationweather.gov Data API | METAR reports, flight category, 24 hour history   | Public, no key             | US government work, public domain    |
-| Natural Earth                | Country outlines on the map                       | Public download            | Public domain                        |
-| OpenSky Network API          | Aircraft positions (through the Worker)           | `OPENSKY_CLIENT_ID/SECRET` | Non-commercial and research use only |
-| AeroDataBox API              | Departures, arrivals, delays (through the Worker) | `AERODATABOX_API_KEY`      | Per its terms, cached at the edge    |
+| Source                       | What it gives                                   | Access                | Terms                                |
+| ---------------------------- | ----------------------------------------------- | --------------------- | ------------------------------------ |
+| OurAirports                  | Airports, runways, elevations, coordinates      | Public CSV            | Public domain                        |
+| aviationweather.gov Data API | METAR reports, flight category, 24 hour history | Public, no key        | US government work, public domain    |
+| Natural Earth                | Country outlines on the map                     | Public download       | Public domain                        |
+| aviationweather.gov TAF      | Terminal forecasts for Polish airports          | Public, no key        | US government work, public domain    |
+| OpenSky Network REST API     | Aircraft over Poland, one snapshot per run      | Anonymous, no key     | Non-commercial and research use only |
+| Wikidata                     | Polish airport and city names                   | Public SPARQL, no key | CC0                                  |
 
 A scheduled workflow refreshes the snapshots every three hours and triggers a deploy. A snapshot older than nine hours is labelled as stale in the UI. Every upstream record is validated; a changed shape fails the job.
 
@@ -76,13 +77,12 @@ WCAG 2.2 AA is the target. Axe runs on every main page in both languages and the
 
 ## Testing
 
-`npm run test:unit` (CSV parser, i18n parity and usage, routes, Worker hardening) and `npm run test:e2e` (built site in headless Chromium).
+`npm run test:unit` (CSV parser, METAR and TAF decoding, i18n parity and usage, routes) and `npm run test:e2e` (built site in headless Chromium).
 
 ## Project structure
 
 ```
 src/          React app: pages/, components/, hooks/, lib/, styles/
-worker/       Hono Cloudflare Worker (keys as secrets, not deployed)
 scripts/      fetch/ data jobs, build/ one-off image, geometry and brand scripts, postbuild.mjs
 data/         committed JSON snapshots
 lang/         pl.json and en.json
@@ -91,7 +91,7 @@ lang/         pl.json and en.json
 
 ## Deployment
 
-GitHub Pages from `.github/workflows/deploy.yml` (quality gates, then publish) at https://skyboard.dawidolko.pl. The Worker is deployed by the owner with `wrangler`; set `VITE_API_URL` at build time afterwards.
+GitHub Pages from `.github/workflows/deploy.yml` (quality gates, then publish) at https://skyboard.dawidolko.pl. No server, no Worker and no API keys: every source is open.
 
 ## Support
 

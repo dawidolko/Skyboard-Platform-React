@@ -1,13 +1,13 @@
 # Skyboard
 
-> Current METAR airport weather, runways and a map of about 380 airports in Poland and Europe. Data from OurAirports and aviationweather.gov, refreshed every few hours. Free, open source, no ads, no tracking.
+> Current METAR airport weather, runways and a map of about 380 airports in Poland and Europe. Data from OurAirports, aviationweather.gov (METAR and TAF), OpenSky Network (anonymous) and Wikidata (Polish names), refreshed every three hours. No API keys. Free, open source, no ads, no tracking.
 
 ## Pages
 - [Home](https://skyboard.dawidolko.pl/): live METAR widgets, conditions, 24 hour trend, map preview
 - [Airports](https://skyboard.dawidolko.pl/airports/): searchable airport list with METAR category
 - [METAR weather](https://skyboard.dawidolko.pl/weather/): flight categories, trend and a sortable METAR table
 - [Map](https://skyboard.dawidolko.pl/map/): airport map with a table alternative
-- [Flight board](https://skyboard.dawidolko.pl/board/): departures and arrivals (needs the Worker, not connected yet)
+- [Board](https://skyboard.dawidolko.pl/board/): conditions at every Polish airport, a decoded TAF forecast and the aircraft over Poland from the latest OpenSky snapshot
 - [Sources](https://skyboard.dawidolko.pl/sources/): data sources, licences and credits
 - [Support](https://skyboard.dawidolko.pl/support/)
 - [Accessibility](https://skyboard.dawidolko.pl/accessibility/)

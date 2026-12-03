@@ -1,8 +1,10 @@
 /*
  * Fetches public-domain METAR observations from aviationweather.gov for the airports in
- * data/airports.json. Writes data/weather.json (latest report per airport), data/trend.json
+ * data/airports.json and their TAF forecasts. Writes data/weather.json (latest
+ * report per airport), data/taf.json (the current TAF per airport), data/trend.json
  * (the last 24 hours of reports for Polish airports) and data/summary.json (the figures shown
- * in the home page hero). Every record is validated; a changed upstream shape fails the job.
+ * in the home page hero and the Polish extremes, with the Polish city names from data/names-pl.json when present).
+ * Every record is validated; a changed upstream shape fails the job.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -10,8 +12,10 @@ import { assertShape } from './lib/csv.mjs';
 import { validateMetarRecord } from './lib/validate.mjs';
 
 const METAR_URL = 'https://aviationweather.gov/api/data/metar';
+const TAF_URL = 'https://aviationweather.gov/api/data/taf';
 const USER_AGENT = 'Skyboard/1.0 (+https://github.com/dawidolko/Skyboard-Platform-React)';
 const BATCH_SIZE = 40;
+const TAF_BATCH = 20;
 const REQUEST_GAP_MS = 1200;
 const FEATURED = ['EPWA', 'EPKK', 'EPGD', 'EPKT', 'EPWR', 'EPPO'];
 
@@ -31,6 +35,30 @@ async function fetchRecords(ids, hours) {
   assertShape(Array.isArray(data), 'METAR response must be an array');
   data.forEach(validateMetarRecord);
   return data;
+}
+
+async function fetchTafs(ids) {
+  const response = await fetch(`${TAF_URL}?ids=${encodeURIComponent(ids.join(','))}&format=json`, {
+    headers: { Accept: 'application/json', 'User-Agent': USER_AGENT },
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (response.status === 204) return {};
+  if (!response.ok) throw new Error(`aviationweather.gov TAF ${response.status}`);
+  const data = await response.json();
+  assertShape(Array.isArray(data), 'TAF response must be an array');
+  const tafs = {};
+  for (const item of data) {
+    assertShape(typeof item.icaoId === 'string', 'TAF record without icaoId');
+    assertShape(typeof item.rawTAF === 'string', `TAF record without text for ${item.icaoId}`);
+    if (tafs[item.icaoId]) continue;
+    tafs[item.icaoId] = {
+      issueTime: typeof item.issueTime === 'string' ? item.issueTime : null,
+      validFrom: typeof item.validTimeFrom === 'number' ? item.validTimeFrom : null,
+      validTo: typeof item.validTimeTo === 'number' ? item.validTimeTo : null,
+      raw: item.rawTAF.slice(0, 1200),
+    };
+  }
+  return tafs;
 }
 
 function toMetar(item) {
@@ -79,6 +107,8 @@ async function main() {
     throw new Error('data/airports.json is missing. Run npm run fetch:airports first.');
   }
   const { airports } = JSON.parse(readFileSync(airportsPath, 'utf8'));
+  const namesPath = resolve('data/names-pl.json');
+  const namesPl = existsSync(namesPath) ? JSON.parse(readFileSync(namesPath, 'utf8')).airports : {};
   const icaos = airports.map((airport) => airport.icao);
   const polishIcaos = airports.filter((a) => a.country === 'PL').map((a) => a.icao);
 
@@ -105,7 +135,39 @@ async function main() {
   }
   for (const list of Object.values(trend)) list.sort((a, b) => a.t - b.t);
 
+  await sleep(REQUEST_GAP_MS);
+  const tafs = {};
+  for (let i = 0; i < icaos.length; i += TAF_BATCH) {
+    const ids = icaos.slice(i, i + TAF_BATCH);
+    for (let attempt = 1; attempt <= 3; attempt += 1) {
+      try {
+        Object.assign(tafs, await fetchTafs(ids));
+        break;
+      } catch (error) {
+        console.log(`${error.message}, attempt ${attempt} of 3`);
+        await sleep(3000 * attempt);
+      }
+    }
+    await sleep(REQUEST_GAP_MS);
+  }
+  assertShape(Object.keys(tafs).length > 20, 'too few TAF forecasts returned');
+
   const updatedAt = new Date().toISOString();
+  writeFileSync(
+    resolve('data/taf.json'),
+    `${JSON.stringify(
+      {
+        source: 'aviationweather.gov Data API (public domain)',
+        sourceUrl: 'https://aviationweather.gov/data/api/',
+        updatedAt,
+        count: Object.keys(tafs).length,
+        tafs,
+      },
+      null,
+      2,
+    )}\n`,
+    'utf8',
+  );
   writeFileSync(
     resolve('data/weather.json'),
     `${JSON.stringify(
@@ -144,6 +206,11 @@ async function main() {
   }
   const withTemp = polish.filter((m) => m.tempC !== null);
   const withWind = polish.filter((m) => m.windKt !== null);
+  const place = (m) => {
+    if (!m) return null;
+    const city = airports.find((a) => a.icao === m.icao)?.city ?? null;
+    return { ...m, city, cityPl: namesPl[m.icao]?.city ?? city };
+  };
   const summary = {
     source: 'aviationweather.gov Data API and OurAirports',
     updatedAt,
@@ -151,9 +218,9 @@ async function main() {
     observed: all.length,
     polishObserved: polish.length,
     categories,
-    warmest: pick(withTemp, (a, b) => a.tempC > b.tempC),
-    coldest: pick(withTemp, (a, b) => a.tempC < b.tempC),
-    windiest: pick(withWind, (a, b) => a.windKt > b.windKt),
+    warmest: place(pick(withTemp, (a, b) => a.tempC > b.tempC)),
+    coldest: place(pick(withTemp, (a, b) => a.tempC < b.tempC)),
+    windiest: place(pick(withWind, (a, b) => a.windKt > b.windKt)),
     restricted: all
       .filter((m) => m.flightCategory === 'IFR' || m.flightCategory === 'LIFR')
       .map((m) => m.icao),
@@ -164,6 +231,7 @@ async function main() {
         icao,
         iata: airport.iata,
         city: airport.city,
+        cityPl: namesPl[icao]?.city ?? airport.city,
         tempC: m.tempC,
         windDir: m.windDir,
         windKt: m.windKt,

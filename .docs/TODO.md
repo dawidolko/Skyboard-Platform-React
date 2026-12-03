@@ -4,9 +4,9 @@ Work list for any coding agent or person. Read `AGENTS.md`, the README, [archite
 
 ## State (2026-12-02)
 
-v1.0.0-rc.1: routed bilingual site with English slugs, photographic hero with live METAR widgets, section sidebar with scroll-spy, pagination, map with click-to-load interactive view, charts with table alternatives, validated data jobs refreshed every three hours with a deploy trigger, Worker hardened (OAuth2 for OpenSky, bounds validation, METAR proxy) and not deployed. Live on `https://skyboard.dawidolko.pl`.
+v1.0.0-rc.1: routed bilingual site with English slugs, photographic hero with live METAR widgets, section sidebar with scroll-spy, pagination, map with click-to-load interactive view, charts with table alternatives, validated data jobs refreshed every three hours with a deploy trigger, keyless sources only (2026-12-03: the Worker was removed; OpenSky anonymous snapshot, TAF and Wikidata names added). Departure-board identity: Barlow Semi Condensed signs, board-black tables, flight-strip cards, 44 px controls. Live on `https://skyboard.dawidolko.pl`.
 
-Waiting for the owner: deploy the Worker (`OPENSKY_CLIENT_ID`, `OPENSKY_CLIENT_SECRET`, `AERODATABOX_API_KEY`, then `VITE_API_URL`), `PATRONITE_URL`, then the `custom:` entry in `.github/FUNDING.yml`.
+Waiting for the owner: `PATRONITE_URL`, then the `custom:` entry in `.github/FUNDING.yml`. No keys are needed.
 
 Ideas: TAF forecasts for Polish airports, wind rose per runway, history of categories per airport once the snapshots have accumulated.
 
@@ -15,7 +15,7 @@ Ideas: TAF forecasts for Polish airports, wind rose per runway, history of categ
 - Code, docs and commit messages in English, Conventional Commits, no `Co-Authored-By` or "generated with" trailers.
 - One multi-line header comment at the top of each source file, no comments inside function bodies.
 - Every visible string in `lang/pl.json` and `lang/en.json`, same keys.
-- Only real data from the sources in [data sources](data-sources.md). A source without its key is skipped cleanly and labelled "not connected yet" in the UI. Never commit or print a key.
+- Only real data from the sources in [data sources](data-sources.md). Keyless sources only. Never commit or print a key.
 - No new paid service, no account creation. Stage files by name, never force push, never skip a hook or weaken a test.
 - One agent per repository at a time.
 
@@ -29,8 +29,8 @@ Ideas: TAF forecasts for Polish airports, wind rose per runway, history of categ
 ### 1. Application
 
 - [x] **Airport data** job from OurAirports and the aviationweather.gov weather source.
-- [x] **Worker** (Hono on Cloudflare, written and tested, deployed by the owner): keys as secrets, cache, rate limits.
-- [x] **Screens:** live map, departures and arrivals with delays and cancellations, airport page with a link to Airwise, followed flight. A clear "API not connected yet" state without the Worker.
+- [x] **Keyless data** (2026-12-03): OpenSky anonymous snapshot, TAF, Wikidata names; the Worker and its keys were dropped.
+- [x] **Screens:** live map, board of Polish airports with TAF and aircraft over Poland, airport page with a link to Airwise, followed callsign.
 
 ### 2. Quality
 
