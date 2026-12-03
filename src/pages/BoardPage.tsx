@@ -175,7 +175,7 @@ export function BoardPage() {
       </Section>
 
       <Section id="conditions" title={t(locale, 'board.conditions')}>
-        <div className="field field-inline">
+        <div className="field field-solo">
           <label htmlFor="board-airport">{t(locale, 'board.airportLabel')}</label>
           <select
             id="board-airport"

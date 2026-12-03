@@ -70,6 +70,12 @@ const OTHER: Array<{ name: string; url: string; what: MessageKey; licence: Messa
       what: 'sources.fontWhat',
       licence: 'SIL Open Font License 1.1',
     },
+    {
+      name: 'Barlow Semi Condensed',
+      url: 'https://github.com/jpt/barlow',
+      what: 'sources.fontDisplayWhat',
+      licence: 'SIL Open Font License 1.1',
+    },
   ];
 
 export function SourcesPage() {

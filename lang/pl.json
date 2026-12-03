@@ -28,12 +28,12 @@
   "footer.airwise": "Airwise: jakość powietrza",
   "footer.author": "Autor: Dawid Olko",
   "footer.backToTop": "Wróć na górę",
-  "footer.license": "Kod na licencji MIT. Dane lotnisk i pogody pochodzą ze źródeł publicznych (domena publiczna). Zdjęcia: Wikimedia Commons, CC0.",
+  "footer.license": "Kod na licencji MIT. Dane lotnisk i pogody pochodzą ze źródeł publicznych. Zdjęcia: Wikimedia Commons i NASA, licencje na stronie Źródła danych.",
   "hero.eyebrow": "Pogoda lotniskowa METAR · OurAirports",
   "hero.title": "Jak jest teraz na lotnisku?",
   "hero.lead": "Aktualny raport METAR, pasy i położenie dla {count} lotnisk w Polsce i Europie. Każda liczba ma źródło i godzinę.",
   "hero.searchLabel": "Znajdź lotnisko (kod IATA, ICAO lub miasto)",
-  "hero.searchPlaceholder": "WAW, EPKK, Gdańsk, London…",
+  "hero.searchPlaceholder": "WAW, EPKK, Gdańsk",
   "hero.searchButton": "Szukaj",
   "hero.quick": "Szybkie przejście do lotniska",
   "hero.boardTitle": "Polskie lotniska teraz",
@@ -164,7 +164,7 @@
   "airports.statPoland": "Lotnisk w Polsce",
   "airports.statObserved": "Z raportem METAR",
   "airports.searchLabel": "Szukaj lotniska",
-  "airports.searchPlaceholder": "WAW, EPWA, Kraków, Heathrow…",
+  "airports.searchPlaceholder": "WAW, EPWA, Kraków",
   "airports.countryLabel": "Kraj",
   "airports.allCountries": "Wszystkie kraje",
   "airport.overview": "Przegląd",
@@ -413,5 +413,6 @@
   "taf.prob30tempo": "Okresowo, prawdopodobieństwo 30%",
   "taf.prob40tempo": "Okresowo, prawdopodobieństwo 40%",
   "taf.range": "{from} – {to} UTC",
-  "taf.from": "od {time} UTC"
+  "taf.from": "od {time} UTC",
+  "sources.fontDisplayWhat": "Krój nagłówków (w stylu oznakowania lotnisk)"
 }

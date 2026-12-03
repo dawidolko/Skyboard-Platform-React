@@ -21,7 +21,7 @@ interface TrendChartProps {
 }
 
 const H = 250;
-const M = { left: 48, right: 16, top: 16, bottom: 32 };
+const M = { left: 48, right: 28, top: 16, bottom: 32 };
 
 function niceTicks(min: number, max: number, count = 5): number[] {
   const span = max - min || 1;

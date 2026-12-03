@@ -30,7 +30,7 @@ export function AirportStrip({ id, label, items }: AirportStripProps) {
     <Carousel id={id} label={label}>
       {items.map(({ airport, metar, km }) => (
         <li key={airport.icao}>
-          <article className="strip-card">
+          <article className="strip-card" data-cat={metar?.flightCategory?.toLowerCase() ?? 'none'}>
             <p className="strip-card-top">
               <span className="strip-card-code">{airport.iata || airport.icao}</span>
               <Pill category={metar?.flightCategory} />

@@ -28,12 +28,12 @@
   "footer.airwise": "Airwise: air quality",
   "footer.author": "Author: Dawid Olko",
   "footer.backToTop": "Back to top",
-  "footer.license": "MIT-licensed code. Airport and weather data come from public-domain sources. Photos: Wikimedia Commons, CC0.",
+  "footer.license": "MIT-licensed code. Airport and weather data come from public sources. Photos: Wikimedia Commons and NASA, licences on the Sources page.",
   "hero.eyebrow": "Airport weather METAR · OurAirports",
   "hero.title": "What is it like at the airport right now?",
   "hero.lead": "The latest METAR report, runways and position for {count} airports in Poland and Europe. Every number shows its source and time.",
   "hero.searchLabel": "Find an airport (IATA, ICAO code or city)",
-  "hero.searchPlaceholder": "WAW, EPKK, Gdańsk, London…",
+  "hero.searchPlaceholder": "WAW, EPKK, London",
   "hero.searchButton": "Search",
   "hero.quick": "Quick links to airports",
   "hero.boardTitle": "Polish airports now",
@@ -164,7 +164,7 @@
   "airports.statPoland": "Airports in Poland",
   "airports.statObserved": "With a METAR report",
   "airports.searchLabel": "Search airports",
-  "airports.searchPlaceholder": "WAW, EPWA, Kraków, Heathrow…",
+  "airports.searchPlaceholder": "WAW, EPWA, Heathrow",
   "airports.countryLabel": "Country",
   "airports.allCountries": "All countries",
   "airport.overview": "Overview",
@@ -413,5 +413,6 @@
   "taf.prob30tempo": "Temporarily, 30% probability",
   "taf.prob40tempo": "Temporarily, 40% probability",
   "taf.range": "{from} – {to} UTC",
-  "taf.from": "from {time} UTC"
+  "taf.from": "from {time} UTC",
+  "sources.fontDisplayWhat": "Heading face (in the style of airport signs)"
 }

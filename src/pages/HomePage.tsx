@@ -304,7 +304,7 @@ function MapSection() {
             <div className="map-frame map-loading" aria-busy="true" />
           )}
         </LazyOnView>
-        <p className="text-center">
+        <p className="text-center map-more">
           <Link className="btn btn-ghost" href={buildPath(locale, 'map')}>
             {t(locale, 'home.mapOpen')}
           </Link>

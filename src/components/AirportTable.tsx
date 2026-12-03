@@ -68,7 +68,7 @@ export function AirportTable({ rows, metars, caption, selected, onSelect }: Airp
                 <td>
                   <button
                     type="button"
-                    className="btn btn-small"
+                    className="btn btn-ghost btn-small"
                     aria-pressed={airport.icao === selected}
                     onClick={() => onSelect(airport.icao)}
                   >

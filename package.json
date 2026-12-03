@@ -35,6 +35,7 @@
     "fetch:aircraft": "node scripts/fetch/opensky.mjs"
   },
   "dependencies": {
+    "@fontsource/barlow-semi-condensed": "^5.3.0",
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "@fontsource/ibm-plex-sans": "^5.3.0",
     "@tanstack/react-query": "^5.71.1",
