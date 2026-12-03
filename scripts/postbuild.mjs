@@ -119,6 +119,25 @@ function jsonLd(page, locale, meta, url, airport) {
   return `<script type="application/ld+json">${json.replace(/</g, '\\u003c')}</script>`;
 }
 
+const HEAD_PHOTOS = {
+  home: ['hero-wing', '100vw'],
+  board: ['head-board', '(min-width: 76rem) 74rem, 100vw'],
+  airports: ['head-apron', '(min-width: 76rem) 74rem, 100vw'],
+  airport: ['head-tower', '(min-width: 76rem) 74rem, 100vw'],
+  weather: ['head-clouds', '(min-width: 76rem) 74rem, 100vw'],
+  map: ['head-night', '(min-width: 76rem) 74rem, 100vw'],
+  sources: ['hero-wing', '(min-width: 76rem) 74rem, 100vw'],
+  support: ['closing-wing', '(min-width: 76rem) 74rem, 100vw'],
+};
+
+function photoPreload(page) {
+  const photo = HEAD_PHOTOS[page];
+  if (!photo) return '';
+  const [name, sizes] = photo;
+  const set = [640, 1024, 1600].map((w) => `/img/${name}-${w}.avif ${w}w`).join(', ');
+  return `<link rel="preload" as="image" type="image/avif" imagesrcset="${set}" imagesizes="${sizes}" fetchpriority="high" />\n    `;
+}
+
 function shell({ page, locale, slug, airport }) {
   const key = `meta.${page}`;
   const params = airport ? { name: airport.name, iata: airport.iata, city: airport.city } : {};
@@ -156,6 +175,7 @@ function shell({ page, locale, slug, airport }) {
       `$1${escapeHtml(meta.description)}$2`,
     )
     .replace('<!--skyboard:jsonld-->', jsonLd(page, locale, meta, url, airport))
+    .replace('<link\n      rel="preload"', `${photoPreload(page)}<link\n      rel="preload"`)
     .replace(
       '<meta name="referrer"',
       `<meta http-equiv="Content-Security-Policy" content="${csp}" />\n    <meta name="referrer"`,
