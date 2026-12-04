@@ -3,3 +3,5 @@ node_modules/
 package-lock.json
 public/a11y/
 data/
+# Search Console verification file: Google checks its exact content.
+google*.html
