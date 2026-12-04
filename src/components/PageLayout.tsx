@@ -1,6 +1,7 @@
 /*
  * Inner-page frame: breadcrumb, page header with purpose and data stamp (as a framed photo
- * with live figures when the page passes a photo), a sticky "On this page" section list with scroll-spy (a collapsible bar on phones), the page body and a
+ * with live figures when the page passes a photo), a sticky strip of section signs with scroll-spy
+ * (a collapsible bar on phones), the page body at full width and a
  * "next steps" strip of related pages.
  */
 import { useEffect, useState, type ReactNode } from 'react';
