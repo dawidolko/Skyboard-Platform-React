@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased (2026-12-03)
+## Unreleased (2026-12-04)
+
+- Inner pages: the "On this page" sidebar becomes a sticky strip of terminal signs under the page header, the current section lit in sign yellow, so boards, tables and charts get the full width.
+- Filter forms lay their fields on a grid that fills the panel, with the button on the field line.
+- Home: the flight-category card fills its row, each category on a 44 px line like the list beside it.
+- The weather page list keeps its code, country and category in three steady columns.
+- The theme toggle no longer turns its border yellow in the dark theme; header controls share one border.
+
+## 2026-12-03
 
 - Keyless: the Cloudflare Worker and its keys are gone. Aircraft over Poland come from one anonymous OpenSky snapshot per refresh, TAF forecasts for Polish airports are decoded into plain words, and Polish airport and city names come from Wikidata.
 - Departure-hall identity: Barlow Semi Condensed headings in the manner of terminal signs, a sign-yellow accent, departure-board tables in board black in both themes, flight-strip airport cards with a band per flight category, square flap tags for categories.

@@ -24,7 +24,7 @@
 - **METAR weather**: flight categories (VFR, MVFR, IFR, LIFR) explained, a 24 hour Polish trend, the airports under restricted conditions and a sortable, filterable METAR table
 - **Map**: country outlines (Natural Earth) with a marker shape per flight category, a static preview that loads the interactive map on click, 44 px zoom, reset and fullscreen controls, a selected-airport panel and a table alternative
 - **Board**: a departure-board table of every Polish airport, conditions at a chosen airport, its TAF decoded into plain words and the aircraft over Poland from the latest OpenSky snapshot, with a followed callsign
-- **Sections and motion**: a sticky "On this page" sidebar with scroll-spy on every inner page, section reveals, count-up tiles and split-flap rows, all off under `prefers-reduced-motion`
+- **Sections and motion**: a sticky strip of section signs with scroll-spy on every inner page, section reveals, count-up tiles and split-flap rows, all off under `prefers-reduced-motion`
 - **Bilingual and accessible**: Polish at `/` and English at `/en/` with the same English slugs, redirects from old Polish slugs, dark and light themes, WCAG 2.2 AA verified with axe-core
 
 ---
