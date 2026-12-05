@@ -1,12 +1,15 @@
 /*
  * Snapshot loading for Skyboard: the small summary is bundled; the airport, weather, TAF,
  * trend and OpenSky aircraft snapshots and the map outline load on demand through TanStack
- * Query, and the airports come with their Polish names from the Wikidata snapshot. Also
- * freshness checks and the geographic helpers used by the lists and the map.
+ * Query, and the airports come with their Polish names from the Wikidata snapshot. Each page's
+ * snapshots can be loaded ahead with prefetchPage, so a prerendered page is replaced by the
+ * same markup in one step. Also freshness checks and the geographic helpers used by the lists
+ * and the map.
  */
-import { useQuery } from '@tanstack/react-query';
+import { queryOptions, useQuery, type QueryClient } from '@tanstack/react-query';
 import summaryJson from '../../data/summary.json';
 import { REFRESH_HOURS, STALE_FACTOR } from './config';
+import type { PageId } from './routes';
 import type {
   AircraftSnapshot,
   AirportsSnapshot,
@@ -28,75 +31,86 @@ export interface Outline {
   countries: Array<{ iso: string; name: string; d: string }>;
 }
 
-export function useAirports() {
-  return useQuery({
-    queryKey: ['airports'],
-    staleTime: Infinity,
-    queryFn: async () => {
-      const [airports, names] = await Promise.all([
-        import('../../data/airports.json'),
-        import('../../data/names-pl.json'),
-      ]);
-      const snapshot = airports.default as unknown as AirportsSnapshot;
-      const polish = (names.default as unknown as NamesSnapshot).airports;
-      return {
-        ...snapshot,
-        airports: snapshot.airports.map((airport) => ({
-          ...airport,
-          namePl: polish[airport.icao]?.name ?? null,
-          cityPl: polish[airport.icao]?.city ?? null,
-        })),
-      };
-    },
-  });
-}
+export const airportsQuery = queryOptions({
+  queryKey: ['airports'],
+  staleTime: Infinity,
+  queryFn: async () => {
+    const [airports, names] = await Promise.all([
+      import('../../data/airports.json'),
+      import('../../data/names-pl.json'),
+    ]);
+    const snapshot = airports.default as unknown as AirportsSnapshot;
+    const polish = (names.default as unknown as NamesSnapshot).airports;
+    return {
+      ...snapshot,
+      airports: snapshot.airports.map((airport) => ({
+        ...airport,
+        namePl: polish[airport.icao]?.name ?? null,
+        cityPl: polish[airport.icao]?.city ?? null,
+      })),
+    };
+  },
+});
 
-export function useWeather() {
-  return useQuery({
-    queryKey: ['weather'],
-    staleTime: Infinity,
-    queryFn: async () =>
-      (await import('../../data/weather.json')).default as unknown as WeatherSnapshot,
-  });
-}
+export const weatherQuery = queryOptions({
+  queryKey: ['weather'],
+  staleTime: Infinity,
+  queryFn: async () =>
+    (await import('../../data/weather.json')).default as unknown as WeatherSnapshot,
+});
 
-export function useTaf() {
-  return useQuery({
-    queryKey: ['taf'],
-    staleTime: Infinity,
-    queryFn: async () => (await import('../../data/taf.json')).default as unknown as TafSnapshot,
-  });
-}
+export const tafQuery = queryOptions({
+  queryKey: ['taf'],
+  staleTime: Infinity,
+  queryFn: async () => (await import('../../data/taf.json')).default as unknown as TafSnapshot,
+});
 
-export function useAircraft() {
-  return useQuery({
-    queryKey: ['aircraft'],
-    staleTime: Infinity,
-    queryFn: async () =>
-      (await import('../../data/aircraft.json')).default as unknown as AircraftSnapshot,
-  });
-}
+export const aircraftQuery = queryOptions({
+  queryKey: ['aircraft'],
+  staleTime: Infinity,
+  queryFn: async () =>
+    (await import('../../data/aircraft.json')).default as unknown as AircraftSnapshot,
+});
 
-export function useTrend() {
-  return useQuery({
-    queryKey: ['trend'],
-    staleTime: Infinity,
-    queryFn: async () =>
-      (await import('../../data/trend.json')).default as unknown as TrendSnapshot,
-  });
-}
+export const trendQuery = queryOptions({
+  queryKey: ['trend'],
+  staleTime: Infinity,
+  queryFn: async () => (await import('../../data/trend.json')).default as unknown as TrendSnapshot,
+});
 
-export function useOutline(enabled = true) {
-  return useQuery({
-    queryKey: ['outline'],
-    staleTime: Infinity,
-    enabled,
-    queryFn: async () => {
-      const response = await fetch('/geo/europe.json');
-      if (!response.ok) throw new Error(String(response.status));
-      return (await response.json()) as Outline;
-    },
-  });
+export const outlineQuery = queryOptions({
+  queryKey: ['outline'],
+  staleTime: Infinity,
+  queryFn: async () => {
+    const response = await fetch('/geo/europe.json');
+    if (!response.ok) throw new Error(String(response.status));
+    return (await response.json()) as Outline;
+  },
+});
+
+export const useAirports = () => useQuery(airportsQuery);
+export const useWeather = () => useQuery(weatherQuery);
+export const useTaf = () => useQuery(tafQuery);
+export const useAircraft = () => useQuery(aircraftQuery);
+export const useTrend = () => useQuery(trendQuery);
+export const useOutline = (enabled = true) => useQuery({ ...outlineQuery, enabled });
+
+const PAGE_DATA: Partial<Record<PageId, Array<{ queryKey: readonly unknown[] }>>> = {
+  home: [airportsQuery, weatherQuery],
+  board: [airportsQuery, weatherQuery, aircraftQuery],
+  airports: [airportsQuery, weatherQuery],
+  airport: [airportsQuery, weatherQuery, trendQuery, tafQuery],
+  weather: [airportsQuery, weatherQuery],
+  map: [airportsQuery, weatherQuery, outlineQuery],
+};
+
+export function prefetchPage(client: QueryClient, page: PageId | undefined): Promise<unknown> {
+  const queries = (page && PAGE_DATA[page]) || [];
+  return Promise.all(
+    queries.map((query) =>
+      client.prefetchQuery(query as Parameters<typeof client.prefetchQuery>[0]),
+    ),
+  );
 }
 
 export function isStale(updatedAt: string, now = Date.now()): boolean {

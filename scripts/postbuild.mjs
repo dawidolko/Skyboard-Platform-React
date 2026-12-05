@@ -1,12 +1,17 @@
 /*
- * Post-build step for the static site: writes one HTML shell per route and language (title,
- * description, canonical, hreflang, Open Graph and JSON-LD), tiny redirect pages for old Polish
- * paths, a 404 page, sitemap.xml, and a Content-Security-Policy meta with the hash of the inline
- * theme script. Also copies CNAME so GitHub Pages keeps the custom domain.
+ * Post-build step for the static site: writes one HTML page per route and language with the
+ * page prerendered into #root by the SSR bundle in dist-ssr/ (headings, text and links, so
+ * search engines and slow devices get the content before the script runs), its title,
+ * description, canonical, hreflang, Open Graph and JSON-LD (the BreadcrumbList is read from the
+ * visible trail, the FAQ from the visible questions), tiny redirect pages for old Polish paths,
+ * a 404 page, sitemap.xml, and a Content-Security-Policy meta with the hash of the inline theme
+ * script. Also copies CNAME so GitHub Pages keeps the custom domain.
  */
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { serializeJsonLd } from './json-ld.mjs';
 
 const SITE = 'https://skyboard.dawidolko.pl';
 const dist = resolve('dist');
@@ -15,7 +20,17 @@ const lang = {
   pl: JSON.parse(readFileSync(resolve('lang/pl.json'), 'utf8')),
   en: JSON.parse(readFileSync(resolve('lang/en.json'), 'utf8')),
 };
-const airports = JSON.parse(readFileSync(resolve('data/airports.json'), 'utf8')).airports;
+const polish = JSON.parse(readFileSync(resolve('data/names-pl.json'), 'utf8')).airports;
+const airports = JSON.parse(readFileSync(resolve('data/airports.json'), 'utf8')).airports.map(
+  (airport) => ({
+    ...airport,
+    namePl: polish[airport.icao]?.name ?? null,
+    cityPl: polish[airport.icao]?.city ?? null,
+  }),
+);
+const { render, metaText } = await import(
+  pathToFileURL(resolve('dist-ssr/entry-prerender.js')).href
+);
 const summary = JSON.parse(readFileSync(resolve('data/summary.json'), 'utf8'));
 const template = readFileSync(resolve(dist, 'index.html'), 'utf8');
 
@@ -25,8 +40,6 @@ const escapeHtml = (value) =>
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
-const fill = (text, params = {}) =>
-  text.replace(/\{(\w+)\}/g, (_, key) => (key in params ? params[key] : `{${key}}`));
 
 function pathFor(locale, slug) {
   const prefix = locale === 'en' ? '/en' : '';
@@ -51,8 +64,32 @@ const csp = [
   "manifest-src 'self'",
 ].join('; ');
 
-function jsonLd(page, locale, meta, url, airport) {
-  const author = { '@type': 'Person', name: 'Dawid Olko', url: 'https://dawidolko.pl' };
+const decodeHtml = (value) =>
+  value
+    .replace(/<[^>]+>/g, '')
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;|&#39;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+    .trim();
+
+function visibleTrail(body, url) {
+  const nav = body.match(/<nav[^>]*class="breadcrumb"[^>]*>([\s\S]*?)<\/nav>/);
+  if (!nav) return [];
+  return [...nav[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map(([, item]) => {
+    const href = item.match(/href="([^"]+)"/)?.[1];
+    return { name: decodeHtml(item), item: href ? `${SITE}${href}` : url };
+  });
+}
+
+function jsonLd(page, locale, meta, url, airport, body) {
+  const author = {
+    '@type': 'Person',
+    '@id': 'https://dawidolko.pl/#person',
+    name: 'Dawid Olko',
+    url: 'https://dawidolko.pl',
+  };
   const graph = [];
   if (page === 'home') {
     graph.push({
@@ -70,6 +107,27 @@ function jsonLd(page, locale, meta, url, airport) {
       isAccessibleForFree: true,
       author,
     });
+    graph.push({
+      ...author,
+      jobTitle: 'Fullstack / AI Developer',
+      sameAs: [
+        'https://github.com/dawidolko',
+        'https://github.com/dawidolko/Skyboard-Platform-React',
+      ],
+    });
+    const questions = [1, 2, 3]
+      .map((n) => ({ q: lang[locale][`faq.q${n}`], a: lang[locale][`faq.a${n}`] }))
+      .filter(({ q }) => body.includes(escapeHtml(q)));
+    if (questions.length) {
+      graph.push({
+        '@type': 'FAQPage',
+        mainEntity: questions.map(({ q, a }) => ({
+          '@type': 'Question',
+          name: q,
+          acceptedAnswer: { '@type': 'Answer', text: a },
+        })),
+      });
+    }
   } else if (page === 'airports' || page === 'weather') {
     graph.push({
       '@type': 'Dataset',
@@ -86,7 +144,7 @@ function jsonLd(page, locale, meta, url, airport) {
   } else if (page === 'airport' && airport) {
     graph.push({
       '@type': 'Airport',
-      name: airport.name,
+      name: locale === 'pl' && airport.namePl ? airport.namePl : airport.name,
       iataCode: airport.iata,
       icaoCode: airport.icao,
       url,
@@ -101,22 +159,19 @@ function jsonLd(page, locale, meta, url, airport) {
       inLanguage: locale,
     });
   }
-  if (page !== 'home') {
+  const trail = page === 'home' ? [] : visibleTrail(body, url);
+  if (trail.length) {
     graph.push({
       '@type': 'BreadcrumbList',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Skyboard',
-          item: `${SITE}${pathFor(locale, '')}`,
-        },
-        { '@type': 'ListItem', position: 2, name: meta.title, item: url },
-      ],
+      itemListElement: trail.map((crumb, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        ...crumb,
+      })),
     });
   }
-  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
-  return `<script type="application/ld+json">${json.replace(/</g, '\\u003c')}</script>`;
+  const json = serializeJsonLd({ '@context': 'https://schema.org', '@graph': graph });
+  return `<script type="application/ld+json">${json}</script>`;
 }
 
 const HEAD_PHOTOS = {
@@ -138,13 +193,9 @@ function photoPreload(page) {
   return `<link rel="preload" as="image" type="image/avif" imagesrcset="${set}" imagesizes="${sizes}" fetchpriority="high" />\n    `;
 }
 
-function shell({ page, locale, slug, airport }) {
-  const key = `meta.${page}`;
-  const params = airport ? { name: airport.name, iata: airport.iata, city: airport.city } : {};
-  const meta = {
-    title: fill(lang[locale][`${key}.title`], params),
-    description: fill(lang[locale][`${key}.description`], params),
-  };
+async function shell({ page, locale, slug, airport }) {
+  const meta = metaText(locale, page, airport);
+  const body = await render(pathFor(locale, slug));
   const url = `${SITE}${pathFor(locale, slug)}`;
   const plUrl = `${SITE}${pathFor('pl', slug)}`;
   const enUrl = `${SITE}${pathFor('en', slug)}`;
@@ -174,7 +225,8 @@ function shell({ page, locale, slug, airport }) {
       /(<meta\s+name="twitter:description"\s+content=")[^"]*(")/,
       `$1${escapeHtml(meta.description)}$2`,
     )
-    .replace('<!--skyboard:jsonld-->', jsonLd(page, locale, meta, url, airport))
+    .replace('<!--skyboard:jsonld-->', jsonLd(page, locale, meta, url, airport, body))
+    .replace('<div id="root"></div>', `<div id="root">${body}</div>`)
     .replace('<link\n      rel="preload"', `${photoPreload(page)}<link\n      rel="preload"`)
     .replace(
       '<meta name="referrer"',
@@ -206,7 +258,7 @@ for (const locale of ['pl', 'en']) {
 
 for (const entry of entries) {
   const path = pathFor(entry.locale, entry.slug).slice(1);
-  write(`${path}index.html`, shell(entry));
+  write(`${path}index.html`, await shell(entry));
 }
 
 function redirectPage(from, to) {
@@ -233,7 +285,11 @@ for (const [from, to] of Object.entries(table.redirects)) {
   write(`en${from}index.html`, redirectPage(`/en${from}`, `/en${to}`));
 }
 
-const notFound = shell({ page: 'home', locale: 'pl', slug: '' })
+const notFound = (await shell({ page: 'home', locale: 'pl', slug: '' }))
+  .replace(
+    /<div id="root">[\s\S]*?<\/div>\s*<noscript>/,
+    `<div id="root">${await render('/404/')}</div>\n    <noscript>`,
+  )
   .replace(/<title>[\s\S]*?<\/title>/, '<title>404 | Skyboard</title>')
   .replace(
     '<meta name="theme-color"',

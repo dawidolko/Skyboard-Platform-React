@@ -1,42 +1,58 @@
 /*
  * Skyboard application shell: theme, header with the mobile drawer, the routed page with a
- * fade transition and focus handling, and the footer. Pages load on demand.
+ * fade transition and focus handling, and the footer. Pages load on demand; preloadPage loads
+ * one ahead so it renders without the loading fallback (the prerender and the first paint over
+ * a prerendered page use it).
  */
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ComponentType,
+} from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { useAirports } from './lib/data';
 import { t } from './lib/i18n';
 import { applyMeta } from './lib/meta';
 import { RouteProvider, useLocationKey } from './lib/router';
-import { redirectTarget, type ParsedPath } from './lib/routes';
+import { redirectTarget, type PageId, type ParsedPath } from './lib/routes';
 
-const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
-const BoardPage = lazy(() => import('./pages/BoardPage').then((m) => ({ default: m.BoardPage })));
-const AirportsPage = lazy(() =>
-  import('./pages/AirportsPage').then((m) => ({ default: m.AirportsPage })),
-);
-const AirportPage = lazy(() =>
-  import('./pages/AirportPage').then((m) => ({ default: m.AirportPage })),
-);
-const WeatherPage = lazy(() =>
-  import('./pages/WeatherPage').then((m) => ({ default: m.WeatherPage })),
-);
-const MapPage = lazy(() => import('./pages/MapPage').then((m) => ({ default: m.MapPage })));
-const SourcesPage = lazy(() =>
-  import('./pages/SourcesPage').then((m) => ({ default: m.SourcesPage })),
-);
-const SupportPage = lazy(() =>
-  import('./pages/SupportPage').then((m) => ({ default: m.SupportPage })),
-);
-const AccessibilityPage = lazy(() =>
-  import('./pages/AccessibilityPage').then((m) => ({ default: m.AccessibilityPage })),
-);
-const NotFoundPage = lazy(() =>
-  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
-);
+type PageModule = ComponentType<{ icao?: string }>;
+type PageKey = PageId | 'notFound';
+
+const LOADERS: Record<PageKey, () => Promise<PageModule>> = {
+  home: () => import('./pages/HomePage').then((m) => m.HomePage),
+  board: () => import('./pages/BoardPage').then((m) => m.BoardPage),
+  airports: () => import('./pages/AirportsPage').then((m) => m.AirportsPage),
+  airport: () => import('./pages/AirportPage').then((m) => m.AirportPage as PageModule),
+  weather: () => import('./pages/WeatherPage').then((m) => m.WeatherPage),
+  map: () => import('./pages/MapPage').then((m) => m.MapPage),
+  sources: () => import('./pages/SourcesPage').then((m) => m.SourcesPage),
+  support: () => import('./pages/SupportPage').then((m) => m.SupportPage),
+  accessibility: () => import('./pages/AccessibilityPage').then((m) => m.AccessibilityPage),
+  notFound: () => import('./pages/NotFoundPage').then((m) => m.NotFoundPage),
+};
+
+const LAZY = Object.fromEntries(
+  Object.entries(LOADERS).map(([key, load]) => [
+    key,
+    lazy(() => load().then((component) => ({ default: component }))),
+  ]),
+) as unknown as Record<PageKey, PageModule>;
+
+const loaded: Partial<Record<PageKey, PageModule>> = {};
+
+export async function preloadPage(page: PageId | undefined): Promise<void> {
+  const key: PageKey = page ?? 'notFound';
+  loaded[key] = await LOADERS[key]();
+}
 
 function initialTheme(): 'dark' | 'light' {
+  if (typeof document === 'undefined') return 'dark';
   return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
 }
 
@@ -54,33 +70,15 @@ function MetaEffect({ route }: { route: ParsedPath }) {
 }
 
 function Page({ route }: { route: ParsedPath | null }) {
-  switch (route?.page) {
-    case 'home':
-      return <HomePage />;
-    case 'board':
-      return <BoardPage />;
-    case 'airports':
-      return <AirportsPage />;
-    case 'airport':
-      return <AirportPage icao={route.icao ?? ''} />;
-    case 'weather':
-      return <WeatherPage />;
-    case 'map':
-      return <MapPage />;
-    case 'sources':
-      return <SourcesPage />;
-    case 'support':
-      return <SupportPage />;
-    case 'accessibility':
-      return <AccessibilityPage />;
-    default:
-      return <NotFoundPage />;
-  }
+  const key: PageKey = route?.page ?? 'notFound';
+  const Component = loaded[key] ?? LAZY[key];
+  return key === 'airport' ? <Component icao={route?.icao ?? ''} /> : <Component />;
 }
 
 export function App({ route }: { route: ParsedPath | null }) {
   const fallback: ParsedPath = route ?? {
-    locale: window.location.pathname.startsWith('/en/') ? 'en' : 'pl',
+    locale:
+      typeof window !== 'undefined' && window.location.pathname.startsWith('/en/') ? 'en' : 'pl',
     page: 'home',
   };
   const [theme, setTheme] = useState<'dark' | 'light'>(initialTheme);
