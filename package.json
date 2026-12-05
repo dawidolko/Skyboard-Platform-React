@@ -16,7 +16,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/postbuild.mjs",
+    "build": "vite build && vite build --ssr src/entry-prerender.tsx --outDir dist-ssr && node scripts/postbuild.mjs",
     "preview": "vite preview",
     "fetch:airports": "node scripts/fetch/airports.mjs",
     "fetch:weather": "node scripts/fetch/weather.mjs",
@@ -29,8 +29,9 @@
     "format:check": "prettier --check \"**/*.{ts,tsx,mts,mjs,js,css,json,md,yml,html}\"",
     "test:unit": "vitest run",
     "test:e2e": "node tests/e2e.spec.mjs",
+    "test:seo": "node tests/seo.spec.mjs",
     "test": "npm run test:unit && npm run test:e2e",
-    "verify": "npm run check:secrets && npm run typecheck && npm run lint && npm run format:check && npm run test:unit && npm run build",
+    "verify": "npm run check:secrets && npm run typecheck && npm run lint && npm run format:check && npm run test:unit && npm run build && npm run test:seo",
     "lighthouse": "node tests/lighthouse.mjs",
     "fetch:aircraft": "node scripts/fetch/opensky.mjs"
   },

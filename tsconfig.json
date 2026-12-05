@@ -14,5 +14,5 @@
     "types": ["node", "vite/client"]
   },
   "include": ["src", "scripts", "tests", "vite.config.ts", "vitest.config.ts"],
-  "exclude": ["dist", "node_modules", "public/a11y"]
+  "exclude": ["dist", "dist-ssr", "node_modules", "public/a11y"]
 }

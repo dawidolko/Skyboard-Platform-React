@@ -2,6 +2,10 @@
 
 ## Unreleased (2026-12-04)
 
+- Every page is prerendered at build time: the static HTML carries the page's headings, text, tables and links, and the browser swaps in the live page with the same markup once its code and snapshots load, so search engines and slow phones see the content before the script runs.
+- Search: page titles of 50 to 60 characters with the brand at the end and descriptions of 140 to 160 ending with what to do next, in both languages; airport pages use the Polish airport name in Polish and pick the wording that fits the name.
+- Structured data: the BreadcrumbList now follows the visible trail (Home, Airports, the airport), the home page adds the author and its visible FAQ, and the JSON-LD escapes `<`, `>`, `&` and the line separators so no data value can close its script tag.
+- `tests/seo.spec.mjs` checks titles, descriptions, the prerendered h1, canonicals, Open Graph tags and JSON-LD on every sitemap page and runs in `npm run verify`.
 - Inner pages: the "On this page" sidebar becomes a sticky strip of terminal signs under the page header, the current section lit in sign yellow, so boards, tables and charts get the full width.
 - Filter forms lay their fields on a grid that fills the panel, with the button on the field line.
 - Home: the flight-category card fills its row, each category on a 44 px line like the list beside it.
