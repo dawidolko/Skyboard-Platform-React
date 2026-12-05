@@ -688,6 +688,10 @@ input[type='checkbox'] {
   white-space: nowrap;
 }
 
+.flap-table td:nth-child(3) {
+  white-space: normal;
+}
+
 .flap-table thead th {
   font-size: 0.72rem;
   letter-spacing: 0.08em;
