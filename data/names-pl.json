@@ -2,7 +2,7 @@
   "source": "Wikidata",
   "sourceUrl": "https://www.wikidata.org/",
   "licence": "CC0 1.0",
-  "updatedAt": "2026-12-05T08:06:15.761Z",
+  "updatedAt": "2026-12-05T18:14:44.449Z",
   "count": 387,
   "airports": {
     "BIAR": {
@@ -47,7 +47,7 @@
     },
     "EDDG": {
       "name": "Port lotniczy Münster/Osnabrück",
-      "city": "Münster"
+      "city": "Osnabrück"
     },
     "EDDH": {
       "name": "Port lotniczy Hamburg-Fuhlsbüttel",
@@ -95,7 +95,7 @@
     },
     "EDLP": {
       "name": "Port lotniczy Paderborn/Lippstadt",
-      "city": "Paderborn"
+      "city": "Lippstadt"
     },
     "EDLV": {
       "name": "Port lotniczy Niederrhein",
@@ -171,7 +171,7 @@
     },
     "EGCC": {
       "name": "Port lotniczy Manchester",
-      "city": "Manchester"
+      "city": "Wielki Manchester"
     },
     "EGFF": {
       "name": "Port lotniczy Cardiff",
@@ -211,7 +211,7 @@
     },
     "EGNX": {
       "name": "Port lotniczy East Midlands",
-      "city": "Nottingham"
+      "city": "Derby"
     },
     "EGPD": {
       "name": "Port lotniczy Aberdeen",
@@ -543,7 +543,7 @@
     },
     "KDFW": {
       "name": "Port lotniczy Dallas-Fort Worth",
-      "city": "Metroplex Dallas–Fort Worth"
+      "city": "Mansfield"
     },
     "KDJT": {
       "name": "Port lotniczy Palm Beach",
