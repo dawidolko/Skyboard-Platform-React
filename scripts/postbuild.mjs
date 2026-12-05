@@ -12,6 +12,7 @@ import { createHash } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { serializeJsonLd } from './json-ld.mjs';
+import { escapeHtml, fillShell, replaceRoot } from './shell.mjs';
 
 const SITE = 'https://skyboard.dawidolko.pl';
 const dist = resolve('dist');
@@ -33,13 +34,6 @@ const { render, metaText } = await import(
 );
 const summary = JSON.parse(readFileSync(resolve('data/summary.json'), 'utf8'));
 const template = readFileSync(resolve(dist, 'index.html'), 'utf8');
-
-const escapeHtml = (value) =>
-  String(value)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
 
 function pathFor(locale, slug) {
   const prefix = locale === 'en' ? '/en' : '';
@@ -199,40 +193,18 @@ async function shell({ page, locale, slug, airport }) {
   const url = `${SITE}${pathFor(locale, slug)}`;
   const plUrl = `${SITE}${pathFor('pl', slug)}`;
   const enUrl = `${SITE}${pathFor('en', slug)}`;
-  let html = template
-    .replace('<html lang="pl"', `<html lang="${locale}"`)
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(meta.title)}</title>`)
-    .replace(
-      /(<meta\s+name="description"\s+content=")[^"]*(")/,
-      `$1${escapeHtml(meta.description)}$2`,
-    )
-    .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`)
-    .replace(/(<link rel="alternate" hreflang="pl" href=")[^"]*(")/, `$1${plUrl}$2`)
-    .replace(/(<link rel="alternate" hreflang="en" href=")[^"]*(")/, `$1${enUrl}$2`)
-    .replace(/(<link rel="alternate" hreflang="x-default" href=")[^"]*(")/, `$1${plUrl}$2`)
-    .replace(
-      /(<meta property="og:locale" content=")[^"]*(")/,
-      `$1${locale === 'pl' ? 'pl_PL' : 'en_GB'}$2`,
-    )
-    .replace(/(<meta property="og:title"\s+content=")[^"]*(")/, `$1${escapeHtml(meta.title)}$2`)
-    .replace(
-      /(<meta\s+property="og:description"\s+content=")[^"]*(")/,
-      `$1${escapeHtml(meta.description)}$2`,
-    )
-    .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`)
-    .replace(/(<meta name="twitter:title"\s+content=")[^"]*(")/, `$1${escapeHtml(meta.title)}$2`)
-    .replace(
-      /(<meta\s+name="twitter:description"\s+content=")[^"]*(")/,
-      `$1${escapeHtml(meta.description)}$2`,
-    )
-    .replace('<!--skyboard:jsonld-->', jsonLd(page, locale, meta, url, airport, body))
-    .replace('<div id="root"></div>', `<div id="root">${body}</div>`)
-    .replace('<link\n      rel="preload"', `${photoPreload(page)}<link\n      rel="preload"`)
-    .replace(
-      '<meta name="referrer"',
-      `<meta http-equiv="Content-Security-Policy" content="${csp}" />\n    <meta name="referrer"`,
-    );
-  return html;
+  return fillShell(template, {
+    locale,
+    title: meta.title,
+    description: meta.description,
+    url,
+    plUrl,
+    enUrl,
+    jsonLd: jsonLd(page, locale, meta, url, airport, body),
+    body,
+    preload: photoPreload(page),
+    csp,
+  });
 }
 
 function write(relative, content) {
@@ -285,11 +257,10 @@ for (const [from, to] of Object.entries(table.redirects)) {
   write(`en${from}index.html`, redirectPage(`/en${from}`, `/en${to}`));
 }
 
-const notFound = (await shell({ page: 'home', locale: 'pl', slug: '' }))
-  .replace(
-    /<div id="root">[\s\S]*?<\/div>\s*<noscript>/,
-    `<div id="root">${await render('/404/')}</div>\n    <noscript>`,
-  )
+const notFound = replaceRoot(
+  await shell({ page: 'home', locale: 'pl', slug: '' }),
+  await render('/404/'),
+)
   .replace(/<title>[\s\S]*?<\/title>/, '<title>404 | Skyboard</title>')
   .replace(
     '<meta name="theme-color"',
