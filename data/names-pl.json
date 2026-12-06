@@ -2,7 +2,7 @@
   "source": "Wikidata",
   "sourceUrl": "https://www.wikidata.org/",
   "licence": "CC0 1.0",
-  "updatedAt": "2026-12-05T18:14:44.449Z",
+  "updatedAt": "2026-12-06T00:19:08.278Z",
   "count": 387,
   "airports": {
     "BIAR": {
@@ -47,7 +47,7 @@
     },
     "EDDG": {
       "name": "Port lotniczy Münster/Osnabrück",
-      "city": "Osnabrück"
+      "city": "Münster"
     },
     "EDDH": {
       "name": "Port lotniczy Hamburg-Fuhlsbüttel",
@@ -95,7 +95,7 @@
     },
     "EDLP": {
       "name": "Port lotniczy Paderborn/Lippstadt",
-      "city": "Lippstadt"
+      "city": "Paderborn"
     },
     "EDLV": {
       "name": "Port lotniczy Niederrhein",
@@ -171,7 +171,7 @@
     },
     "EGCC": {
       "name": "Port lotniczy Manchester",
-      "city": "Wielki Manchester"
+      "city": "Manchester"
     },
     "EGFF": {
       "name": "Port lotniczy Cardiff",
@@ -211,7 +211,7 @@
     },
     "EGNX": {
       "name": "Port lotniczy East Midlands",
-      "city": "Derby"
+      "city": "Nottingham"
     },
     "EGPD": {
       "name": "Port lotniczy Aberdeen",
@@ -543,7 +543,7 @@
     },
     "KDFW": {
       "name": "Port lotniczy Dallas-Fort Worth",
-      "city": "Mansfield"
+      "city": "Metroplex Dallas–Fort Worth"
     },
     "KDJT": {
       "name": "Port lotniczy Palm Beach",
@@ -1415,7 +1415,7 @@
     },
     "RJNK": {
       "name": "Port lotniczy Komatsu",
-      "city": "Komatsu"
+      "city": "Prefektura Ishikawa"
     },
     "RJNS": {
       "name": "Port lotniczy Shizuoka",
