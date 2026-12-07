@@ -16,7 +16,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vite build --ssr src/entry-prerender.tsx --outDir dist-ssr && node scripts/postbuild.mjs",
+    "build": "vite build && vite build --ssr src/entry-prerender.tsx --outDir dist-ssr && node scripts/postbuild.mjs && node .tools/scripts/stamp-sw.mjs dist",
     "preview": "vite preview",
     "fetch:airports": "node scripts/fetch/airports.mjs",
     "fetch:weather": "node scripts/fetch/weather.mjs",

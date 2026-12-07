@@ -2,6 +2,11 @@
 
 ## Unreleased (2026-12-04)
 
+- Support: the footer has a support block with GitHub Sponsors and Buy Coffee as two equal buttons, the header has a heart "Support" pill (heart only from 900 to 1199 px) that opens a small panel with both options, the menu drawer ends with the same two options, the support page adds a Buy Coffee card, the shared floating support button sits above the accessibility button, and `.github/FUNDING.yml` lists both links.
+- Installable app: per-language web app manifests (`manifest.webmanifest` in Polish replaces `site.webmanifest`, `manifest-en.webmanifest` for `/en/`) with a maskable icon, a hand-written service worker (pages and data network-first, hashed `/assets/` files cache-first, a cache name stamped with the build version), an update notice and a footer "Install app" button shown only when the browser offers installation.
+- The footer keeps 8rem of room at the bottom up to 1360 px so the floating buttons never cover its links. The header already stayed on one line at every width; the pill keeps it so.
+- The footer column with the source code link is now called "Project", since GitHub Sponsors moved into the support block.
+
 - Every page is prerendered at build time: the static HTML carries the page's headings, text, tables and links, and the browser swaps in the live page with the same markup once its code and snapshots load, so search engines and slow phones see the content before the script runs.
 - Search: page titles of 50 to 60 characters with the brand at the end and descriptions of 140 to 160 ending with what to do next, in both languages; airport pages use the Polish airport name in Polish and pick the wording that fits the name.
 - Structured data: the BreadcrumbList now follows the visible trail (Home, Airports, the airport), the home page adds the author and its visible FAQ, and the JSON-LD escapes `<`, `>`, `&` and the line separators so no data value can close its script tag.

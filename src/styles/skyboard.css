@@ -2817,3 +2817,251 @@ main {
 .watch-wide li > :last-child {
   justify-self: end;
 }
+
+/*
+ * Support placements and the installable app: the header pill with its panel, the support
+ * section at the end of the drawer, the footer support block and install button, and the update
+ * notice of public/pwa.js. They reuse the tool buttons, ghost buttons and the sign-yellow rule.
+ * The floating support and accessibility buttons sit in the bottom-left corner, so the footer
+ * keeps room for them up to 1360 px and the notice leaves that corner free.
+ */
+.nav-support {
+  position: relative;
+}
+
+.support-pill {
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.support-heart {
+  display: inline-flex;
+  flex: none;
+  color: #c2255c;
+}
+
+:root[data-theme='dark'] .support-heart {
+  color: #ff8fb3;
+}
+
+.support-panel {
+  position: absolute;
+  z-index: 70;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  display: grid;
+  gap: 0.5rem;
+  width: min(20rem, calc(100vw - 2rem));
+  padding: 1rem;
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  animation: support-drop 0.15s ease-out;
+}
+
+.support-panel[hidden] {
+  display: none;
+}
+
+.support-panel-pitch {
+  margin: 0 0 0.25rem;
+  font-weight: 600;
+}
+
+.support-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+
+.support-option:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.support-option svg {
+  flex: none;
+}
+
+.support-option-text {
+  display: grid;
+  gap: 2px;
+  line-height: 1.25;
+}
+
+.support-option-text small {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.menu-support {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.menu-support-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.menu-support .support-option {
+  width: 100%;
+  min-height: 3.5rem;
+}
+
+@keyframes support-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 899.98px) {
+  .nav-support {
+    display: none;
+  }
+}
+
+@media (max-width: 1199.98px) {
+  .support-pill {
+    padding: 0;
+  }
+
+  .support-pill-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.site-footer .footer-install {
+  display: none;
+}
+
+html[data-pwa] .site-footer .footer-install {
+  display: inline-flex;
+}
+
+.footer-support {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.footer-support-pitch {
+  margin: 0;
+}
+
+.support-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.5rem;
+  width: min(100%, 27rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.support-choice {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.support-choice svg {
+  flex: none;
+}
+
+@media (max-width: 1360px) {
+  .site-footer {
+    padding-bottom: 8rem;
+  }
+}
+
+.pwa-toast {
+  position: fixed;
+  z-index: 80;
+  inset-inline: 76px 16px;
+  bottom: 16px;
+  max-width: 32rem;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.75rem 0.75rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.pwa-toast p {
+  flex: 1;
+  margin: 0;
+}
+
+.pwa-toast button {
+  flex: none;
+  min-width: var(--ctl-h);
+  min-height: var(--ctl-h);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pwa-toast button:hover {
+  border-color: var(--accent);
+}
+
+.pwa-toast .pwa-toast-action {
+  padding: 0 1rem;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.pwa-toast .pwa-toast-action:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}

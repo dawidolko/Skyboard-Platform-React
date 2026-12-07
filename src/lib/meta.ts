@@ -1,6 +1,6 @@
 /*
  * Per-page document metadata for client navigation: title, description, canonical, hreflang
- * pairs and Open Graph and Twitter text. The static HTML written by the build carries the same
+ * pairs, Open Graph and Twitter text and the web app manifest of the page's language. The static HTML written by the build carries the same
  * values for the first load, so crawlers and link previews never depend on this code.
  */
 import { SITE_URL } from './config';
@@ -48,4 +48,9 @@ export function applyMeta({ locale, page, icao, airport }: MetaInput): void {
   setTag('meta[property="og:locale"]', 'content', locale === 'pl' ? 'pl_PL' : 'en_GB');
   setTag('meta[name="twitter:title"]', 'content', title);
   setTag('meta[name="twitter:description"]', 'content', description);
+  setTag(
+    'link[rel="manifest"]',
+    'href',
+    locale === 'en' ? '/manifest-en.webmanifest' : '/manifest.webmanifest',
+  );
 }

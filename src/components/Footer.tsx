@@ -1,18 +1,16 @@
 /*
- * Site footer: back-to-top button, page, support and source links, language switch, author
- * and the data and licence notes.
+ * Site footer: back-to-top and install buttons, the support block (GitHub Sponsors and Buy
+ * Coffee), page, project and source links, language switch, author and the data and licence
+ * notes. The install button stays hidden until public/pwa.js marks the page installable in
+ * <html data-pwa>.
  */
 import { t, type MessageKey } from '../lib/i18n';
 import { Link, useLocationKey, useRoute } from '../lib/router';
 import { buildPath, FOOTER_PAGES, NAV_PAGES, type PageId } from '../lib/routes';
-import {
-  AUTHOR_URL,
-  GITHUB_REPO_URL,
-  GITHUB_SPONSORS_URL,
-  PATRONITE_URL,
-  RELATED_AIRWISE_URL,
-} from '../lib/support';
+import { AUTHOR_URL, GITHUB_REPO_URL, PATRONITE_URL, RELATED_AIRWISE_URL } from '../lib/support';
 import { Icon } from './Icons';
+import { SupportIcon } from './SupportIcon';
+import { SupportLinks } from './SupportLinks';
 
 const LABELS: Partial<Record<PageId, MessageKey>> = {
   board: 'nav.board',
@@ -41,11 +39,19 @@ export function Footer() {
             <p className="footer-brand">{t(locale, 'app.name')}</p>
             <p className="muted footer-text">{t(locale, 'footer.about')}</p>
           </div>
-          <button type="button" className="btn btn-ghost" onClick={top}>
-            <Icon name="arrow-up" />
-            {t(locale, 'footer.backToTop')}
-          </button>
+          <div className="footer-actions">
+            <button type="button" className="btn btn-ghost" onClick={top}>
+              <Icon name="arrow-up" />
+              {t(locale, 'footer.backToTop')}
+            </button>
+            <button type="button" className="btn btn-ghost footer-install" data-pwa-install>
+              <SupportIcon name="download" />
+              {t(locale, 'footer.install')}
+            </button>
+          </div>
         </div>
+
+        <SupportLinks />
 
         <div className="footer-grid">
           <nav aria-label={t(locale, 'footer.pages')}>
@@ -60,14 +66,9 @@ export function Footer() {
               ))}
             </ul>
           </nav>
-          <nav aria-label={t(locale, 'footer.support')}>
-            <h2 className="footer-heading">{t(locale, 'footer.support')}</h2>
+          <nav aria-label={t(locale, 'footer.project')}>
+            <h2 className="footer-heading">{t(locale, 'footer.project')}</h2>
             <ul>
-              <li>
-                <a href={GITHUB_SPONSORS_URL} rel="noopener noreferrer" target="_blank">
-                  {t(locale, 'footer.sponsors')}
-                </a>
-              </li>
               {PATRONITE_URL ? (
                 <li>
                   <a href={PATRONITE_URL} rel="noopener noreferrer" target="_blank">

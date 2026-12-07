@@ -1,6 +1,7 @@
 /*
- * Site header: brand, primary navigation, language link, theme toggle and the mobile drawer
- * (focus trap, Escape and route change close it, focus returns to the menu button).
+ * Site header: brand, primary navigation, the support pill, language link, theme toggle and the
+ * mobile drawer (focus trap, Escape and route change close it, focus returns to the menu
+ * button), which ends with the support section.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useFocusTrap } from '../hooks/focus';
@@ -8,6 +9,7 @@ import { t, type MessageKey } from '../lib/i18n';
 import { Link, useLocationKey, useRoute } from '../lib/router';
 import { buildPath, NAV_PAGES, type PageId } from '../lib/routes';
 import { Icon } from './Icons';
+import { MenuSupport, NavSupport } from './NavSupport';
 
 const LABELS: Record<PageId, MessageKey> = {
   home: 'nav.home',
@@ -78,6 +80,7 @@ export function Header({ theme, onTheme, onMenu }: HeaderProps) {
         </nav>
 
         <div className="header-tools">
+          <NavSupport />
           <a className="tool-btn lang-link" href={switchHref} hrefLang={other} lang={other}>
             {t(locale, 'nav.langSwitch')}
           </a>
@@ -115,6 +118,7 @@ export function Header({ theme, onTheme, onMenu }: HeaderProps) {
         <nav aria-label={t(locale, 'nav.mobileLabel')}>
           <ul className="drawer-list">{links}</ul>
         </nav>
+        <MenuSupport />
       </div>
     </header>
   );

@@ -1,9 +1,9 @@
 /*
  * Fills the built index.html with one page's values: language, title, description, canonical
  * and hreflang addresses, Open Graph and Twitter text, the JSON-LD block, the prerendered body,
- * the photo preload and the Content-Security-Policy meta. Every replacement is a function, so
- * "$&", "$'", "$`" or "$1" inside a value or the rendered markup stays literal text instead of
- * being read as a replacement pattern.
+ * the photo preload, the web app manifest of the page's language and the Content-Security-Policy
+ * meta. Every replacement is a function, so "$&", "$'", "$`" or "$1" inside a value or the
+ * rendered markup stays literal text instead of being read as a replacement pattern.
  */
 
 export const escapeHtml = (value) =>
@@ -44,6 +44,11 @@ export function fillShell(template, page) {
     html,
     /(<meta\s+name="twitter:description"\s+content=")[^"]*(")/,
     description,
+  );
+  html = setAttribute(
+    html,
+    /(<link rel="manifest" href=")[^"]*(")/,
+    page.locale === 'en' ? '/manifest-en.webmanifest' : '/manifest.webmanifest',
   );
   return html
     .replace('<!--skyboard:jsonld-->', () => page.jsonLd)

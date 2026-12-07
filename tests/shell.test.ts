@@ -1,7 +1,7 @@
 /*
  * Unit tests for the page shell filler in scripts/shell.mjs: replacement patterns such as "$&",
  * "$'", "$`" and "$1" inside a title, the JSON-LD or the prerendered body come out literally,
- * and every value lands in its place.
+ * and every value lands in its place, the manifest of the page language included.
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -36,6 +36,10 @@ describe('fillShell', () => {
     expect(html).toContain('<html lang="en"');
     expect(html).toContain('<link rel="canonical" href="https://skyboard.dawidolko.pl/en/"');
     expect(html).toContain(`content="default-src 'self'"`);
+  });
+
+  it('links the manifest of the page language', () => {
+    expect(html).toContain('<link rel="manifest" href="/manifest-en.webmanifest" />');
   });
 
   it('replaces a rendered root body literally', () => {

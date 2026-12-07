@@ -3,6 +3,9 @@ dist-ssr/
 node_modules/
 package-lock.json
 public/a11y/
+public/support/
+# GitHub reads FUNDING.yml as written; keep the exact two lines.
+.github/FUNDING.yml
 data/
 # Search Console verification file: Google checks its exact content.
 google*.html

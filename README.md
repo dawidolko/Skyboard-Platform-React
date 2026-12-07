@@ -95,7 +95,7 @@ GitHub Pages from `.github/workflows/deploy.yml` (quality gates, then publish) a
 
 ## Support
 
-Skyboard is open source, free, without ads and without tracking. You can support it through [GitHub Sponsors](https://github.com/sponsors/dawidolko).
+Skyboard is open source, free, without ads and without tracking. You can support it through [GitHub Sponsors](https://github.com/sponsors/dawidolko) (monthly or one-time) or [Buy Coffee](https://buycoffee.to/dawidolko) (one-time, BLIK or card).
 
 ## License
 
