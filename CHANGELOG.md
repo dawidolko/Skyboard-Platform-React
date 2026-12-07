@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (2026-12-04)
+## 1.0.0 (2026-12-07)
 
 - Support: the footer has a support block with GitHub Sponsors and Buy Coffee as two equal buttons, the header has a heart "Support" pill (heart only from 900 to 1199 px) that opens a small panel with both options, the menu drawer ends with the same two options, the support page adds a Buy Coffee card, the shared floating support button sits above the accessibility button, and `.github/FUNDING.yml` lists both links.
 - Installable app: per-language web app manifests (`manifest.webmanifest` in Polish replaces `site.webmanifest`, `manifest-en.webmanifest` for `/en/`) with a maskable icon, a hand-written service worker (pages and data network-first, hashed `/assets/` files cache-first, a cache name stamped with the build version), an update notice and a footer "Install app" button shown only when the browser offers installation.
@@ -17,7 +17,7 @@
 - The weather page list keeps its code, country and category in three steady columns.
 - The theme toggle no longer turns its border yellow in the dark theme; header controls share one border.
 
-## 2026-12-03
+### 2026-12-03
 
 - Keyless: the Cloudflare Worker and its keys are gone. Aircraft over Poland come from one anonymous OpenSky snapshot per refresh, TAF forecasts for Polish airports are decoded into plain words, and Polish airport and city names come from Wikidata.
 - Departure-hall identity: Barlow Semi Condensed headings in the manner of terminal signs, a sign-yellow accent, departure-board tables in board black in both themes, flight-strip airport cards with a band per flight category, square flap tags for categories.

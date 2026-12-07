@@ -1,6 +1,6 @@
 {
   "name": "skyboard",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0",
   "private": true,
   "description": "Skyboard: airport weather (METAR and TAF), runways, aircraft over Poland and a map of airports in Poland and Europe. React 19, TanStack Query, OurAirports, aviationweather.gov, OpenSky, Wikidata.",
   "type": "module",
