@@ -2,7 +2,7 @@
   "source": "Wikidata",
   "sourceUrl": "https://www.wikidata.org/",
   "licence": "CC0 1.0",
-  "updatedAt": "2026-12-07T00:26:10.837Z",
+  "updatedAt": "2026-12-08T04:30:31.530Z",
   "count": 387,
   "airports": {
     "BIAR": {
@@ -55,7 +55,7 @@
     },
     "EDDK": {
       "name": "Port lotniczy Kolonia/Bonn",
-      "city": "Kolonia"
+      "city": "Bonn"
     },
     "EDDL": {
       "name": "Port lotniczy Düsseldorf",
@@ -95,7 +95,7 @@
     },
     "EDLP": {
       "name": "Port lotniczy Paderborn/Lippstadt",
-      "city": "Paderborn"
+      "city": "Lippstadt"
     },
     "EDLV": {
       "name": "Port lotniczy Niederrhein",
