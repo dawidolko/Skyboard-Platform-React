@@ -2,7 +2,7 @@
   "source": "Wikidata",
   "sourceUrl": "https://www.wikidata.org/",
   "licence": "CC0 1.0",
-  "updatedAt": "2026-12-09T05:57:49.754Z",
+  "updatedAt": "2026-12-09T21:27:09.301Z",
   "count": 387,
   "airports": {
     "BIAR": {
@@ -19,7 +19,7 @@
     },
     "EBBR": {
       "name": "Port lotniczy Bruksela",
-      "city": "Bruksela"
+      "city": "Region Stołeczny Brukseli"
     },
     "EBCI": {
       "name": "Port lotniczy Bruksela-Charleroi",
@@ -27,7 +27,7 @@
     },
     "EBOS": {
       "name": "Port lotniczy Ostenda-Brugia",
-      "city": "Brugia"
+      "city": "Ostenda"
     },
     "EDDB": {
       "name": "Port lotniczy Berlin-Brandenburg",
@@ -71,7 +71,7 @@
     },
     "EDDP": {
       "name": "Port lotniczy Lipsk/Halle",
-      "city": "Lipsk"
+      "city": "Halle"
     },
     "EDDS": {
       "name": "Port lotniczy Stuttgart",
