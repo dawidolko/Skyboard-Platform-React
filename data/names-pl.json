@@ -2,7 +2,7 @@
   "source": "Wikidata",
   "sourceUrl": "https://www.wikidata.org/",
   "licence": "CC0 1.0",
-  "updatedAt": "2026-12-12T18:37:27.822Z",
+  "updatedAt": "2026-12-13T09:11:47.398Z",
   "count": 387,
   "airports": {
     "BIAR": {
@@ -19,7 +19,7 @@
     },
     "EBBR": {
       "name": "Port lotniczy Bruksela",
-      "city": "Bruksela"
+      "city": "Region Stołeczny Brukseli"
     },
     "EBCI": {
       "name": "Port lotniczy Bruksela-Charleroi",
@@ -95,7 +95,7 @@
     },
     "EDLP": {
       "name": "Port lotniczy Paderborn/Lippstadt",
-      "city": "Lippstadt"
+      "city": "Paderborn"
     },
     "EDLV": {
       "name": "Port lotniczy Niederrhein",
@@ -211,7 +211,7 @@
     },
     "EGNX": {
       "name": "Port lotniczy East Midlands",
-      "city": "Nottingham"
+      "city": "Derby"
     },
     "EGPD": {
       "name": "Port lotniczy Aberdeen",
