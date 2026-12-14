@@ -1,7 +1,7 @@
 {
   "source": "OurAirports (public domain)",
   "sourceUrl": "https://ourairports.com/data/",
-  "updatedAt": "2026-12-14T01:11:04.995Z",
+  "updatedAt": "2026-12-14T19:43:39.798Z",
   "count": 387,
   "polishCount": 15,
   "airports": [
@@ -1852,8 +1852,8 @@
       "elevationM": 14,
       "runways": [
         {
-          "ident": "06/24",
-          "lengthM": 3199,
+          "ident": "05/23",
+          "lengthM": 3200,
           "widthM": 45,
           "surface": "ASP"
         }
