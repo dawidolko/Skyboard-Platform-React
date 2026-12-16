@@ -2,7 +2,7 @@
   "source": "Wikidata",
   "sourceUrl": "https://www.wikidata.org/",
   "licence": "CC0 1.0",
-  "updatedAt": "2026-12-16T08:44:03.506Z",
+  "updatedAt": "2026-12-16T19:32:10.155Z",
   "count": 386,
   "airports": {
     "BIAR": {
@@ -27,7 +27,7 @@
     },
     "EBOS": {
       "name": "Port lotniczy Ostenda-Brugia",
-      "city": "Ostenda"
+      "city": "Brugia"
     },
     "EDDB": {
       "name": "Port lotniczy Berlin-Brandenburg",
@@ -171,7 +171,7 @@
     },
     "EGCC": {
       "name": "Port lotniczy Manchester",
-      "city": "Wielki Manchester"
+      "city": "Manchester"
     },
     "EGFF": {
       "name": "Port lotniczy Cardiff",
@@ -543,7 +543,7 @@
     },
     "KDFW": {
       "name": "Port lotniczy Dallas-Fort Worth",
-      "city": "Mansfield"
+      "city": "Metroplex Dallas–Fort Worth"
     },
     "KDJT": {
       "name": "Port lotniczy Palm Beach",
@@ -1067,7 +1067,7 @@
     },
     "LIMC": {
       "name": "Port lotniczy Mediolan-Malpensa",
-      "city": "Lombardia"
+      "city": "Mediolan"
     },
     "LIME": {
       "name": "Port lotniczy Bergamo-Orio al Serio",
@@ -1415,7 +1415,7 @@
     },
     "RJNS": {
       "name": "Port lotniczy Shizuoka",
-      "city": "Makinohara"
+      "city": "Shizuoka"
     },
     "RJOA": {
       "name": "Port lotniczy Hiroshima",
