@@ -2,8 +2,8 @@
   "source": "Wikidata",
   "sourceUrl": "https://www.wikidata.org/",
   "licence": "CC0 1.0",
-  "updatedAt": "2026-12-15T15:31:05.848Z",
-  "count": 387,
+  "updatedAt": "2026-12-16T08:44:03.506Z",
+  "count": 386,
   "airports": {
     "BIAR": {
       "name": "Port lotniczy Akureyri",
@@ -27,7 +27,7 @@
     },
     "EBOS": {
       "name": "Port lotniczy Ostenda-Brugia",
-      "city": "Brugia"
+      "city": "Ostenda"
     },
     "EDDB": {
       "name": "Port lotniczy Berlin-Brandenburg",
@@ -543,7 +543,7 @@
     },
     "KDFW": {
       "name": "Port lotniczy Dallas-Fort Worth",
-      "city": "Metroplex Dallas–Fort Worth"
+      "city": "Mansfield"
     },
     "KDJT": {
       "name": "Port lotniczy Palm Beach",
@@ -1067,7 +1067,7 @@
     },
     "LIMC": {
       "name": "Port lotniczy Mediolan-Malpensa",
-      "city": "Mediolan"
+      "city": "Lombardia"
     },
     "LIME": {
       "name": "Port lotniczy Bergamo-Orio al Serio",
@@ -1281,10 +1281,6 @@
       "name": "Port lotniczy Kiszyniów",
       "city": "Kiszyniów"
     },
-    "LWOH": {
-      "name": "Port lotniczy Ochryda",
-      "city": "Ochryda"
-    },
     "LWSK": {
       "name": "Port lotniczy Skopje",
       "city": "Skopje"
@@ -1419,7 +1415,7 @@
     },
     "RJNS": {
       "name": "Port lotniczy Shizuoka",
-      "city": "Shizuoka"
+      "city": "Makinohara"
     },
     "RJOA": {
       "name": "Port lotniczy Hiroshima",
