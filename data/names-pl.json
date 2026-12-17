@@ -2,7 +2,7 @@
   "source": "Wikidata",
   "sourceUrl": "https://www.wikidata.org/",
   "licence": "CC0 1.0",
-  "updatedAt": "2026-12-17T17:58:38.962Z",
+  "updatedAt": "2026-12-17T22:17:34.173Z",
   "count": 386,
   "airports": {
     "BIAR": {
@@ -47,7 +47,7 @@
     },
     "EDDG": {
       "name": "Port lotniczy Münster/Osnabrück",
-      "city": "Münster"
+      "city": "Osnabrück"
     },
     "EDDH": {
       "name": "Port lotniczy Hamburg-Fuhlsbüttel",
@@ -211,7 +211,7 @@
     },
     "EGNX": {
       "name": "Port lotniczy East Midlands",
-      "city": "Nottingham"
+      "city": "Derby"
     },
     "EGPD": {
       "name": "Port lotniczy Aberdeen",
