@@ -1,133 +1,151 @@
 {
   "source": "aviationweather.gov Data API and OurAirports",
-  "updatedAt": "2026-12-16T19:34:08.294Z",
+  "updatedAt": "2026-12-17T01:51:22.766Z",
   "airports": 386,
   "observed": 385,
   "polishObserved": 15,
   "categories": {
-    "VFR": 247,
-    "MVFR": 67,
-    "IFR": 32,
-    "LIFR": 38
+    "VFR": 222,
+    "MVFR": 75,
+    "IFR": 36,
+    "LIFR": 52
   },
   "warmest": {
-    "icao": "EPSC",
-    "reportTime": "2026-12-16T19:00:00.000Z",
-    "obsTime": 1797447600,
-    "tempC": 9,
-    "dewpointC": 6,
-    "windDir": 200,
-    "windKt": 7,
+    "icao": "EPGD",
+    "reportTime": "2026-12-17T01:30:00.000Z",
+    "obsTime": 1797471000,
+    "tempC": 7,
+    "dewpointC": 5,
+    "windDir": 220,
+    "windKt": 8,
     "visibility": "6+",
-    "qnhHpa": 1016,
+    "qnhHpa": 1014,
     "flightCategory": "VFR",
-    "cover": "CAVOK",
-    "rawOb": "METAR EPSC 161900Z 20007KT 120V230 CAVOK 09/06 Q1016",
-    "city": "Szczecin(Glewice)",
-    "cityPl": "Szczecin"
+    "cover": "BKN",
+    "rawOb": "METAR EPGD 170130Z 22008KT 9999 BKN048 07/05 Q1014",
+    "city": "Gdańsk",
+    "cityPl": "Gdańsk"
   },
   "coldest": {
-    "icao": "EPKT",
-    "reportTime": "2026-12-16T19:00:00.000Z",
-    "obsTime": 1797447600,
-    "tempC": 2,
-    "dewpointC": 1,
-    "windDir": 260,
-    "windKt": 9,
-    "visibility": "6+",
-    "qnhHpa": 1022,
-    "flightCategory": "VFR",
-    "cover": "CAVOK",
-    "rawOb": "METAR EPKT 161900Z 26009KT CAVOK 02/01 Q1022",
-    "city": "Katowice",
-    "cityPl": "Katowice"
+    "icao": "EPWR",
+    "reportTime": "2026-12-17T01:30:00.000Z",
+    "obsTime": 1797471000,
+    "tempC": -3,
+    "dewpointC": -3,
+    "windDir": null,
+    "windKt": 2,
+    "visibility": 0.09,
+    "qnhHpa": 1019,
+    "flightCategory": "LIFR",
+    "cover": "CLR",
+    "rawOb": "METAR EPWR 170130Z VRB02KT 0150 R29/0550U FZFG NSC M03/M03 Q1019",
+    "city": "Wrocław",
+    "cityPl": "Wrocław"
   },
   "windiest": {
-    "icao": "EPBY",
-    "reportTime": "2026-12-16T19:00:00.000Z",
-    "obsTime": 1797447600,
-    "tempC": 7,
-    "dewpointC": 6,
+    "icao": "EPLB",
+    "reportTime": "2026-12-17T01:30:00.000Z",
+    "obsTime": 1797471000,
+    "tempC": 2,
+    "dewpointC": 1,
     "windDir": 250,
-    "windKt": 11,
+    "windKt": 9,
     "visibility": "6+",
-    "qnhHpa": 1018,
-    "flightCategory": "MVFR",
+    "qnhHpa": 1021,
+    "flightCategory": "IFR",
     "cover": "OVC",
-    "rawOb": "METAR EPBY 161900Z 25011KT 9999 OVC015 07/06 Q1018",
-    "city": "Bydgoszcz",
-    "cityPl": "Bydgoszcz"
+    "rawOb": "METAR EPLB 170130Z 25009KT 9999 BKN009 OVC027 02/01 Q1021",
+    "city": "Lublin",
+    "cityPl": "Lublin"
   },
   "restricted": [
     "EDDM",
     "EDDN",
-    "EPGD",
+    "EDDS",
     "EPKK",
     "EPLB",
     "EPLL",
+    "EPPO",
     "EPRA",
     "EPSY",
+    "EPWA",
+    "EPWR",
     "EDNY",
     "EETN",
     "EFHK",
     "EFIV",
-    "EFKT",
     "EFKU",
-    "EFLP",
     "EFOU",
     "EFRO",
     "EFTP",
     "EFTU",
+    "EGBB",
+    "EGKK",
     "EGSS",
-    "EKYT",
+    "EFLP",
+    "EKAH",
+    "EKBI",
+    "ELLX",
+    "ENCN",
     "ENGM",
-    "ESGG",
-    "ESMS",
+    "ESKS",
     "ESNQ",
+    "ESNU",
+    "ESOW",
+    "ESPA",
     "ESSA",
     "EVRA",
     "EYKA",
     "EYPA",
     "EYVI",
     "KALB",
-    "KBOS",
+    "ESGG",
     "KMSP",
-    "KPWM",
     "KSYR",
     "LBSF",
     "LDPL",
-    "LDZA",
     "LDZD",
-    "LEAS",
-    "LERS",
+    "LEMD",
+    "LEST",
     "LEZG",
-    "LFST",
     "LHBP",
     "LHDC",
-    "LIBP",
+    "LIMC",
     "LIME",
-    "LIMF",
     "LIML",
-    "LIRZ",
+    "LIPH",
+    "LIPQ",
+    "LIPZ",
+    "LIPE",
+    "LKPR",
+    "LOWG",
     "LOWI",
+    "LOWK",
     "LOWL",
     "LOWW",
+    "LPPR",
     "LQSA",
-    "LRBS",
-    "LRCL",
     "LRIA",
+    "LSGG",
     "LSZH",
     "LUKK",
     "LZIB",
-    "RJFU",
+    "RJAA",
+    "RJAH",
     "RJOA",
-    "RJOM",
+    "RJOB",
+    "RJTT",
     "ULLI",
     "UMBB",
     "UMKK",
     "UMMS",
-    "URWW",
+    "UUBW",
+    "UUDD",
+    "UUEE",
     "UUWW",
+    "UWGG",
+    "UWPS",
+    "UWSG",
     "UWWW"
   ],
   "featured": [
@@ -136,22 +154,22 @@
       "iata": "WAW",
       "city": "Warsaw",
       "cityPl": "Warszawa",
-      "tempC": 5,
+      "tempC": 4,
       "windDir": 200,
-      "windKt": 3,
-      "flightCategory": "MVFR",
-      "reportTime": "2026-12-16T19:00:00.000Z"
+      "windKt": 5,
+      "flightCategory": "LIFR",
+      "reportTime": "2026-12-17T01:30:00.000Z"
     },
     {
       "icao": "EPKK",
       "iata": "KRK",
       "city": "Kraków",
       "cityPl": "Kraków",
-      "tempC": 4,
-      "windDir": 220,
-      "windKt": 1,
-      "flightCategory": "IFR",
-      "reportTime": "2026-12-16T19:00:00.000Z"
+      "tempC": -2,
+      "windDir": 40,
+      "windKt": 4,
+      "flightCategory": "LIFR",
+      "reportTime": "2026-12-17T01:30:00.000Z"
     },
     {
       "icao": "EPGD",
@@ -159,70 +177,46 @@
       "city": "Gdańsk",
       "cityPl": "Gdańsk",
       "tempC": 7,
-      "windDir": 230,
+      "windDir": 220,
       "windKt": 8,
-      "flightCategory": "IFR",
-      "reportTime": "2026-12-16T19:00:00.000Z"
+      "flightCategory": "VFR",
+      "reportTime": "2026-12-17T01:30:00.000Z"
     },
     {
       "icao": "EPKT",
       "iata": "KTW",
       "city": "Katowice",
       "cityPl": "Katowice",
-      "tempC": 2,
-      "windDir": 260,
-      "windKt": 9,
-      "flightCategory": "VFR",
-      "reportTime": "2026-12-16T19:00:00.000Z"
+      "tempC": 0,
+      "windDir": 150,
+      "windKt": 5,
+      "flightCategory": "MVFR",
+      "reportTime": "2026-12-17T01:30:00.000Z"
     },
     {
       "icao": "EPWR",
       "iata": "WRO",
       "city": "Wrocław",
       "cityPl": "Wrocław",
-      "tempC": 4,
-      "windDir": 200,
-      "windKt": 4,
-      "flightCategory": "VFR",
-      "reportTime": "2026-12-16T19:00:00.000Z"
+      "tempC": -3,
+      "windDir": null,
+      "windKt": 2,
+      "flightCategory": "LIFR",
+      "reportTime": "2026-12-17T01:30:00.000Z"
     },
     {
       "icao": "EPPO",
       "iata": "POZ",
       "city": "Poznań",
       "cityPl": "Poznań",
-      "tempC": 6,
-      "windDir": 220,
-      "windKt": 7,
-      "flightCategory": "VFR",
-      "reportTime": "2026-12-16T19:00:00.000Z"
+      "tempC": 2,
+      "windDir": 200,
+      "windKt": 6,
+      "flightCategory": "IFR",
+      "reportTime": "2026-12-17T01:30:00.000Z"
     }
   ],
   "polishTempTrend": [
-    {
-      "t": 1797400800,
-      "value": 5.3
-    },
-    {
-      "t": 1797404400,
-      "value": 5.3
-    },
-    {
-      "t": 1797408000,
-      "value": 5.5
-    },
-    {
-      "t": 1797411600,
-      "value": 5.9
-    },
-    {
-      "t": 1797415200,
-      "value": 6.3
-    },
-    {
-      "t": 1797418800,
-      "value": 6.6
-    },
     {
       "t": 1797422400,
       "value": 6.7
@@ -254,36 +248,36 @@
     {
       "t": 1797447600,
       "value": 5
+    },
+    {
+      "t": 1797451200,
+      "value": 4.7
+    },
+    {
+      "t": 1797454800,
+      "value": 4.4
+    },
+    {
+      "t": 1797458400,
+      "value": 4.1
+    },
+    {
+      "t": 1797462000,
+      "value": 3.8
+    },
+    {
+      "t": 1797465600,
+      "value": 3.4
+    },
+    {
+      "t": 1797469200,
+      "value": 2.8
     }
   ],
   "polishWindTrend": [
     {
-      "t": 1797400800,
-      "value": 7
-    },
-    {
-      "t": 1797404400,
-      "value": 7
-    },
-    {
-      "t": 1797408000,
-      "value": 6.7
-    },
-    {
-      "t": 1797411600,
-      "value": 7.4
-    },
-    {
-      "t": 1797415200,
-      "value": 8
-    },
-    {
-      "t": 1797418800,
-      "value": 7.9
-    },
-    {
       "t": 1797422400,
-      "value": 8.4
+      "value": 8.1
     },
     {
       "t": 1797426000,
@@ -312,6 +306,30 @@
     {
       "t": 1797447600,
       "value": 6.4
+    },
+    {
+      "t": 1797451200,
+      "value": 6
+    },
+    {
+      "t": 1797454800,
+      "value": 5.9
+    },
+    {
+      "t": 1797458400,
+      "value": 5.9
+    },
+    {
+      "t": 1797462000,
+      "value": 5.5
+    },
+    {
+      "t": 1797465600,
+      "value": 5.5
+    },
+    {
+      "t": 1797469200,
+      "value": 5.5
     }
   ]
 }
