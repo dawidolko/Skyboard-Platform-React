@@ -2,7 +2,7 @@
   "source": "Wikidata",
   "sourceUrl": "https://www.wikidata.org/",
   "licence": "CC0 1.0",
-  "updatedAt": "2026-12-17T22:17:34.173Z",
+  "updatedAt": "2026-12-18T05:39:40.288Z",
   "count": 386,
   "airports": {
     "BIAR": {
@@ -211,7 +211,7 @@
     },
     "EGNX": {
       "name": "Port lotniczy East Midlands",
-      "city": "Derby"
+      "city": "Nottingham"
     },
     "EGPD": {
       "name": "Port lotniczy Aberdeen",
