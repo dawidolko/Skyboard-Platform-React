@@ -2,7 +2,7 @@
   "source": "Wikidata",
   "sourceUrl": "https://www.wikidata.org/",
   "licence": "CC0 1.0",
-  "updatedAt": "2026-12-18T05:39:40.288Z",
+  "updatedAt": "2026-12-18T13:04:36.004Z",
   "count": 386,
   "airports": {
     "BIAR": {
@@ -47,7 +47,7 @@
     },
     "EDDG": {
       "name": "Port lotniczy Münster/Osnabrück",
-      "city": "Osnabrück"
+      "city": "Münster"
     },
     "EDDH": {
       "name": "Port lotniczy Hamburg-Fuhlsbüttel",
