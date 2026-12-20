@@ -2,7 +2,7 @@
   "source": "Wikidata",
   "sourceUrl": "https://www.wikidata.org/",
   "licence": "CC0 1.0",
-  "updatedAt": "2026-12-20T05:24:30.920Z",
+  "updatedAt": "2026-12-20T12:41:18.393Z",
   "count": 386,
   "airports": {
     "BIAR": {
@@ -19,7 +19,7 @@
     },
     "EBBR": {
       "name": "Port lotniczy Bruksela",
-      "city": "Region Stołeczny Brukseli"
+      "city": "Bruksela"
     },
     "EBCI": {
       "name": "Port lotniczy Bruksela-Charleroi",
@@ -55,7 +55,7 @@
     },
     "EDDK": {
       "name": "Port lotniczy Kolonia/Bonn",
-      "city": "Bonn"
+      "city": "Kolonia"
     },
     "EDDL": {
       "name": "Port lotniczy Düsseldorf",
@@ -71,7 +71,7 @@
     },
     "EDDP": {
       "name": "Port lotniczy Lipsk/Halle",
-      "city": "Halle"
+      "city": "Lipsk"
     },
     "EDDS": {
       "name": "Port lotniczy Stuttgart",
@@ -171,7 +171,7 @@
     },
     "EGCC": {
       "name": "Port lotniczy Manchester",
-      "city": "Wielki Manchester"
+      "city": "Manchester"
     },
     "EGFF": {
       "name": "Port lotniczy Cardiff",
@@ -211,7 +211,7 @@
     },
     "EGNX": {
       "name": "Port lotniczy East Midlands",
-      "city": "Derby"
+      "city": "Nottingham"
     },
     "EGPD": {
       "name": "Port lotniczy Aberdeen",
@@ -1067,7 +1067,7 @@
     },
     "LIMC": {
       "name": "Port lotniczy Mediolan-Malpensa",
-      "city": "Lombardia"
+      "city": "Mediolan"
     },
     "LIME": {
       "name": "Port lotniczy Bergamo-Orio al Serio",
