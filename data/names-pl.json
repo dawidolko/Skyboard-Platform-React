@@ -2,7 +2,7 @@
   "source": "Wikidata",
   "sourceUrl": "https://www.wikidata.org/",
   "licence": "CC0 1.0",
-  "updatedAt": "2026-12-21T10:57:21.180Z",
+  "updatedAt": "2026-12-21T21:11:43.097Z",
   "count": 386,
   "airports": {
     "BIAR": {
@@ -27,7 +27,7 @@
     },
     "EBOS": {
       "name": "Port lotniczy Ostenda-Brugia",
-      "city": "Ostenda"
+      "city": "Brugia"
     },
     "EDDB": {
       "name": "Port lotniczy Berlin-Brandenburg",
@@ -55,7 +55,7 @@
     },
     "EDDK": {
       "name": "Port lotniczy Kolonia/Bonn",
-      "city": "Bonn"
+      "city": "Kolonia"
     },
     "EDDL": {
       "name": "Port lotniczy Düsseldorf",
@@ -95,7 +95,7 @@
     },
     "EDLP": {
       "name": "Port lotniczy Paderborn/Lippstadt",
-      "city": "Lippstadt"
+      "city": "Paderborn"
     },
     "EDLV": {
       "name": "Port lotniczy Niederrhein",
@@ -171,7 +171,7 @@
     },
     "EGCC": {
       "name": "Port lotniczy Manchester",
-      "city": "Wielki Manchester"
+      "city": "Manchester"
     },
     "EGFF": {
       "name": "Port lotniczy Cardiff",
