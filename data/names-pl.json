@@ -2,7 +2,7 @@
   "source": "Wikidata",
   "sourceUrl": "https://www.wikidata.org/",
   "licence": "CC0 1.0",
-  "updatedAt": "2026-12-23T10:30:36.323Z",
+  "updatedAt": "2026-12-23T19:11:03.902Z",
   "count": 387,
   "airports": {
     "BIAR": {
@@ -543,7 +543,7 @@
     },
     "KDFW": {
       "name": "Port lotniczy Dallas-Fort Worth",
-      "city": "Metroplex Dallas–Fort Worth"
+      "city": "Mansfield"
     },
     "KDJT": {
       "name": "Port lotniczy Palm Beach",
