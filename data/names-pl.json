@@ -2,8 +2,8 @@
   "source": "Wikidata",
   "sourceUrl": "https://www.wikidata.org/",
   "licence": "CC0 1.0",
-  "updatedAt": "2026-12-23T01:29:54.996Z",
-  "count": 386,
+  "updatedAt": "2026-12-23T10:30:36.323Z",
+  "count": 387,
   "airports": {
     "BIAR": {
       "name": "Port lotniczy Akureyri",
@@ -632,6 +632,10 @@
     "KMCO": {
       "name": "Port lotniczy Orlando",
       "city": "Orlando"
+    },
+    "KMDT": {
+      "name": null,
+      "city": "Harrisburg"
     },
     "KMDW": {
       "name": "Port lotniczy Chicago-Midway",

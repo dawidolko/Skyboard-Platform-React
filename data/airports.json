@@ -1,8 +1,8 @@
 {
   "source": "OurAirports (public domain)",
   "sourceUrl": "https://ourairports.com/data/",
-  "updatedAt": "2026-12-23T01:29:43.634Z",
-  "count": 386,
+  "updatedAt": "2026-12-23T10:30:22.646Z",
+  "count": 387,
   "polishCount": 15,
   "airports": [
     {
@@ -4005,6 +4005,26 @@
           "lengthM": 3659,
           "widthM": 61,
           "surface": "CON"
+        }
+      ]
+    },
+    {
+      "icao": "KMDT",
+      "iata": "MDT",
+      "name": "Harrisburg International Airport",
+      "city": "Harrisburg",
+      "country": "US",
+      "type": "large_airport",
+      "continent": "NA",
+      "lat": 40.1928,
+      "lon": -76.7623,
+      "elevationM": 94,
+      "runways": [
+        {
+          "ident": "13/31",
+          "lengthM": 3048,
+          "widthM": 61,
+          "surface": "ASP"
         }
       ]
     },
