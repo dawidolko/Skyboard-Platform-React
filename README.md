@@ -15,8 +15,6 @@
 
 **[Live site](https://skyboard.dawidolko.pl/)** · [Screenshots](#screenshots) · [Getting started](#getting-started)
 
----
-
 ## Features
 
 - **Photographic hero with live widgets**: a split-flap board of the main Polish airports, four stat tiles (airports with a report, restricted conditions, mean temperature with a 24 hour sparkline, strongest wind), each with its date
@@ -26,8 +24,6 @@
 - **Board**: a departure-board table of every Polish airport, conditions at a chosen airport, its TAF decoded into plain words and the aircraft over Poland from the latest OpenSky snapshot, with a followed callsign
 - **Sections and motion**: a sticky strip of section signs with scroll-spy on every inner page, section reveals, count-up tiles and split-flap rows, all off under `prefers-reduced-motion`
 - **Bilingual and accessible**: Polish at `/` and English at `/en/` with the same English slugs, redirects from old Polish slugs, dark and light themes, WCAG 2.2 AA verified with axe-core
-
----
 
 ## Screenshots
 
@@ -39,13 +35,11 @@
 | **Home on a phone, dark**                                          | **Weather on a phone, light**                                             |
 | ![Skyboard home page on a phone](docs/readme/home-mobile-dark.png) | ![Skyboard weather page on a phone](docs/readme/weather-mobile-light.png) |
 
----
-
-## Stack
+## Technology Stack
 
 React 19, Vite, TypeScript, TanStack Query, a small History API router, self-hosted Barlow Semi Condensed and IBM Plex fonts, Vitest, Playwright with axe-core, Node 24 data jobs and GitHub Actions. No tracking, no third-party scripts.
 
-## Getting started
+## Getting Started
 
 ```bash
 . ~/.nvm/nvm.sh && nvm use 24
@@ -56,7 +50,7 @@ npm run verify      # secrets, types, lint, format, unit tests, build
 npm run test:e2e    # axe, overflow, drawer, map, pagination, redirects, crawl
 ```
 
-## Data sources
+## Data Sources
 
 | Source                       | What it gives                                   | Access                | Terms                                |
 | ---------------------------- | ----------------------------------------------- | --------------------- | ------------------------------------ |
@@ -79,7 +73,7 @@ WCAG 2.2 AA is the target. Axe runs on every main page in both languages and the
 
 `npm run test:unit` (CSV parser, METAR and TAF decoding, i18n parity and usage, routes) and `npm run test:e2e` (built site in headless Chromium).
 
-## Project structure
+## Project Structure
 
 ```
 src/          React app: pages/, components/, hooks/, lib/, styles/
@@ -99,8 +93,10 @@ Skyboard is open source, free, without ads and without tracking. You can support
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Hero and closing photographs by Gary Houston, CC0 (Wikimedia Commons); credits on the Sources page.
+[MIT](LICENSE) © [Dawid Olko](https://dawidolko.pl). Hero and closing photographs by Gary Houston, CC0 (Wikimedia Commons); credits on the Sources page.
 
 ## Author
 
-**Dawid Olko**: [dawidolko.pl](https://dawidolko.pl) · [GitHub](https://github.com/dawidolko)
+**Dawid Olko**, Fullstack / AI Developer
+
+[Website](https://dawidolko.pl) · [Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
