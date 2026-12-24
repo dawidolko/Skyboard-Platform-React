@@ -2,7 +2,7 @@
   "source": "Wikidata",
   "sourceUrl": "https://www.wikidata.org/",
   "licence": "CC0 1.0",
-  "updatedAt": "2026-12-23T19:11:03.902Z",
+  "updatedAt": "2026-12-24T01:36:20.329Z",
   "count": 387,
   "airports": {
     "BIAR": {
@@ -211,7 +211,7 @@
     },
     "EGNX": {
       "name": "Port lotniczy East Midlands",
-      "city": "Nottingham"
+      "city": "Derby"
     },
     "EGPD": {
       "name": "Port lotniczy Aberdeen",
@@ -543,7 +543,7 @@
     },
     "KDFW": {
       "name": "Port lotniczy Dallas-Fort Worth",
-      "city": "Mansfield"
+      "city": "Metroplex Dallas–Fort Worth"
     },
     "KDJT": {
       "name": "Port lotniczy Palm Beach",
