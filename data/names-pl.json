@@ -2,7 +2,7 @@
   "source": "Wikidata",
   "sourceUrl": "https://www.wikidata.org/",
   "licence": "CC0 1.0",
-  "updatedAt": "2026-12-25T01:29:06.572Z",
+  "updatedAt": "2026-12-25T10:51:22.145Z",
   "count": 387,
   "airports": {
     "BIAR": {
@@ -19,7 +19,7 @@
     },
     "EBBR": {
       "name": "Port lotniczy Bruksela",
-      "city": "Region Stołeczny Brukseli"
+      "city": "Bruksela"
     },
     "EBCI": {
       "name": "Port lotniczy Bruksela-Charleroi",
