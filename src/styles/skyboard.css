@@ -5,6 +5,17 @@
  * day: pale floor, white panels, the same signs. Tokens first, then base, layout, the header and
  * footer, the hero, cards and widgets, tables, the map and charts, and motion. Animations use
  * transform and opacity only and stop under prefers-reduced-motion.
+ * .flap-table: The departure board: tables of airports read as the board in the hall, in board black with
+ * cream type in both themes, a sign-yellow rule under the header row and the split-flap codes.
+ * .page-body .section > h2: Wayfinding: the plain page header and the section headings carry the terminal
+ * sign, a sign-yellow bar ahead of the text, the way a gate sign leads with its colour block.
+ * .nav-support: Support placements and the installable app: the header pill with its panel, the support
+ * section at the end of the drawer, the footer support block and install button, and the update notice of
+ * public/pwa.js. They reuse the tool buttons, ghost buttons and the sign-yellow rule. The floating support
+ * and accessibility buttons sit in the bottom-left corner, so the footer keeps room for them up to 1360 px
+ * and the notice leaves that corner free.
+ * @media (max-width: 34rem): On a phone the notice is two rows: the words with the close button, then the
+ * action over the full width.
  */
 :root {
   --bg: #0d1116;
@@ -2708,10 +2719,6 @@ main {
   min-height: 100vh;
 }
 
-/*
- * The departure board: tables of airports read as the board in the hall, in board black with
- * cream type in both themes, a sign-yellow rule under the header row and the split-flap codes.
- */
 .flap-table {
   background: var(--board);
   color: var(--board-ink);
@@ -2767,10 +2774,6 @@ main {
   outline-color: #ffc61a;
 }
 
-/*
- * Wayfinding: the plain page header and the section headings carry the terminal sign, a
- * sign-yellow bar ahead of the text, the way a gate sign leads with its colour block.
- */
 .page-body .section > h2 {
   display: flex;
   align-items: center;
@@ -2818,13 +2821,6 @@ main {
   justify-self: end;
 }
 
-/*
- * Support placements and the installable app: the header pill with its panel, the support
- * section at the end of the drawer, the footer support block and install button, and the update
- * notice of public/pwa.js. They reuse the tool buttons, ghost buttons and the sign-yellow rule.
- * The floating support and accessibility buttons sit in the bottom-left corner, so the footer
- * keeps room for them up to 1360 px and the notice leaves that corner free.
- */
 .nav-support {
   position: relative;
 }
@@ -3066,7 +3062,6 @@ html[data-pwa] .site-footer .footer-install {
   border-color: var(--accent-hover);
 }
 
-/* On a phone the notice is two rows: the words with the close button, then the action over the full width. */
 @media (max-width: 34rem) {
   .pwa-toast {
     display: grid;
