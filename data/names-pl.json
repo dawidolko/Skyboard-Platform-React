@@ -2,7 +2,7 @@
   "source": "Wikidata",
   "sourceUrl": "https://www.wikidata.org/",
   "licence": "CC0 1.0",
-  "updatedAt": "2026-12-28T11:57:34.306Z",
+  "updatedAt": "2026-12-28T22:46:54.657Z",
   "count": 387,
   "airports": {
     "BIAR": {
@@ -71,7 +71,7 @@
     },
     "EDDP": {
       "name": "Port lotniczy Lipsk/Halle",
-      "city": "Lipsk"
+      "city": "Halle"
     },
     "EDDS": {
       "name": "Port lotniczy Stuttgart",
@@ -171,7 +171,7 @@
     },
     "EGCC": {
       "name": "Port lotniczy Manchester",
-      "city": "Manchester"
+      "city": "Wielki Manchester"
     },
     "EGFF": {
       "name": "Port lotniczy Cardiff",
