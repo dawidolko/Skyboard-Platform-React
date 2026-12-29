@@ -2,7 +2,7 @@
   "source": "Wikidata",
   "sourceUrl": "https://www.wikidata.org/",
   "licence": "CC0 1.0",
-  "updatedAt": "2026-12-29T17:26:36.643Z",
+  "updatedAt": "2026-12-29T23:48:26.200Z",
   "count": 388,
   "airports": {
     "BIAR": {
@@ -55,7 +55,7 @@
     },
     "EDDK": {
       "name": "Port lotniczy Kolonia/Bonn",
-      "city": "Bonn"
+      "city": "Kolonia"
     },
     "EDDL": {
       "name": "Port lotniczy Düsseldorf",
@@ -71,7 +71,7 @@
     },
     "EDDP": {
       "name": "Port lotniczy Lipsk/Halle",
-      "city": "Halle"
+      "city": "Lipsk"
     },
     "EDDS": {
       "name": "Port lotniczy Stuttgart",
