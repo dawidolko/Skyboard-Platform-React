@@ -2,7 +2,7 @@
   "source": "Wikidata",
   "sourceUrl": "https://www.wikidata.org/",
   "licence": "CC0 1.0",
-  "updatedAt": "2026-12-29T07:27:44.644Z",
+  "updatedAt": "2026-12-29T17:26:36.643Z",
   "count": 388,
   "airports": {
     "BIAR": {
@@ -27,7 +27,7 @@
     },
     "EBOS": {
       "name": "Port lotniczy Ostenda-Brugia",
-      "city": "Ostenda"
+      "city": "Brugia"
     },
     "EDDB": {
       "name": "Port lotniczy Berlin-Brandenburg",
@@ -55,7 +55,7 @@
     },
     "EDDK": {
       "name": "Port lotniczy Kolonia/Bonn",
-      "city": "Kolonia"
+      "city": "Bonn"
     },
     "EDDL": {
       "name": "Port lotniczy Düsseldorf",
@@ -71,7 +71,7 @@
     },
     "EDDP": {
       "name": "Port lotniczy Lipsk/Halle",
-      "city": "Lipsk"
+      "city": "Halle"
     },
     "EDDS": {
       "name": "Port lotniczy Stuttgart",
