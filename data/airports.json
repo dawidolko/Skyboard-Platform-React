@@ -1,8 +1,8 @@
 {
   "source": "OurAirports (public domain)",
   "sourceUrl": "https://ourairports.com/data/",
-  "updatedAt": "2026-12-28T22:46:39.758Z",
-  "count": 387,
+  "updatedAt": "2026-12-29T07:27:28.288Z",
+  "count": 388,
   "polishCount": 15,
   "airports": [
     {
@@ -2567,7 +2567,7 @@
           "ident": "01/19",
           "lengthM": 2515,
           "widthM": 50,
-          "surface": "ASP"
+          "surface": "ASPH"
         }
       ]
     },
@@ -5325,6 +5325,32 @@
           "lengthM": 3359,
           "widthM": 61,
           "surface": "CON"
+        }
+      ]
+    },
+    {
+      "icao": "KSWF",
+      "iata": "SWF",
+      "name": "New York Stewart International Airport",
+      "city": "Newburgh",
+      "country": "US",
+      "type": "large_airport",
+      "continent": "NA",
+      "lat": 41.5042,
+      "lon": -74.1089,
+      "elevationM": 150,
+      "runways": [
+        {
+          "ident": "09/27",
+          "lengthM": 3602,
+          "widthM": 46,
+          "surface": "ASP"
+        },
+        {
+          "ident": "16/34",
+          "lengthM": 1830,
+          "widthM": 46,
+          "surface": "ASP"
         }
       ]
     },
