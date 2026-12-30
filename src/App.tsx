@@ -4,6 +4,7 @@
  * one ahead so it renders without the loading fallback (the prerender and the first paint over
  * a prerendered page use it).
  */
+import { CSPProvider } from '@base-ui/react/csp-provider';
 import {
   lazy,
   Suspense,
@@ -82,7 +83,6 @@ export function App({ route }: { route: ParsedPath | null }) {
     page: 'home',
   };
   const [theme, setTheme] = useState<'dark' | 'light'>(initialTheme);
-  const [menuOpen, setMenuOpen] = useState(false);
   const pathname = useLocationKey().split('?')[0];
   const main = useRef<HTMLElement>(null);
   const first = useRef(true);
@@ -118,32 +118,31 @@ export function App({ route }: { route: ParsedPath | null }) {
 
   return (
     <RouteProvider route={fallback}>
-      {route ? <MetaEffect route={route} /> : null}
-      <a className="skip-link" href="#main">
-        {t(locale, 'nav.skip')}
-      </a>
-      <Header theme={theme} onTheme={toggleTheme} onMenu={setMenuOpen} />
-      <main
-        id="main"
-        ref={main}
-        tabIndex={-1}
-        inert={menuOpen}
-        key={pathname}
-        className={animate.current ? 'page-enter' : undefined}
-      >
-        <Suspense
-          fallback={
-            <div className="container page" aria-busy="true">
-              <p role="status">{t(locale, 'common.loading')}</p>
-            </div>
-          }
+      <CSPProvider disableStyleElements>
+        {route ? <MetaEffect route={route} /> : null}
+        <a className="skip-link" href="#main">
+          {t(locale, 'nav.skip')}
+        </a>
+        <Header theme={theme} onTheme={toggleTheme} />
+        <main
+          id="main"
+          ref={main}
+          tabIndex={-1}
+          key={pathname}
+          className={animate.current ? 'page-enter' : undefined}
         >
-          <Page route={route} />
-        </Suspense>
-      </main>
-      <div inert={menuOpen}>
+          <Suspense
+            fallback={
+              <div className="container page" aria-busy="true">
+                <p role="status">{t(locale, 'common.loading')}</p>
+              </div>
+            }
+          >
+            <Page route={route} />
+          </Suspense>
+        </main>
         <Footer />
-      </div>
+      </CSPProvider>
     </RouteProvider>
   );
 }

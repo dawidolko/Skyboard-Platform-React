@@ -21,7 +21,10 @@ export type IconName =
   | 'thermometer'
   | 'external'
   | 'search'
-  | 'heart';
+  | 'heart'
+  | 'chevron-down'
+  | 'check'
+  | 'info';
 
 const PATHS: Record<IconName, string> = {
   sun: 'M12 4V2m0 20v-2m8-8h2M2 12h2m13.66-5.66 1.41-1.41M4.93 19.07l1.41-1.41m0-11.32L4.93 4.93m14.14 14.14-1.41-1.41M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z',
@@ -43,6 +46,9 @@ const PATHS: Record<IconName, string> = {
   external: 'M14 4h6v6m0-6-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
   search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm9 16-4-4',
   heart: 'M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9Z',
+  'chevron-down': 'm6 9 6 6 6-6',
+  check: 'm5 12.5 4.5 4.5L19 7.5',
+  info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 8.5v5m0-9v.01',
 };
 
 interface IconProps extends SVGProps<SVGSVGElement> {

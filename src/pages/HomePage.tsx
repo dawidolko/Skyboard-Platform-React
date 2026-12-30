@@ -1,12 +1,15 @@
 /*
- * Home page: photographic hero with the airport search and live METAR widgets, a carousel of
- * the Polish airports with their latest METAR, conditions across
- * the airports, a 24 hour Polish trend, a map preview, how it works, source status, audience,
- * FAQ and a closing call to action. Every number comes from the latest snapshot.
+ * Home page: photographic hero with the airport search and live METAR widgets, the Polish
+ * airports as tiles with their latest METAR, the flight categories across the airports beside
+ * the airports with difficult conditions, a map preview, the 24 hour Polish trend, how the data
+ * gets here with the state of its sources, audience and FAQ, and a closing call to action.
+ * Every number comes from the latest snapshot.
  */
-import { useState, type FormEvent } from 'react';
+import { Accordion } from '@base-ui/react/accordion';
 import { AirportMap } from '../components/AirportMap';
-import { AirportStrip } from '../components/AirportStrip';
+import { AirportSearch } from '../components/AirportSearch';
+import { AirportTiles } from '../components/AirportTiles';
+import { CategoryHelp } from '../components/CategoryHelp';
 import { FlapBoard } from '../components/FlapBoard';
 import { Icon } from '../components/Icons';
 import { LazyOnView } from '../components/LazyOnView';
@@ -15,10 +18,10 @@ import { Pill } from '../components/Pill';
 import { SourceNote } from '../components/SourceNote';
 import { Sparkline } from '../components/Sparkline';
 import { StatTile } from '../components/StatTile';
-import { TrendChart } from '../components/TrendChart';
+import { TrendTabs } from '../components/TrendTabs';
 import { useReveal } from '../hooks/motion';
 import { formatStamp, isStale, SUMMARY, useAirports, useWeather } from '../lib/data';
-import { formatNumber } from '../lib/format';
+import { formatNumber, formatTemp, formatWind } from '../lib/format';
 import { intlLocale, t, type MessageKey } from '../lib/i18n';
 import { airportCity, placeLabel } from '../lib/names';
 import { Link, navigate, useLocale } from '../lib/router';
@@ -56,12 +59,6 @@ function Reveal({ children, className = '' }: { children: React.ReactNode; class
 
 function Hero() {
   const locale = useLocale();
-  const [query, setQuery] = useState('');
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    const q = query.trim();
-    navigate(`${buildPath(locale, 'airports')}${q ? `?q=${encodeURIComponent(q)}` : ''}`);
-  };
   const temps = SUMMARY.polishTempTrend.map((p) => p.value);
   const latest = temps[temps.length - 1];
   const restricted = SUMMARY.categories.IFR + SUMMARY.categories.LIFR;
@@ -75,26 +72,9 @@ function Hero() {
       </div>
       <div className="container hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow">{t(locale, 'hero.eyebrow')}</p>
           <h1 id="hero-title">{t(locale, 'hero.title')}</h1>
           <p className="hero-lead">{t(locale, 'hero.lead', { count: SUMMARY.observed })}</p>
-          <form className="hero-search" role="search" onSubmit={submit}>
-            <label htmlFor="hero-q">{t(locale, 'hero.searchLabel')}</label>
-            <div className="hero-search-row">
-              <input
-                id="hero-q"
-                type="search"
-                value={query}
-                placeholder={t(locale, 'hero.searchPlaceholder')}
-                autoComplete="off"
-                onChange={(event) => setQuery(event.target.value)}
-              />
-              <button type="submit" className="btn">
-                <Icon name="search" />
-                {t(locale, 'hero.searchButton')}
-              </button>
-            </div>
-          </form>
+          <AirportSearch id="hero-q" label={t(locale, 'hero.searchLabel')} />
           <ul className="hero-chips" aria-label={t(locale, 'hero.quick')}>
             {SUMMARY.featured.map((row) => (
               <li key={row.icao}>
@@ -161,9 +141,9 @@ function PolandNow() {
           <h2 id="poland-title">{t(locale, 'home.polandTitle')}</h2>
           <p className="muted section-lead">{t(locale, 'home.polandLead')}</p>
         </Reveal>
-        <div className="strip-slot">
+        <div className="tiles-slot">
           {items.length ? (
-            <AirportStrip id="home-poland" label={t(locale, 'home.polandTitle')} items={items} />
+            <AirportTiles label={t(locale, 'home.polandTitle')} items={items} />
           ) : (
             <p className="muted" role="status">
               {t(locale, 'common.loading')}
@@ -178,6 +158,7 @@ function PolandNow() {
 function Conditions() {
   const locale = useLocale();
   const airports = useAirports();
+  const metars = useWeather().data?.metars ?? {};
   const total = CATEGORIES.reduce((sum, key) => sum + SUMMARY.categories[key], 0) || 1;
   const byIcao = new Map((airports.data?.airports ?? []).map((a) => [a.icao, a]));
   const watch = SUMMARY.restricted
@@ -193,14 +174,13 @@ function Conditions() {
           <h2 id="conditions-title">{t(locale, 'home.conditionsTitle', { count: total })}</h2>
           <p className="muted section-lead">{t(locale, 'home.conditionsLead')}</p>
         </Reveal>
-        <div className="two-col">
-          <Reveal className="card">
-            <h3>{t(locale, 'home.categories')}</h3>
-            <div
-              className="cat-bar"
-              role="img"
-              aria-label={CATEGORIES.map((c) => `${c} ${SUMMARY.categories[c]}`).join(', ')}
-            >
+        <div className="split">
+          <Reveal>
+            <h3 className="split-title">
+              {t(locale, 'home.categories')}
+              <CategoryHelp />
+            </h3>
+            <div className="cat-bar" aria-hidden="true">
               {CATEGORIES.map((c) => (
                 <span
                   key={c}
@@ -209,33 +189,46 @@ function Conditions() {
                 />
               ))}
             </div>
-            <ul className="cat-legend">
+            <ul className="rows">
               {CATEGORIES.map((c) => (
                 <li key={c}>
-                  <Pill category={c} />
-                  <span>
-                    {SUMMARY.categories[c]} · {Math.round((SUMMARY.categories[c] / total) * 100)}%
-                  </span>
-                  <span className="muted">{t(locale, `cat.${c.toLowerCase()}` as MessageKey)}</span>
+                  <Link
+                    className="row row-category"
+                    href={`${buildPath(locale, 'weather')}?cat=${c}#table`}
+                  >
+                    <Pill category={c} />
+                    <span className="row-main">
+                      {t(locale, `cat.${c.toLowerCase()}` as MessageKey)}
+                    </span>
+                    <span className="row-number">{SUMMARY.categories[c]}</span>
+                    <span className="row-share">
+                      {Math.round((SUMMARY.categories[c] / total) * 100)}%
+                    </span>
+                    <Icon name="arrow-right" size={16} />
+                  </Link>
                 </li>
               ))}
             </ul>
           </Reveal>
-          <Reveal className="card">
-            <h3>{t(locale, 'home.watch')}</h3>
+          <Reveal>
+            <h3 className="split-title">{t(locale, 'home.watch')}</h3>
             <p className="muted">{t(locale, 'home.watchNote')}</p>
             {watch.length === 0 ? (
               <p className="muted">
                 {airports.isLoading ? t(locale, 'common.loading') : t(locale, 'home.watchNone')}
               </p>
             ) : (
-              <ul className="watch-list">
+              <ul className="rows">
                 {watch.map((a) => (
                   <li key={a.icao}>
-                    <Link href={buildPath(locale, 'airport', a.icao)}>
-                      <span className="code">{a.iata}</span> {airportCity(a, locale)}
+                    <Link className="row row-airport" href={buildPath(locale, 'airport', a.icao)}>
+                      <span className="search-code">{a.iata}</span>
+                      <span className="row-main">{airportCity(a, locale)}</span>
+                      <span className="row-share">
+                        {formatTemp(metars[a.icao])}, {formatWind(metars[a.icao], locale)}
+                      </span>
+                      <Pill category={metars[a.icao]?.flightCategory} />
                     </Link>
-                    <span className="muted">{a.country}</span>
                   </li>
                 ))}
               </ul>
@@ -253,30 +246,13 @@ function Conditions() {
 function Trend() {
   const locale = useLocale();
   return (
-    <section id="trend" className="section" aria-labelledby="trend-title">
+    <section id="trend" className="section trend" aria-labelledby="trend-title">
       <div className="container">
         <Reveal>
           <h2 id="trend-title">{t(locale, 'home.trendTitle')}</h2>
           <p className="muted section-lead">{t(locale, 'home.trendLead')}</p>
         </Reveal>
-        <div className="two-col">
-          <Reveal className="card">
-            <TrendChart
-              series={SUMMARY.polishTempTrend}
-              unit="°C"
-              title={t(locale, 'home.trendTemp')}
-              valueLabel={t(locale, 'weather.temp')}
-            />
-          </Reveal>
-          <Reveal className="card">
-            <TrendChart
-              series={SUMMARY.polishWindTrend}
-              unit="kt"
-              title={t(locale, 'home.trendWind')}
-              valueLabel={t(locale, 'weather.wind')}
-            />
-          </Reveal>
-        </div>
+        <TrendTabs />
       </div>
     </section>
   );
@@ -287,7 +263,7 @@ function MapSection() {
   const airports = useAirports();
   const weather = useWeather();
   return (
-    <section id="map" className="section band" aria-labelledby="map-title">
+    <section id="map" className="section" aria-labelledby="map-title">
       <div className="container">
         <Reveal>
           <h2 id="map-title">{t(locale, 'home.mapTitle')}</h2>
@@ -314,35 +290,11 @@ function MapSection() {
   );
 }
 
-function How() {
+function Data() {
   const locale = useLocale();
-  return (
-    <section id="how" className="section" aria-labelledby="how-title">
-      <div className="container">
-        <Reveal>
-          <h2 id="how-title">{t(locale, 'how.title')}</h2>
-        </Reveal>
-        <ol className="steps">
-          {STEPS.map(([title, text], index) => (
-            <li key={title}>
-              <Reveal className="card step">
-                <span className="step-num" aria-hidden="true">
-                  {index + 1}
-                </span>
-                <h3>{t(locale, title)}</h3>
-                <p className="muted">{t(locale, text)}</p>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-function Status() {
-  const locale = useLocale();
-  const stale = isStale(SUMMARY.updatedAt);
+  const state = isStale(SUMMARY.updatedAt)
+    ? t(locale, 'source.stale')
+    : t(locale, 'status.connected');
   const rows: Array<{ name: string; note: MessageKey }> = [
     { name: 'OurAirports', note: 'status.ourairports' },
     { name: 'aviationweather.gov', note: 'status.metar' },
@@ -350,68 +302,74 @@ function Status() {
     { name: 'Wikidata', note: 'status.wikidata' },
   ];
   return (
-    <section id="status" className="section band" aria-labelledby="status-title">
-      <div className="container">
-        <Reveal>
-          <h2 id="status-title">{t(locale, 'status.title')}</h2>
-          <p className="muted section-lead">{t(locale, 'status.lead')}</p>
-        </Reveal>
-        <ul className="status-grid">
-          {rows.map((row) => (
-            <li key={row.name}>
-              <Reveal className="card status-card">
-                <p className="status-name">{row.name}</p>
-                <p className="status-state status-live">
-                  {stale ? t(locale, 'source.stale') : t(locale, 'status.connected')}
-                </p>
-                <p className="muted">{t(locale, row.note)}</p>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-        <SourceNote source={SUMMARY.source} updatedAt={SUMMARY.updatedAt} />
-      </div>
-    </section>
-  );
-}
-
-function Audience() {
-  const locale = useLocale();
-  return (
-    <section id="who" className="section" aria-labelledby="who-title">
-      <div className="container">
-        <Reveal>
-          <h2 id="who-title">{t(locale, 'who.title')}</h2>
-        </Reveal>
-        <ul className="audience">
-          {AUDIENCE.map(([title, text]) => (
-            <li key={title}>
-              <Reveal className="card">
+    <section className="section band">
+      <div className="container split">
+        <section id="how" className="anchor" aria-labelledby="how-title">
+          <h2 id="how-title">{t(locale, 'how.title')}</h2>
+          <ol className="steps">
+            {STEPS.map(([title, text]) => (
+              <li key={title}>
                 <h3>{t(locale, title)}</h3>
                 <p className="muted">{t(locale, text)}</p>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <section id="status" className="anchor" aria-labelledby="status-title">
+          <h2 id="status-title">{t(locale, 'status.title')}</h2>
+          <p className="muted">{t(locale, 'status.lead')}</p>
+          <ul className="rows">
+            {rows.map((row) => (
+              <li key={row.name} className="row row-source">
+                <span className="row-main">
+                  <strong>{row.name}</strong>
+                  <small>{t(locale, row.note)}</small>
+                </span>
+                <span className="status-state">{state}</span>
+              </li>
+            ))}
+          </ul>
+          <SourceNote source={SUMMARY.source} updatedAt={SUMMARY.updatedAt} />
+        </section>
       </div>
     </section>
   );
 }
 
-function Faq() {
+function Questions() {
   const locale = useLocale();
   return (
-    <section id="faq" className="section band" aria-labelledby="faq-title">
-      <div className="container narrow">
-        <Reveal>
+    <section className="section">
+      <div className="container split split-wide-right">
+        <section id="who" className="anchor" aria-labelledby="who-title">
+          <h2 id="who-title">{t(locale, 'who.title')}</h2>
+          <dl className="audience">
+            {AUDIENCE.map(([title, text]) => (
+              <div key={title}>
+                <dt>{t(locale, title)}</dt>
+                <dd className="muted">{t(locale, text)}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+        <section id="faq" className="anchor" aria-labelledby="faq-title">
           <h2 id="faq-title">{t(locale, 'faq.title')}</h2>
-        </Reveal>
-        {FAQ.map(([q, a]) => (
-          <details key={q} className="faq-item">
-            <summary>{t(locale, q)}</summary>
-            <p>{t(locale, a)}</p>
-          </details>
-        ))}
+          <Accordion.Root className="faq" hiddenUntilFound defaultValue={[FAQ[0][0]]}>
+            {FAQ.map(([q, a]) => (
+              <Accordion.Item key={q} value={q} className="faq-item">
+                <Accordion.Header className="faq-header">
+                  <Accordion.Trigger className="faq-trigger">
+                    {t(locale, q)}
+                    <Icon name="chevron-down" />
+                  </Accordion.Trigger>
+                </Accordion.Header>
+                <Accordion.Panel className="faq-panel">
+                  <p>{t(locale, a)}</p>
+                </Accordion.Panel>
+              </Accordion.Item>
+            ))}
+          </Accordion.Root>
+        </section>
       </div>
     </section>
   );
@@ -462,12 +420,10 @@ export function HomePage() {
       <Hero />
       <PolandNow />
       <Conditions />
-      <Trend />
       <MapSection />
-      <How />
-      <Status />
-      <Audience />
-      <Faq />
+      <Trend />
+      <Data />
+      <Questions />
       <Closing />
     </>
   );

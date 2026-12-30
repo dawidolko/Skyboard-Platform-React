@@ -5,12 +5,15 @@
  * pinned callsign in that snapshot.
  */
 import { useMemo, useState, type FormEvent } from 'react';
+import { CategoryHelp } from '../components/CategoryHelp';
 import { PageLayout, Section, type SectionDef } from '../components/PageLayout';
 import { paginate, Pagination, readPaging } from '../components/Pagination';
 import { Pill } from '../components/Pill';
 import { SourceNote } from '../components/SourceNote';
 import { StatTile } from '../components/StatTile';
 import { TafForecast } from '../components/TafForecast';
+import { SelectField } from '../components/ui/SelectField';
+import { WindArrow } from '../components/WindArrow';
 import { SUMMARY, useAircraft, useAirports, useWeather } from '../lib/data';
 import { countryName, formatNumber, formatTemp, formatWind } from '../lib/format';
 import { t } from '../lib/i18n';
@@ -141,7 +144,12 @@ export function BoardPage() {
                     <th scope="col">{t(locale, 'hero.colAirport')}</th>
                     <th scope="col">{t(locale, 'weather.temp')}</th>
                     <th scope="col">{t(locale, 'weather.wind')}</th>
-                    <th scope="col">{t(locale, 'weather.category')}</th>
+                    <th scope="col">
+                      <span className="th-tools">
+                        {t(locale, 'weather.category')}
+                        <CategoryHelp />
+                      </span>
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -158,7 +166,12 @@ export function BoardPage() {
                           </Link>
                         </th>
                         <td>{formatTemp(m)}</td>
-                        <td>{formatWind(m, locale)}</td>
+                        <td>
+                          <span className="wind">
+                            <WindArrow from={m?.windDir} />
+                            {formatWind(m, locale)}
+                          </span>
+                        </td>
                         <td>
                           <Pill category={m?.flightCategory} />
                         </td>
@@ -175,27 +188,30 @@ export function BoardPage() {
       </Section>
 
       <Section id="conditions" title={t(locale, 'board.conditions')}>
-        <div className="field field-solo">
-          <label htmlFor="board-airport">{t(locale, 'board.airportLabel')}</label>
-          <select
+        {airport ? (
+          <SelectField
             id="board-airport"
-            value={airport?.icao ?? ''}
-            onChange={(event) => setParams({ airport: event.target.value })}
-          >
-            {polish.map((a) => (
-              <option key={a.icao} value={a.icao}>
-                {a.iata} ({airportName(a, locale)})
-              </option>
-            ))}
-          </select>
-        </div>
+            className="field field-solo"
+            label={t(locale, 'board.airportLabel')}
+            value={airport.icao}
+            options={polish.map((a) => ({
+              value: a.icao,
+              label: airportName(a, locale),
+              note: a.iata,
+            }))}
+            onChange={(next) => setParams({ airport: next })}
+          />
+        ) : null}
         {metar && airport ? (
           <>
             <div className="tile-grid">
               <StatTile label={t(locale, 'weather.temp')} value={formatTemp(metar)} />
               <StatTile label={t(locale, 'weather.wind')} value={formatWind(metar, locale)} />
               <div className="stat-tile">
-                <p className="stat-label">{t(locale, 'weather.category')}</p>
+                <p className="stat-label stat-label-help">
+                  {t(locale, 'weather.category')}
+                  <CategoryHelp />
+                </p>
                 <p className="stat-value">
                   <Pill category={metar.flightCategory} />
                 </p>

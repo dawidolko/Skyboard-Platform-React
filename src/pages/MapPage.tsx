@@ -8,6 +8,7 @@ import { AirportTable } from '../components/AirportTable';
 import { PageLayout, Section, type SectionDef } from '../components/PageLayout';
 import { paginate, Pagination, readPaging } from '../components/Pagination';
 import { Pill } from '../components/Pill';
+import { SortField } from '../components/SortField';
 import { SourceNote } from '../components/SourceNote';
 import { SUMMARY, useAirports, useWeather } from '../lib/data';
 import { countryName, formatNumber, formatTemp, formatWind } from '../lib/format';
@@ -15,6 +16,7 @@ import { t, type MessageKey } from '../lib/i18n';
 import { airportCity, airportName } from '../lib/names';
 import { Link, useLocale, useSearchParams } from '../lib/router';
 import { buildPath } from '../lib/routes';
+import { nextSort, readSort, sortAirports } from '../lib/sort';
 import { CATEGORIES } from '../lib/types';
 import { markerShape } from '../components/MapScene';
 
@@ -31,6 +33,7 @@ export function MapPage() {
   const [params, setParams] = useSearchParams();
   const selectedIcao = params.get('airport') ?? 'EPWA';
   const { page, pageSize } = readPaging(params);
+  const sort = readSort(params);
   const rows = airports.data?.airports ?? [];
   const metars = weather.data?.metars ?? {};
   const selected = rows.find((a) => a.icao === selectedIcao);
@@ -38,11 +41,16 @@ export function MapPage() {
 
   const sorted = useMemo(
     () =>
-      [...rows].sort(
-        (a, b) =>
-          Number(b.country === 'PL') - Number(a.country === 'PL') || a.iata.localeCompare(b.iata),
+      sortAirports(
+        [...rows].sort(
+          (a, b) =>
+            Number(b.country === 'PL') - Number(a.country === 'PL') || a.iata.localeCompare(b.iata),
+        ),
+        metars,
+        { sort: sort.sort, dir: sort.dir },
+        locale,
       ),
-    [rows],
+    [rows, metars, sort.sort, sort.dir, locale],
   );
 
   const pick = (icao: string) => setParams({ airport: icao });
@@ -76,7 +84,6 @@ export function MapPage() {
           <aside className="map-panel card" aria-label={t(locale, 'map.panel')}>
             {selected ? (
               <>
-                <p className="eyebrow">{t(locale, 'map.selected')}</p>
                 <h3>
                   <span className="code">{selected.iata}</span> {airportName(selected, locale)}
                 </h3>
@@ -137,7 +144,15 @@ export function MapPage() {
       </Section>
 
       <Section id="table" title={t(locale, 'map.table')} lead={t(locale, 'map.tableLead')}>
+        <SortField
+          id="map-sort"
+          columns={['airport', 'city', 'country', 'temp', 'wind', 'category']}
+          state={sort}
+          onChange={setParams}
+        />
         <AirportTable
+          sort={sort}
+          onSort={(column) => setParams(nextSort(sort, column))}
           rows={paginate(sorted, page, pageSize)}
           metars={metars}
           caption={t(locale, 'map.table')}

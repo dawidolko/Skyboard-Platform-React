@@ -9,7 +9,6 @@ export function NotFoundPage() {
   const locale = useLocale();
   return (
     <div className="container page notfound">
-      <p className="eyebrow">404</p>
       <h1>{t(locale, 'notfound.title')}</h1>
       <p className="lead">{t(locale, 'notfound.text')}</p>
       <p className="notfound-links">

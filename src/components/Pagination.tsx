@@ -5,6 +5,7 @@
  */
 import { t } from '../lib/i18n';
 import { useLocale } from '../lib/router';
+import { SelectField } from './ui/SelectField';
 
 export const PAGE_SIZES = [10, 25, 50];
 
@@ -39,16 +40,14 @@ export function Pagination({ total, page, pageSize, onPage, onSize, id }: Pagina
       <p className="pagination-status" role="status">
         {t(locale, 'pager.showing', { from, to, total })}
       </p>
-      <div className="pagination-size">
-        <label htmlFor={`${id}-size`}>{t(locale, 'pager.perPage')}</label>
-        <select id={`${id}-size`} value={pageSize} onChange={(e) => onSize(Number(e.target.value))}>
-          {PAGE_SIZES.map((size) => (
-            <option key={size} value={size}>
-              {size}
-            </option>
-          ))}
-        </select>
-      </div>
+      <SelectField
+        id={`${id}-size`}
+        className="pagination-size"
+        label={t(locale, 'pager.perPage')}
+        value={String(pageSize)}
+        options={PAGE_SIZES.map((size) => ({ value: String(size), label: String(size) }))}
+        onChange={(size) => onSize(Number(size))}
+      />
       <nav aria-label={t(locale, 'pager.label')}>
         <ul className="pagination-list">
           <li>

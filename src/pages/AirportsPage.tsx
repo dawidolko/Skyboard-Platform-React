@@ -1,20 +1,27 @@
 /*
- * Airports page: a photo header with the live counts, a carousel of the Polish airports with
- * their latest METAR, a searchable, filterable, paginated list with state in the URL
- * and a per-country breakdown. Data comes from the OurAirports and METAR snapshots.
+ * Airports page: a photo header with the live counts, the Polish airports as tiles with their
+ * latest METAR, a list to search, filter by country and flight category, sort and page through
+ * with its state in the URL, and a per-country breakdown. Data comes from the OurAirports and
+ * METAR snapshots.
  */
 import { useMemo } from 'react';
-import { AirportStrip } from '../components/AirportStrip';
 import { AirportTable } from '../components/AirportTable';
+import { AirportTiles } from '../components/AirportTiles';
+import { CategoryFilter } from '../components/CategoryFilter';
+import { Icon } from '../components/Icons';
 import { PageLayout, Section, type SectionDef } from '../components/PageLayout';
 import { paginate, Pagination, readPaging } from '../components/Pagination';
+import { SortField } from '../components/SortField';
 import { SourceNote } from '../components/SourceNote';
+import { SelectField } from '../components/ui/SelectField';
 import { useAirports, useWeather } from '../lib/data';
 import { countryName, formatNumber } from '../lib/format';
 import { t } from '../lib/i18n';
 import { airportCity } from '../lib/names';
 import { Link, useLocale, useSearchParams } from '../lib/router';
 import { buildPath } from '../lib/routes';
+import { searchAirports } from '../lib/search';
+import { nextSort, readSort, sortAirports } from '../lib/sort';
 
 const SECTIONS: SectionDef[] = [
   { id: 'poland', label: 'airports.poland' },
@@ -29,6 +36,8 @@ export function AirportsPage() {
   const [params, setParams] = useSearchParams();
   const q = params.get('q') ?? '';
   const country = params.get('country') ?? '';
+  const category = params.get('cat') ?? '';
+  const sort = readSort(params);
   const { page, pageSize } = readPaging(params);
   const rows = airports.data?.airports ?? [];
   const metars = weather.data?.metars ?? {};
@@ -39,16 +48,29 @@ export function AirportsPage() {
     return [...map.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   }, [rows]);
 
-  const filtered = useMemo(() => {
-    const needle = q.trim().toLowerCase();
-    return rows.filter((a) => {
-      if (country && a.country !== country) return false;
-      if (!needle) return true;
-      return `${a.iata} ${a.icao} ${a.city} ${a.name} ${a.cityPl ?? ''} ${a.namePl ?? ''}`
-        .toLowerCase()
-        .includes(needle);
-    });
-  }, [rows, q, country]);
+  const matching = useMemo(
+    () => searchAirports(rows, q).filter((a) => !country || a.country === country),
+    [rows, q, country],
+  );
+  const perCategory = useMemo(() => {
+    const found: Record<string, number> = {};
+    for (const a of matching) {
+      const key = metars[a.icao]?.flightCategory;
+      if (key) found[key] = (found[key] ?? 0) + 1;
+    }
+    return found;
+  }, [matching, metars]);
+  const filtered = useMemo(
+    () =>
+      sortAirports(
+        category ? matching.filter((a) => metars[a.icao]?.flightCategory === category) : matching,
+        metars,
+        { sort: sort.sort, dir: sort.dir },
+        locale,
+      ),
+    [matching, metars, category, sort.sort, sort.dir, locale],
+  );
+  const narrowed = Boolean(q || country || category);
 
   const polish = useMemo(
     () =>
@@ -86,9 +108,9 @@ export function AirportsPage() {
         title={t(locale, 'airports.poland')}
         lead={t(locale, 'airports.polandLead')}
       >
-        <div className="strip-slot">
+        <div className="tiles-slot">
           {polish.length ? (
-            <AirportStrip id="poland" label={t(locale, 'airports.poland')} items={polish} />
+            <AirportTiles label={t(locale, 'airports.poland')} items={polish} />
           ) : (
             <p className="muted" role="status">
               {t(locale, 'common.loading')}
@@ -109,21 +131,42 @@ export function AirportsPage() {
               onChange={(event) => setParams({ q: event.target.value, page: null })}
             />
           </div>
-          <div className="field">
-            <label htmlFor="airport-country">{t(locale, 'airports.countryLabel')}</label>
-            <select
-              id="airport-country"
-              value={country}
-              onChange={(event) => setParams({ country: event.target.value, page: null })}
+          <SelectField
+            id="airport-country"
+            label={t(locale, 'airports.countryLabel')}
+            value={country || 'all'}
+            options={[
+              { value: 'all', label: t(locale, 'airports.allCountries') },
+              ...counts.map(([code, count]) => ({
+                value: code,
+                label: countryName(code, locale),
+                note: String(count),
+              })),
+            ]}
+            onChange={(code) => setParams({ country: code === 'all' ? null : code, page: null })}
+          />
+          <CategoryFilter
+            value={category}
+            counts={perCategory}
+            total={matching.length}
+            onChange={(cat) => setParams({ cat, page: null })}
+          />
+          <SortField
+            id="airport-sort"
+            columns={['airport', 'city', 'country', 'temp', 'wind', 'category']}
+            state={sort}
+            onChange={setParams}
+          />
+          {narrowed ? (
+            <button
+              type="button"
+              className="btn btn-ghost"
+              onClick={() => setParams({ q: null, country: null, cat: null, page: null })}
             >
-              <option value="">{t(locale, 'airports.allCountries')}</option>
-              {counts.map(([code, count]) => (
-                <option key={code} value={code}>
-                  {countryName(code, locale)} ({count})
-                </option>
-              ))}
-            </select>
-          </div>
+              <Icon name="close" size={16} />
+              {t(locale, 'filter.clear')}
+            </button>
+          ) : null}
         </form>
         {airports.isLoading ? (
           <p className="muted" role="status">
@@ -135,6 +178,8 @@ export function AirportsPage() {
               rows={paginate(filtered, page, pageSize)}
               metars={metars}
               caption={t(locale, 'airports.list')}
+              sort={sort}
+              onSort={(column) => setParams(nextSort(sort, column))}
             />
             <Pagination
               id="airports"

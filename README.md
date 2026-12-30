@@ -8,6 +8,7 @@
 
 [![Deploy](https://github.com/dawidolko/Skyboard-Platform-React/actions/workflows/deploy.yml/badge.svg)](https://github.com/dawidolko/Skyboard-Platform-React/actions/workflows/deploy.yml)
 ![React 19](https://img.shields.io/badge/React-19-61DAFB)
+![Base UI](https://img.shields.io/badge/Base%20UI-1-2f3b52)
 ![TanStack Query](https://img.shields.io/badge/TanStack%20Query-5-2f3b52)
 ![No API keys](https://img.shields.io/badge/API%20keys-none-16A34A)
 ![WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2-AA-16A34A)
@@ -18,7 +19,8 @@
 ## Features
 
 - **Photographic hero with live widgets**: a split-flap board of the main Polish airports, four stat tiles (airports with a report, restricted conditions, mean temperature with a 24 hour sparkline, strongest wind), each with its date
-- **Airports**: search, country filter and pagination with the state in the URL; an airport page with codes, position, runways, the latest METAR, a 24 hour temperature chart, the board state and the five nearest airports
+- **Search with suggestions**: in the hero and, on every page, behind the header button, the `/` key or Ctrl and K; codes, cities and names, with or without Polish letters
+- **Airports**: filters by country and flight category, sortable columns and pagination with the state in the URL; an airport page with codes, position, runways, the latest METAR, a 24 hour temperature chart, the TAF in plain words and the ten nearest airports
 - **METAR weather**: flight categories (VFR, MVFR, IFR, LIFR) explained, a 24 hour Polish trend, the airports under restricted conditions and a sortable, filterable METAR table
 - **Map**: country outlines (Natural Earth) with a marker shape per flight category, a static preview that loads the interactive map on click, 44 px zoom, reset and fullscreen controls, a selected-airport panel and a table alternative
 - **Board**: a departure-board table of every Polish airport, conditions at a chosen airport, its TAF decoded into plain words and the aircraft over Poland from the latest OpenSky snapshot, with a followed callsign
@@ -37,7 +39,7 @@
 
 ## Technology Stack
 
-React 19, Vite, TypeScript, TanStack Query, a small History API router, self-hosted Barlow Semi Condensed and IBM Plex fonts, Vitest, Playwright with axe-core, Node 24 data jobs and GitHub Actions. No tracking, no third-party scripts.
+React 19, Vite, TypeScript, TanStack Query, [Base UI](https://base-ui.com) components (MIT), a small History API router, self-hosted Barlow Semi Condensed and IBM Plex fonts, Vitest, Playwright with axe-core, Node 24 data jobs and GitHub Actions. No tracking, no third-party scripts.
 
 ## Getting Started
 

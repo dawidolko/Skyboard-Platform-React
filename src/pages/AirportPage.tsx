@@ -1,10 +1,11 @@
 /*
  * Airport page: a photo header with the current conditions, codes and position (OurAirports),
  * the latest METAR read out in words with a 24 hour temperature trend for Polish airports,
- * runways, the TAF forecast read out in words and a carousel of the ten nearest airports.
+ * runways, the TAF forecast read out in words and the ten nearest airports as tiles.
  */
 import { useMemo } from 'react';
-import { AirportStrip } from '../components/AirportStrip';
+import { AirportTiles } from '../components/AirportTiles';
+import { CategoryHelp } from '../components/CategoryHelp';
 import { PageLayout, Section, type SectionDef } from '../components/PageLayout';
 import { Pill } from '../components/Pill';
 import { SourceNote } from '../components/SourceNote';
@@ -16,7 +17,7 @@ import { countryName, formatNumber, formatObserved, formatTemp, formatWind } fro
 import { t } from '../lib/i18n';
 import { readMetar } from '../lib/metar';
 import { airportCity, airportName, airportType, runwaySurface } from '../lib/names';
-import { Link, useLocale } from '../lib/router';
+import { useLocale } from '../lib/router';
 import { buildPath } from '../lib/routes';
 import { RELATED_AIRWISE_URL } from '../lib/support';
 import { NotFoundPage } from './NotFoundPage';
@@ -135,7 +136,10 @@ export function AirportPage({ icao }: { icao: string }) {
                 unit=" hPa"
               />
               <div className="stat-tile">
-                <p className="stat-label">{t(locale, 'weather.category')}</p>
+                <p className="stat-label stat-label-help">
+                  {t(locale, 'weather.category')}
+                  <CategoryHelp />
+                </p>
                 <p className="stat-value">
                   <Pill category={metar.flightCategory} />
                 </p>
@@ -163,11 +167,6 @@ export function AirportPage({ icao }: { icao: string }) {
                 </div>
               </>
             ) : null}
-            <p className="muted">
-              <Link href={`${buildPath(locale, 'weather')}#categories`}>
-                {t(locale, 'weather.explain')}
-              </Link>
-            </p>
             {series.length > 1 ? (
               <TrendChart
                 series={series}
@@ -234,9 +233,7 @@ export function AirportPage({ icao }: { icao: string }) {
         title={t(locale, 'airport.nearby')}
         lead={t(locale, 'airport.nearbyLead')}
       >
-        <AirportStrip
-          key={airport.icao}
-          id="nearby"
+        <AirportTiles
           label={t(locale, 'airport.nearby')}
           items={nearby.map(({ airport: other, km }) => ({
             airport: other,

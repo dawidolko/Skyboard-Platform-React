@@ -20,6 +20,14 @@ Every source is open and keyless. Scheduled Node jobs fetch them every three hou
 
 - Links live in `src/lib/support.ts` (GitHub Sponsors, Buy Coffee, Patronite while empty stays hidden).
 - Footer: `src/components/SupportLinks.tsx`, a block with both links as equal ghost buttons (`data-support="sponsors"` and `"coffee"`).
-- Header: `src/components/NavSupport.tsx`, a heart pill before the language link that opens `#nav-support-panel` on mouse hover, keyboard focus or a click; Escape, an outside click or focus leaving close it. From 900 to 1199 px it shows only the heart; below 900 px it hides and `MenuSupport` ends the menu drawer with both options.
+- Header: `src/components/NavSupport.tsx`, a heart pill before the language link that opens a panel (Base UI popover) on mouse hover or a click; Escape and an outside click close it. From 900 to 1199 px it shows only the heart; below 900 px it hides and `MenuSupport` ends the menu drawer with both options.
 - Support page: GitHub Sponsors and Buy Coffee cards.
 - Floating button: `public/support/` is a byte-identical copy of the shared master (dawidolko profile repo, `shared/support`), excluded from Prettier and ESLint like `public/a11y/`, loaded next to the accessibility panel in the bottom-left corner. The footer keeps 8rem of bottom padding up to 1360 px so neither floating button covers its links.
+
+## Interface components
+
+- **Base UI** (`@base-ui/react`, MIT) gives the behaviour: focus, keyboard, ARIA and positioning. The look is ours, in `src/styles/skyboard.css`. Its inline `<style>` elements are off (`CSPProvider disableStyleElements` in `src/App.tsx`), because the CSP allows style attributes only.
+- `src/components/ui/`: `SelectField` and `SwitchField`, the labelled controls of every filter.
+- `AirportSearch` (autocomplete) stands in the hero and in `SearchDialog`, which every page opens from the header, with `/` or with Ctrl or Command and K. Ranking and accent folding live in `src/lib/search.ts`.
+- `CategoryFilter` (toggle group), `CategoryHelp` (popover), `TrendTabs` (tabs), the FAQ of the home page (accordion with `hiddenUntilFound`, so the answers are in the prerendered HTML) and the menu in `Header` (drawer).
+- Lists sort through `src/lib/sort.ts`, with `?sort=` and `?dir=` in the address; `SortHeader` on wide screens, `SortField` on phones.

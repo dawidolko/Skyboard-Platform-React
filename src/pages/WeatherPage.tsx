@@ -1,21 +1,29 @@
 /*
- * Weather page: a photo header with the live counts and the Polish extremes, the VFR/MVFR/IFR/LIFR legend, the 24 hour Polish trend,
- * a carousel and a list of the airports under restricted conditions and a sortable, filterable, paginated METAR table.
+ * Weather page: a photo header with the live counts and the Polish extremes, the four flight
+ * categories in words, the 24 hour Polish trend, the airports under restricted conditions as
+ * tiles, worst first, and a METAR table to filter, sort and page through.
  */
 import { useMemo } from 'react';
 import { Link as RouterLink } from '../lib/router';
-import { AirportStrip } from '../components/AirportStrip';
+import { AirportTiles } from '../components/AirportTiles';
+import { CategoryFilter } from '../components/CategoryFilter';
+import { CategoryHelp } from '../components/CategoryHelp';
 import { PageLayout, Section, type SectionDef } from '../components/PageLayout';
 import { paginate, Pagination, readPaging } from '../components/Pagination';
 import { Pill } from '../components/Pill';
+import { SortField } from '../components/SortField';
+import { SortHeader } from '../components/SortHeader';
 import { SourceNote } from '../components/SourceNote';
-import { TrendChart } from '../components/TrendChart';
+import { TrendTabs } from '../components/TrendTabs';
+import { SwitchField } from '../components/ui/SwitchField';
+import { WindArrow } from '../components/WindArrow';
 import { SUMMARY, useAirports, useWeather } from '../lib/data';
 import { countryName, formatNumber, formatObserved, formatTemp, formatWind } from '../lib/format';
 import { t, type MessageKey } from '../lib/i18n';
 import { airportCity } from '../lib/names';
 import { useLocale, useSearchParams } from '../lib/router';
 import { buildPath } from '../lib/routes';
+import { nextSort, readSort, sortAirports, type SortKey } from '../lib/sort';
 import { CATEGORIES } from '../lib/types';
 
 const SECTIONS: SectionDef[] = [
@@ -25,7 +33,7 @@ const SECTIONS: SectionDef[] = [
   { id: 'table', label: 'weather.table' },
 ];
 
-type SortKey = 'airport' | 'temp' | 'wind' | 'qnh' | 'category';
+const COLUMNS: SortKey[] = ['airport', 'country', 'temp', 'wind', 'qnh', 'category'];
 
 const CATEGORY_ORDER: Record<string, number> = { LIFR: 0, IFR: 1, MVFR: 2, VFR: 3 };
 
@@ -34,46 +42,35 @@ export function WeatherPage() {
   const airports = useAirports();
   const weather = useWeather();
   const [params, setParams] = useSearchParams();
-  const sort = (params.get('sort') as SortKey | null) ?? 'airport';
-  const dir = params.get('dir') === 'desc' ? 'desc' : 'asc';
+  const sort = readSort(params);
   const category = params.get('cat') ?? '';
   const polandOnly = params.get('pl') === '1';
   const { page, pageSize } = readPaging(params);
   const { page: rPage, pageSize: rSize } = readPaging(params, 'r');
 
-  const rows = useMemo(() => {
-    const list = airports.data?.airports ?? [];
+  const reported = useMemo(() => {
     const metars = weather.data?.metars ?? {};
-    const filtered = list.filter((a) => {
-      const metar = metars[a.icao];
-      if (!metar) return false;
-      if (polandOnly && a.country !== 'PL') return false;
-      if (category && metar.flightCategory !== category) return false;
-      return true;
-    });
-    const factor = dir === 'asc' ? 1 : -1;
-    const value = (a: (typeof list)[number]): number | string => {
-      const m = metars[a.icao];
-      switch (sort) {
-        case 'temp':
-          return m.tempC ?? Number.NEGATIVE_INFINITY;
-        case 'wind':
-          return m.windKt ?? Number.NEGATIVE_INFINITY;
-        case 'qnh':
-          return m.qnhHpa ?? Number.NEGATIVE_INFINITY;
-        case 'category':
-          return CATEGORY_ORDER[m.flightCategory ?? ''] ?? 9;
-        default:
-          return a.iata;
-      }
-    };
-    return filtered.sort((a, b) => {
-      const va = value(a);
-      const vb = value(b);
-      if (typeof va === 'number' && typeof vb === 'number') return (va - vb) * factor;
-      return String(va).localeCompare(String(vb)) * factor;
-    });
-  }, [airports.data, weather.data, sort, dir, category, polandOnly]);
+    return (airports.data?.airports ?? []).filter(
+      (a) => metars[a.icao] && (!polandOnly || a.country === 'PL'),
+    );
+  }, [airports.data, weather.data, polandOnly]);
+  const perCategory = useMemo(() => {
+    const found: Record<string, number> = {};
+    for (const a of reported) {
+      const key = weather.data?.metars[a.icao]?.flightCategory;
+      if (key) found[key] = (found[key] ?? 0) + 1;
+    }
+    return found;
+  }, [reported, weather.data]);
+  const rows = useMemo(() => {
+    const metars = weather.data?.metars ?? {};
+    return sortAirports(
+      category ? reported.filter((a) => metars[a.icao].flightCategory === category) : reported,
+      metars,
+      { sort: sort.sort ?? 'airport', dir: sort.dir },
+      locale,
+    );
+  }, [reported, weather.data, category, sort.sort, sort.dir, locale]);
 
   const restricted = useMemo(() => {
     const metars = weather.data?.metars ?? {};
@@ -84,23 +81,7 @@ export function WeatherPage() {
   }, [airports.data, weather.data]);
 
   const metars = weather.data?.metars ?? {};
-  const header = (key: SortKey, label: MessageKey) => {
-    const active = sort === key;
-    return (
-      <th scope="col" aria-sort={active ? (dir === 'asc' ? 'ascending' : 'descending') : 'none'}>
-        <button
-          type="button"
-          className="sort-btn"
-          onClick={() =>
-            setParams({ sort: key, dir: active && dir === 'asc' ? 'desc' : 'asc', page: null })
-          }
-        >
-          {t(locale, label)}
-          <span aria-hidden="true">{active ? (dir === 'asc' ? ' ▲' : ' ▼') : ''}</span>
-        </button>
-      </th>
-    );
-  };
+  const onSort = (column: SortKey) => setParams(nextSort(sort, column));
 
   const place = (p: typeof SUMMARY.warmest) =>
     p ? ((locale === 'pl' ? (p.cityPl ?? p.city) : p.city) ?? p.icao) : '—';
@@ -132,7 +113,6 @@ export function WeatherPage() {
             (CATEGORY_ORDER[metars[a.icao]?.flightCategory ?? ''] ?? 9) -
               (CATEGORY_ORDER[metars[b.icao]?.flightCategory ?? ''] ?? 9),
         )
-        .slice(0, 12)
         .map((airport) => ({ airport, metar: metars[airport.icao] })),
     [restricted, metars],
   );
@@ -169,24 +149,7 @@ export function WeatherPage() {
       </Section>
 
       <Section id="trend" title={t(locale, 'weather.trend')} lead={t(locale, 'weather.trendLead')}>
-        <div className="two-col">
-          <div className="card">
-            <TrendChart
-              series={SUMMARY.polishTempTrend}
-              unit="°C"
-              title={t(locale, 'home.trendTemp')}
-              valueLabel={t(locale, 'weather.temp')}
-            />
-          </div>
-          <div className="card">
-            <TrendChart
-              series={SUMMARY.polishWindTrend}
-              unit="kt"
-              title={t(locale, 'home.trendWind')}
-              valueLabel={t(locale, 'weather.wind')}
-            />
-          </div>
-        </div>
+        <TrendTabs />
       </Section>
 
       <Section
@@ -198,19 +161,10 @@ export function WeatherPage() {
           <p className="muted">{t(locale, 'home.watchNone')}</p>
         ) : (
           <>
-            <AirportStrip id="restricted" label={t(locale, 'weather.restricted')} items={worst} />
-            <h3 className="list-title">{t(locale, 'weather.restrictedAll')}</h3>
-            <ul className="watch-list watch-wide">
-              {paginate(restricted, rPage, rSize).map((a) => (
-                <li key={a.icao}>
-                  <RouterLink href={buildPath(locale, 'airport', a.icao)}>
-                    <span className="code">{a.iata}</span> {airportCity(a, locale)}
-                  </RouterLink>
-                  <span className="muted">{countryName(a.country, locale)}</span>
-                  <Pill category={metars[a.icao]?.flightCategory} />
-                </li>
-              ))}
-            </ul>
+            <AirportTiles
+              label={t(locale, 'weather.restricted')}
+              items={paginate(worst, rPage, rSize)}
+            />
             <Pagination
               id="restricted"
               total={restricted.length}
@@ -225,30 +179,19 @@ export function WeatherPage() {
 
       <Section id="table" title={t(locale, 'weather.table')}>
         <form className="filters" onSubmit={(event) => event.preventDefault()}>
-          <div className="field">
-            <label htmlFor="weather-cat">{t(locale, 'weather.filterCategory')}</label>
-            <select
-              id="weather-cat"
-              value={category}
-              onChange={(event) => setParams({ cat: event.target.value, page: null })}
-            >
-              <option value="">{t(locale, 'weather.allCategories')}</option>
-              {CATEGORIES.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="field field-check">
-            <input
-              id="weather-pl"
-              type="checkbox"
-              checked={polandOnly}
-              onChange={(event) => setParams({ pl: event.target.checked ? '1' : null, page: null })}
-            />
-            <label htmlFor="weather-pl">{t(locale, 'weather.polandOnly')}</label>
-          </div>
+          <CategoryFilter
+            value={category}
+            counts={perCategory}
+            total={reported.length}
+            onChange={(cat) => setParams({ cat, page: null })}
+          />
+          <SwitchField
+            id="weather-pl"
+            label={t(locale, 'weather.polandOnly')}
+            checked={polandOnly}
+            onChange={(on) => setParams({ pl: on ? '1' : null, page: null })}
+          />
+          <SortField id="weather-sort" columns={COLUMNS} state={sort} onChange={setParams} />
         </form>
         <div
           className="table-scroll"
@@ -256,16 +199,28 @@ export function WeatherPage() {
           role="region"
           aria-label={t(locale, 'weather.table')}
         >
-          <table>
+          <table className="table-stack">
             <caption className="sr-only">{t(locale, 'weather.table')}</caption>
             <thead>
               <tr>
-                {header('airport', 'table.airport')}
-                <th scope="col">{t(locale, 'table.country')}</th>
-                {header('temp', 'weather.temp')}
-                {header('wind', 'weather.wind')}
-                {header('qnh', 'weather.qnh')}
-                {header('category', 'weather.category')}
+                <SortHeader column="airport" state={sort} onSort={onSort}>
+                  {t(locale, 'table.airport')}
+                </SortHeader>
+                <SortHeader column="country" state={sort} onSort={onSort}>
+                  {t(locale, 'table.country')}
+                </SortHeader>
+                <SortHeader column="temp" state={sort} onSort={onSort}>
+                  {t(locale, 'weather.temp')}
+                </SortHeader>
+                <SortHeader column="wind" state={sort} onSort={onSort}>
+                  {t(locale, 'weather.wind')}
+                </SortHeader>
+                <SortHeader column="qnh" state={sort} onSort={onSort}>
+                  {t(locale, 'weather.qnh')}
+                </SortHeader>
+                <SortHeader column="category" state={sort} onSort={onSort} extra={<CategoryHelp />}>
+                  {t(locale, 'weather.category')}
+                </SortHeader>
                 <th scope="col">{t(locale, 'table.observed')}</th>
               </tr>
             </thead>
@@ -278,14 +233,21 @@ export function WeatherPage() {
                       <span className="code-sub">{airportCity(a, locale)}</span>
                     </RouterLink>
                   </th>
-                  <td>{countryName(a.country, locale)}</td>
-                  <td>{formatTemp(metars[a.icao])}</td>
-                  <td>{formatWind(metars[a.icao], locale)}</td>
-                  <td>{metars[a.icao]?.qnhHpa ?? '—'}</td>
-                  <td>
+                  <td data-label={t(locale, 'table.country')}>{countryName(a.country, locale)}</td>
+                  <td data-label={t(locale, 'weather.temp')}>{formatTemp(metars[a.icao])}</td>
+                  <td data-label={t(locale, 'weather.wind')}>
+                    <span className="wind">
+                      <WindArrow from={metars[a.icao]?.windDir} />
+                      {formatWind(metars[a.icao], locale)}
+                    </span>
+                  </td>
+                  <td data-label={t(locale, 'weather.qnh')}>{metars[a.icao]?.qnhHpa ?? '—'}</td>
+                  <td data-label={t(locale, 'weather.category')}>
                     <Pill category={metars[a.icao]?.flightCategory} />
                   </td>
-                  <td>{formatObserved(metars[a.icao], locale)} UTC</td>
+                  <td data-label={t(locale, 'table.observed')}>
+                    {formatObserved(metars[a.icao], locale)} UTC
+                  </td>
                 </tr>
               ))}
             </tbody>

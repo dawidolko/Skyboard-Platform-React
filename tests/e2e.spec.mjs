@@ -3,6 +3,9 @@
  * both languages and themes, no horizontal overflow or off-screen elements from 320 to 1440 px,
  * the mobile drawer (focus trap, Escape), map controls (44 px, load on click), pagination state
  * in the URL, Polish-slug redirects, hreflang reciprocity and a crawl for broken internal links.
+ * Two things of Base UI are left out of axe on purpose: the focus guards, which only hand the focus
+ * on, and aria-hidden-focus while the suggestions are open, because the library hides the rest of
+ * the page from screen readers until the list closes (Tab, Escape or a click outside closes it).
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -30,10 +33,24 @@ async function settle(page, url) {
   await page.waitForTimeout(250);
 }
 
-async function axe(page, label) {
+async function axe(page, label, skip = []) {
+  await page.evaluate(async () => {
+    const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+    for (let calm = 0; calm < 3;) {
+      await frame();
+      const running = document
+        .getAnimations()
+        .filter((a) => a.playState === 'running')
+        .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity);
+      calm = running.length ? 0 : calm + 1;
+      await Promise.all(running.map((a) => a.finished.catch(() => {})));
+    }
+  });
   const result = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
     .exclude('#a11y-panel, .a11y-toggle-btn, [class*="a11y-"]')
+    .exclude('[data-base-ui-focus-guard]')
+    .disableRules(skip)
     .analyze();
   assert.equal(
     result.violations.length,
@@ -120,8 +137,9 @@ async function run() {
     await toggle.click();
     assert.equal(await m.locator('#mobile-nav').isVisible(), true);
     assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+    await axe(m, 'phone menu open');
     await m.keyboard.press('Escape');
-    assert.equal(await m.locator('#mobile-nav').isVisible(), false);
+    await m.locator('#mobile-nav').waitFor({ state: 'hidden' });
     assert.equal(
       await m.evaluate(() => document.activeElement?.classList.contains('menu-btn')),
       true,
@@ -130,6 +148,10 @@ async function run() {
     await m.locator('#mobile-nav a').first().click();
     await m.waitForURL('**/board/');
     await m.locator('#mobile-nav').waitFor({ state: 'hidden' });
+    await settle(m, `${baseUrl}/airports/`);
+    await m.locator('#airport-sort').click();
+    await m.getByRole('option', { name: 'Temperatura ↓' }).click();
+    assert.match(m.url(), /sort=temp&dir=desc/);
     await mobile.close();
 
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
@@ -156,6 +178,39 @@ async function run() {
     await page.fill('#airport-q', 'EPWA');
     assert.match(page.url(), /q=EPWA/);
     assert.equal(await page.locator('tbody tr').count(), 1);
+
+    await settle(page, `${baseUrl}/airports/`);
+    await page.locator('#airport-country').click();
+    await page.getByRole('option', { name: /^Polska/ }).click();
+    assert.match(page.url(), /country=PL/);
+    await page.getByRole('button', { name: 'Temperatura', exact: true }).click();
+    assert.match(page.url(), /sort=temp&dir=asc/);
+    assert.equal(
+      await page
+        .locator('th[aria-sort="ascending"]')
+        .innerText()
+        .then((x) => x.trim()),
+      'Temperatura',
+    );
+    await page.locator('.help-btn').first().click();
+    await page.getByRole('dialog').waitFor();
+    await axe(page, 'airports with the category help open');
+    await page.keyboard.press('Escape');
+
+    await settle(page, `${baseUrl}/`);
+    await page.fill('#hero-q', 'krakow');
+    await page.getByRole('option').first().waitFor();
+    await axe(page, 'home with suggestions open', ['aria-hidden-focus']);
+    await page.keyboard.press('Enter');
+    await page.waitForURL('**/airports/epkk/');
+    await page.keyboard.press('/');
+    await page.getByRole('dialog').waitFor();
+    await page.waitForFunction(() => document.activeElement?.id === 'dialog-q');
+    await page.keyboard.type('gdn');
+    await axe(page, 'search dialog');
+    await page.keyboard.press('Enter');
+    await page.waitForURL('**/airports/epgd/');
+    await page.getByRole('dialog').waitFor({ state: 'hidden' });
 
     await settle(page, `${baseUrl}/weather/`);
     await page.click('a[href="#restricted"]');

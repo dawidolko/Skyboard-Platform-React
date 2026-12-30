@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.0 (2026-12-30)
+
+The interface stands on a component library, Base UI, and every list is easier to search, filter and sort.
+
+- Search with suggestions: type a code, a city or a name, with or without Polish letters, and pick the airport with its country and flight category. The same search opens on every page from the header, with the `/` key or Ctrl and K.
+- Airports: filters by country and by flight category with the number of airports in each, a button that clears them, and columns that sort by code, city, country, temperature, wind and category. On a phone the order is a select.
+- The meaning of VFR, MVFR, IFR and LIFR opens beside every category header, without leaving the page.
+- Home: all fifteen Polish airports are on the screen as tiles instead of a strip to scroll, the categories lead to the filtered list, the trend is one wide chart with two tabs, and "How it works" stands beside the state of the sources. The page is shorter.
+- An arrow shows which way the wind blows.
+- Phone menu: a drawer from the right that closes with a swipe, Escape or a tap beside it.
+- Selects, switches, tabs, questions and the support panel share one look, one height and full keyboard use. Questions and answers can be found with the browser's page search.
+- On a phone the METAR table folds into cards instead of scrolling sideways.
+
 ## 1.0.2 (2026-12-26)
 
 New pictures for shared links.
