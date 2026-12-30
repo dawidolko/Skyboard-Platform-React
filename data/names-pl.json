@@ -2,7 +2,7 @@
   "source": "Wikidata",
   "sourceUrl": "https://www.wikidata.org/",
   "licence": "CC0 1.0",
-  "updatedAt": "2026-12-30T17:10:44.737Z",
+  "updatedAt": "2026-12-30T23:50:02.685Z",
   "count": 388,
   "airports": {
     "BIAR": {
@@ -1419,7 +1419,7 @@
     },
     "RJNK": {
       "name": "Port lotniczy Komatsu",
-      "city": "Prefektura Ishikawa"
+      "city": "Komatsu"
     },
     "RJNS": {
       "name": "Port lotniczy Shizuoka",
