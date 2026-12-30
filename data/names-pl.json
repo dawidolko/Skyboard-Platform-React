@@ -2,7 +2,7 @@
   "source": "Wikidata",
   "sourceUrl": "https://www.wikidata.org/",
   "licence": "CC0 1.0",
-  "updatedAt": "2026-12-29T23:48:26.200Z",
+  "updatedAt": "2026-12-30T06:53:27.714Z",
   "count": 388,
   "airports": {
     "BIAR": {
@@ -211,7 +211,7 @@
     },
     "EGNX": {
       "name": "Port lotniczy East Midlands",
-      "city": "Derby"
+      "city": "Nottingham"
     },
     "EGPD": {
       "name": "Port lotniczy Aberdeen",
@@ -751,7 +751,7 @@
     },
     "KSAT": {
       "name": "Port lotniczy San Antonio",
-      "city": "San Antonio (Teksas)"
+      "city": "San Antonio"
     },
     "KSAV": {
       "name": "Port lotniczy Savannah/Hilton Head",

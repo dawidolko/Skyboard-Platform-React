@@ -1,122 +1,110 @@
 {
   "source": "aviationweather.gov Data API and OurAirports",
-  "updatedAt": "2026-12-29T23:49:18.663Z",
+  "updatedAt": "2026-12-30T06:55:54.716Z",
   "airports": 388,
   "observed": 387,
   "polishObserved": 15,
   "categories": {
-    "VFR": 256,
-    "MVFR": 72,
-    "IFR": 39,
-    "LIFR": 19
+    "VFR": 262,
+    "MVFR": 78,
+    "IFR": 21,
+    "LIFR": 25
   },
   "warmest": {
-    "icao": "EPZG",
-    "reportTime": "2026-12-29T21:00:00.000Z",
-    "obsTime": 1798578000,
-    "tempC": 7,
-    "dewpointC": 3,
+    "icao": "EPKK",
+    "reportTime": "2026-12-30T06:30:00.000Z",
+    "obsTime": 1798612200,
+    "tempC": 6,
+    "dewpointC": 2,
     "windDir": 240,
-    "windKt": 10,
+    "windKt": 9,
     "visibility": "6+",
-    "qnhHpa": 1013,
+    "qnhHpa": 1014,
     "flightCategory": "VFR",
-    "cover": "FEW",
-    "rawOb": "METAR EPZG 292100Z 24010KT 9999 FEW031 07/03 Q1013",
-    "city": "Nowe Kramsko",
-    "cityPl": "Nowe Kramsko"
+    "cover": "BKN",
+    "rawOb": "METAR EPKK 300630Z 24009KT 9999 BKN050 06/02 Q1014",
+    "city": "Kraków",
+    "cityPl": "Kraków"
   },
   "coldest": {
-    "icao": "EPGD",
-    "reportTime": "2026-12-29T23:30:00.000Z",
-    "obsTime": 1798587000,
+    "icao": "EPRZ",
+    "reportTime": "2026-12-30T06:30:00.000Z",
+    "obsTime": 1798612200,
     "tempC": 4,
-    "dewpointC": 3,
-    "windDir": 250,
-    "windKt": 10,
+    "dewpointC": 1,
+    "windDir": 210,
+    "windKt": 8,
     "visibility": "6+",
-    "qnhHpa": 1005,
+    "qnhHpa": 1015,
+    "flightCategory": "VFR",
+    "cover": "CAVOK",
+    "rawOb": "METAR EPRZ 300630Z 21008KT CAVOK 04/01 Q1015",
+    "city": "Jasionka",
+    "cityPl": "Jasionka"
+  },
+  "windiest": {
+    "icao": "EPGD",
+    "reportTime": "2026-12-30T06:30:00.000Z",
+    "obsTime": 1798612200,
+    "tempC": 5,
+    "dewpointC": 3,
+    "windDir": 230,
+    "windKt": 14,
+    "visibility": "6+",
+    "qnhHpa": 1004,
     "flightCategory": "MVFR",
     "cover": "BKN",
-    "rawOb": "METAR EPGD 292330Z 25010KT 9999 BKN012 04/03 Q1005",
+    "rawOb": "METAR EPGD 300630Z 23014KT 9999 BKN015 05/03 Q1004",
     "city": "Gdańsk",
     "cityPl": "Gdańsk"
   },
-  "windiest": {
-    "icao": "EPBY",
-    "reportTime": "2026-12-29T23:30:00.000Z",
-    "obsTime": 1798587000,
-    "tempC": 5,
-    "dewpointC": 3,
-    "windDir": 250,
-    "windKt": 13,
-    "visibility": "6+",
-    "qnhHpa": 1009,
-    "flightCategory": "VFR",
-    "cover": "SCT",
-    "rawOb": "METAR EPBY 292330Z 25013KT 9999 SCT022 05/03 Q1009",
-    "city": "Bydgoszcz",
-    "cityPl": "Bydgoszcz"
-  },
   "restricted": [
-    "EBCI",
-    "EDDG",
+    "BIAR",
+    "BKPR",
     "EDFH",
-    "EDLV",
-    "EDLW",
+    "EPSC",
+    "EPSY",
     "EFKT",
     "EFKU",
-    "EFLP",
     "EFOU",
     "EFRO",
-    "EFTP",
+    "EFTU",
     "EFVA",
-    "EGGD",
-    "EHEH",
-    "EHGG",
-    "EKYT",
     "ELLX",
-    "ENEV",
+    "ESGG",
+    "ESKS",
     "ESMS",
-    "ESNQ",
-    "EYKA",
+    "ESOW",
+    "ESPA",
+    "ESSA",
     "EYVI",
     "KDSM",
+    "KMCI",
+    "KMSP",
     "KOMA",
+    "KSJC",
     "LDPL",
     "LEBB",
     "LEGE",
+    "LEMG",
+    "LEPA",
     "LEST",
-    "LFBD",
     "LFPG",
     "LFPO",
-    "LFRB",
-    "LFRS",
-    "LIMC",
+    "LIMF",
     "LIPR",
     "LIPX",
-    "LIRZ",
-    "LOWG",
-    "LOWI",
     "LOWK",
     "LQSA",
     "LQTZ",
-    "LRBS",
-    "LRCL",
-    "LROP",
-    "LRTR",
-    "LXGB",
-    "LYNI",
-    "RJSA",
-    "ULLI",
-    "URKK",
+    "ROAH",
+    "URMM",
     "URWW",
     "UUBW",
     "UUDD",
-    "UUDL",
     "UUEE",
     "UUWW",
-    "UWPS"
+    "UWSG"
   ],
   "featured": [
     {
@@ -125,10 +113,10 @@
       "city": "Warsaw",
       "cityPl": "Warszawa",
       "tempC": 6,
-      "windDir": 260,
-      "windKt": 13,
+      "windDir": 230,
+      "windKt": 7,
       "flightCategory": "MVFR",
-      "reportTime": "2026-12-29T23:30:00.000Z"
+      "reportTime": "2026-12-30T06:30:00.000Z"
     },
     {
       "icao": "EPKK",
@@ -136,21 +124,21 @@
       "city": "Kraków",
       "cityPl": "Kraków",
       "tempC": 6,
-      "windDir": 250,
-      "windKt": 12,
+      "windDir": 240,
+      "windKt": 9,
       "flightCategory": "VFR",
-      "reportTime": "2026-12-29T23:30:00.000Z"
+      "reportTime": "2026-12-30T06:30:00.000Z"
     },
     {
       "icao": "EPGD",
       "iata": "GDN",
       "city": "Gdańsk",
       "cityPl": "Gdańsk",
-      "tempC": 4,
-      "windDir": 250,
-      "windKt": 10,
+      "tempC": 5,
+      "windDir": 230,
+      "windKt": 14,
       "flightCategory": "MVFR",
-      "reportTime": "2026-12-29T23:30:00.000Z"
+      "reportTime": "2026-12-30T06:30:00.000Z"
     },
     {
       "icao": "EPKT",
@@ -159,9 +147,9 @@
       "cityPl": "Katowice",
       "tempC": 5,
       "windDir": 220,
-      "windKt": 11,
+      "windKt": 10,
       "flightCategory": "VFR",
-      "reportTime": "2026-12-29T23:30:00.000Z"
+      "reportTime": "2026-12-30T06:30:00.000Z"
     },
     {
       "icao": "EPWR",
@@ -169,10 +157,10 @@
       "city": "Wrocław",
       "cityPl": "Wrocław",
       "tempC": 6,
-      "windDir": 250,
+      "windDir": 210,
       "windKt": 8,
       "flightCategory": "VFR",
-      "reportTime": "2026-12-29T23:30:00.000Z"
+      "reportTime": "2026-12-30T06:30:00.000Z"
     },
     {
       "icao": "EPPO",
@@ -180,44 +168,16 @@
       "city": "Poznań",
       "cityPl": "Poznań",
       "tempC": 6,
-      "windDir": 250,
-      "windKt": 9,
+      "windDir": 220,
+      "windKt": 10,
       "flightCategory": "VFR",
-      "reportTime": "2026-12-29T23:30:00.000Z"
+      "reportTime": "2026-12-30T06:30:00.000Z"
     }
   ],
   "polishTempTrend": [
     {
-      "t": 1798538400,
-      "value": 5.5
-    },
-    {
-      "t": 1798542000,
-      "value": 5.7
-    },
-    {
-      "t": 1798545600,
-      "value": 5.9
-    },
-    {
-      "t": 1798549200,
-      "value": 5.9
-    },
-    {
-      "t": 1798552800,
-      "value": 5.7
-    },
-    {
-      "t": 1798556400,
-      "value": 5.5
-    },
-    {
-      "t": 1798560000,
-      "value": 5.5
-    },
-    {
       "t": 1798563600,
-      "value": 5.6
+      "value": 5.5
     },
     {
       "t": 1798567200,
@@ -242,40 +202,40 @@
     {
       "t": 1798585200,
       "value": 5.4
+    },
+    {
+      "t": 1798588800,
+      "value": 5.3
+    },
+    {
+      "t": 1798592400,
+      "value": 5.3
+    },
+    {
+      "t": 1798596000,
+      "value": 5.3
+    },
+    {
+      "t": 1798599600,
+      "value": 5.2
+    },
+    {
+      "t": 1798603200,
+      "value": 5.3
+    },
+    {
+      "t": 1798606800,
+      "value": 5.3
+    },
+    {
+      "t": 1798610400,
+      "value": 5.2
     }
   ],
   "polishWindTrend": [
     {
-      "t": 1798538400,
-      "value": 14.1
-    },
-    {
-      "t": 1798542000,
-      "value": 13.6
-    },
-    {
-      "t": 1798545600,
-      "value": 13.9
-    },
-    {
-      "t": 1798549200,
-      "value": 12.7
-    },
-    {
-      "t": 1798552800,
-      "value": 11.9
-    },
-    {
-      "t": 1798556400,
-      "value": 12
-    },
-    {
-      "t": 1798560000,
-      "value": 11.8
-    },
-    {
       "t": 1798563600,
-      "value": 12
+      "value": 12.1
     },
     {
       "t": 1798567200,
@@ -300,6 +260,34 @@
     {
       "t": 1798585200,
       "value": 10.3
+    },
+    {
+      "t": 1798588800,
+      "value": 9.5
+    },
+    {
+      "t": 1798592400,
+      "value": 9.5
+    },
+    {
+      "t": 1798596000,
+      "value": 9.3
+    },
+    {
+      "t": 1798599600,
+      "value": 8.8
+    },
+    {
+      "t": 1798603200,
+      "value": 8.7
+    },
+    {
+      "t": 1798606800,
+      "value": 9.2
+    },
+    {
+      "t": 1798610400,
+      "value": 9.7
     }
   ]
 }
