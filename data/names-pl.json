@@ -2,7 +2,7 @@
   "source": "Wikidata",
   "sourceUrl": "https://www.wikidata.org/",
   "licence": "CC0 1.0",
-  "updatedAt": "2026-12-31T17:23:47.566Z",
+  "updatedAt": "2026-12-31T23:46:05.358Z",
   "count": 388,
   "airports": {
     "BIAR": {
@@ -95,7 +95,7 @@
     },
     "EDLP": {
       "name": "Port lotniczy Paderborn/Lippstadt",
-      "city": "Paderborn"
+      "city": "Lippstadt"
     },
     "EDLV": {
       "name": "Port lotniczy Niederrhein",
@@ -171,7 +171,7 @@
     },
     "EGCC": {
       "name": "Port lotniczy Manchester",
-      "city": "Manchester"
+      "city": "Wielki Manchester"
     },
     "EGFF": {
       "name": "Port lotniczy Cardiff",
@@ -211,7 +211,7 @@
     },
     "EGNX": {
       "name": "Port lotniczy East Midlands",
-      "city": "Nottingham"
+      "city": "Derby"
     },
     "EGPD": {
       "name": "Port lotniczy Aberdeen",
