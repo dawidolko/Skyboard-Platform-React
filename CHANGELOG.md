@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Support has two choices, GitHub Sponsors and Buy Coffee. The empty place kept for a Patronite link is gone, together with its texts.
+
 ## 1.1.0 (2026-12-30)
 
 The interface stands on a component library, Base UI, and every list is easier to search, filter and sort.

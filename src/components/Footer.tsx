@@ -7,7 +7,7 @@
 import { t, type MessageKey } from '../lib/i18n';
 import { Link, useLocationKey, useRoute } from '../lib/router';
 import { buildPath, FOOTER_PAGES, NAV_PAGES, type PageId } from '../lib/routes';
-import { AUTHOR_URL, GITHUB_REPO_URL, PATRONITE_URL, RELATED_AIRWISE_URL } from '../lib/support';
+import { AUTHOR_URL, GITHUB_REPO_URL, RELATED_AIRWISE_URL } from '../lib/support';
 import { Icon } from './Icons';
 import { SupportIcon } from './SupportIcon';
 import { SupportLinks } from './SupportLinks';
@@ -69,13 +69,6 @@ export function Footer() {
           <nav aria-label={t(locale, 'footer.project')}>
             <h2 className="footer-heading">{t(locale, 'footer.project')}</h2>
             <ul>
-              {PATRONITE_URL ? (
-                <li>
-                  <a href={PATRONITE_URL} rel="noopener noreferrer" target="_blank">
-                    {t(locale, 'support.patronite')}
-                  </a>
-                </li>
-              ) : null}
               <li>
                 <a href={GITHUB_REPO_URL} rel="noopener noreferrer" target="_blank">
                   {t(locale, 'footer.sourceCode')}

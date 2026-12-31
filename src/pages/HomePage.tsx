@@ -26,7 +26,7 @@ import { intlLocale, t, type MessageKey } from '../lib/i18n';
 import { airportCity, placeLabel } from '../lib/names';
 import { Link, navigate, useLocale } from '../lib/router';
 import { buildPath } from '../lib/routes';
-import { GITHUB_SPONSORS_URL, PATRONITE_URL } from '../lib/support';
+import { GITHUB_SPONSORS_URL } from '../lib/support';
 import { CATEGORIES } from '../lib/types';
 
 const FAQ: Array<[MessageKey, MessageKey]> = [
@@ -398,16 +398,6 @@ function Closing() {
             <Icon name="heart" />
             {t(locale, 'support.githubSponsors')}
           </a>
-          {PATRONITE_URL ? (
-            <a
-              className="btn btn-light"
-              href={PATRONITE_URL}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              {t(locale, 'support.patronite')}
-            </a>
-          ) : null}
         </div>
       </div>
     </section>

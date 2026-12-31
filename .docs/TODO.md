@@ -8,7 +8,7 @@ Version 1.1.0, live at https://skyboard.dawidolko.pl. OurAirports, METAR and TAF
 
 Ideas: wind rose per runway, history of categories per airport once the snapshots have accumulated.
 
-Progress: 76% (13 of 17 tasks of this list are done, each counts as one).
+Progress: 82% (14 of 17 tasks of this list are done, each counts as one).
 
 ## Who can take what
 
@@ -17,7 +17,7 @@ Progress: 76% (13 of 17 tasks of this list are done, each counts as one).
 | An agent alone                   | 3          | Floating buttons on phones (1.1.1).<br>Terms of the sources.<br>npm audit. |
 | An agent, then a person reads it | 0          | nothing                                                                    |
 | Any person                       | 0          | nothing                                                                    |
-| The owner                        | 1          | Patronite.                                                                 |
+| The owner                        | 0          | nothing                                                                    |
 | The lawyer                       | 0          | nothing                                                                    |
 
 ## Rules
@@ -53,7 +53,7 @@ Progress: 76% (13 of 17 tasks of this list are done, each counts as one).
 ### 3. Support
 
 - [x] **GitHub Sponsors** link in the footer and in a Support section, PL and EN.
-- [ ] **Patronite.** The owner gives the profile address, or decides that GitHub Sponsors and Buy Coffee are enough. Then set `PATRONITE_URL` in `src/lib/support.ts` and add the `custom:` entry to `.github/FUNDING.yml`, or remove the constant. Who: person (the owner).
+- [x] **Patronite** (2026-12-31): the owner decided that GitHub Sponsors and Buy Coffee are enough; the empty address is gone from `src/lib/support.ts`, with its texts and links.
 
 ### 4. Publication
 
