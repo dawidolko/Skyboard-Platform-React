@@ -13,7 +13,10 @@
  * section at the end of the drawer, the footer support block and install button, and the update notice of
  * public/pwa.js. They reuse the tool buttons, ghost buttons and the sign-yellow rule. The floating support
  * and accessibility buttons sit in the bottom-left corner, so the footer keeps room for them up to 1360 px
- * and the notice leaves that corner free.
+ * and the notice leaves that corner free. On phones public/float-tuck.js puts them in the bottom-right
+ * corner, and the last line of the footer stands beside them.
+ * .backdrop, .search-dialog, .drawer-viewport: Dialogs stand above the floating buttons, whose files set
+ * their own z-index.
  * @media (max-width: 34rem): On a phone the notice is two rows: the words with the close button, then the
  * action over the full width.
  */
@@ -2443,6 +2446,16 @@ html[data-pwa] .site-footer .footer-install {
   }
 }
 
+@media (max-width: 639.98px) {
+  .site-footer {
+    padding-bottom: 1.5rem;
+  }
+
+  .footer-legal {
+    padding-right: 4rem;
+  }
+}
+
 .pwa-toast {
   position: fixed;
   z-index: 80;
@@ -2749,7 +2762,7 @@ html[data-pwa] .site-footer .footer-install {
 .backdrop {
   position: fixed;
   inset: 0;
-  z-index: 95;
+  z-index: 2147483001;
   background: rgba(3, 5, 9, 0.66);
   transition: opacity 0.18s ease-out;
 }
@@ -2761,7 +2774,7 @@ html[data-pwa] .site-footer .footer-install {
 
 .search-dialog {
   position: fixed;
-  z-index: 96;
+  z-index: 2147483001;
   top: clamp(0.75rem, 10vh, 7rem);
   left: 50%;
   width: min(40rem, calc(100vw - 1.5rem));
@@ -2806,7 +2819,7 @@ html[data-pwa] .site-footer .footer-install {
 .drawer-viewport {
   position: fixed;
   inset: 0;
-  z-index: 96;
+  z-index: 2147483001;
   display: flex;
   justify-content: flex-end;
 }

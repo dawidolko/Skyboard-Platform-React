@@ -1,7 +1,7 @@
 /*
  * End-to-end suite against the built dist/ output: axe-core WCAG 2.2 AA on every main page in
  * both languages and themes, no horizontal overflow or off-screen elements from 320 to 1440 px,
- * the mobile drawer (focus trap, Escape), map controls (44 px, load on click), pagination state
+ * the mobile drawer (focus trap, Escape), the floating buttons on a phone, map controls (44 px, load on click), pagination state
  * in the URL, Polish-slug redirects, hreflang reciprocity and a crawl for broken internal links.
  * Two things of Base UI are left out of axe on purpose: the focus guards, which only hand the focus
  * on, and aria-hidden-focus while the suggestions are open, because the library hides the rest of
@@ -61,6 +61,73 @@ async function axe(page, label, skip = []) {
       1,
     )}`,
   );
+}
+
+async function floatingButtons(browser, baseUrl) {
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    const size = { width: 390, height: 800 };
+    const context = await browser.newContext({ viewport: size, reducedMotion });
+    const page = await context.newPage();
+    await settle(page, `${baseUrl}/en/`);
+    const boxes = () =>
+      page.$$eval('.supb__toggle, .a11yp__toggle', (nodes) =>
+        nodes.map((node) => {
+          const { left, right, top, bottom } = node.getBoundingClientRect();
+          return { left, right, top, bottom };
+        }),
+      );
+    const scrollTo = async (top) => {
+      await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), top);
+      await page.waitForTimeout(400);
+    };
+    const shown = async () => (await boxes()).every((box) => box.top < size.height);
+    const start = await boxes();
+    assert.equal(start.length, 2);
+    assert.ok(
+      start.every((box) => box.left > 300 && box.right <= size.width),
+      'on a phone the floating buttons stand in the right corner',
+    );
+    await scrollTo(1200);
+    assert.ok(
+      (await boxes()).every((box) => box.top >= size.height),
+      'they leave the screen while the page is read',
+    );
+    await scrollTo(1000);
+    assert.ok(await shown(), 'they come back on the way up');
+    await scrollTo(1600);
+    await page.focus('.a11yp__toggle');
+    await page.waitForTimeout(400);
+    assert.ok(await shown(), 'they come back for the keyboard');
+    await page.evaluate(() => document.activeElement.blur());
+    await scrollTo(1e6);
+    assert.ok(await shown(), 'they are back at the end of the page');
+    const covered = await page.$$eval(
+      '.site-footer :is(p, a, button)',
+      (nodes, buttons) =>
+        nodes
+          .filter((node) => {
+            const box = node.getBoundingClientRect();
+            return buttons.some(
+              (button) =>
+                box.width > 0 &&
+                box.right > button.left &&
+                box.left < button.right &&
+                box.bottom > button.top &&
+                box.top < button.bottom,
+            );
+          })
+          .map((node) => node.textContent.trim().slice(0, 30)),
+      await boxes(),
+    );
+    assert.deepEqual(covered, [], 'the end of the page stays clear of them');
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.waitForTimeout(400);
+    assert.ok(
+      (await boxes()).every((box) => box.left === 16),
+      'on a computer they stand on the left',
+    );
+    await context.close();
+  }
 }
 
 async function overflow(page, label) {
@@ -130,6 +197,8 @@ async function run() {
       await ctx.close();
     }
 
+    await floatingButtons(browser, baseUrl);
+
     const mobile = await browser.newContext({ viewport: { width: 390, height: 800 } });
     const m = await mobile.newPage();
     await settle(m, `${baseUrl}/`);
@@ -138,6 +207,18 @@ async function run() {
     assert.equal(await m.locator('#mobile-nav').isVisible(), true);
     assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
     await axe(m, 'phone menu open');
+    assert.equal(
+      await m.$$eval(
+        '.supb__toggle, .a11yp__toggle',
+        (nodes) =>
+          nodes.filter((node) => {
+            const { left, top, width, height } = node.getBoundingClientRect();
+            return node.contains(document.elementFromPoint(left + width / 2, top + height / 2));
+          }).length,
+      ),
+      0,
+      'the open menu stands above the floating buttons',
+    );
     await m.keyboard.press('Escape');
     await m.locator('#mobile-nav').waitFor({ state: 'hidden' });
     assert.equal(
