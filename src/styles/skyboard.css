@@ -3158,6 +3158,7 @@ thead th {
 
 .tile {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 0.4rem;
   height: 100%;
@@ -3196,6 +3197,7 @@ thead th {
 }
 
 .tile-city {
+  overflow-wrap: anywhere;
   font-weight: 500;
   line-height: 1.3;
 }

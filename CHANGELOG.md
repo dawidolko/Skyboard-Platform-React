@@ -3,6 +3,7 @@
 ## 1.1.1 (2027-01-01)
 
 - On phones the support and accessibility buttons stand in the right corner, where lines of text end, instead of on the left, where every line begins. They slide away while the page is scrolled down and come back on scrolling up, at the top, at the end and on keyboard focus. The notice about a new version and the last line of the footer leave that corner free, and the footer is shorter.
+- On a narrow phone a long city name, such as Kristiansand (Kjevik), breaks inside its weather tile instead of widening the page.
 - The open menu and the search window stand above these buttons, which used to lie on top of them.
 - Support has two choices, GitHub Sponsors and Buy Coffee. The empty place kept for a Patronite link is gone, together with its texts.
 
