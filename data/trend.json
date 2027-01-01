@@ -1,306 +1,502 @@
 {
   "source": "aviationweather.gov Data API (public domain)",
-  "updatedAt": "2027-01-01T07:21:08.315Z",
+  "updatedAt": "2027-01-01T17:38:24.040Z",
   "hours": 24,
   "series": {
-    "EPWA": [
-      {
-        "t": 1798738200,
-        "tempC": 6,
-        "windKt": 7,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798740000,
-        "tempC": 7,
-        "windKt": 7,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798741800,
-        "tempC": 7,
-        "windKt": 7,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798743600,
-        "tempC": 6,
-        "windKt": 6,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798745400,
-        "tempC": 6,
-        "windKt": 6,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798747200,
-        "tempC": 6,
-        "windKt": 7,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798749000,
-        "tempC": 6,
-        "windKt": 6,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798750800,
-        "tempC": 6,
-        "windKt": 5,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798752600,
-        "tempC": 6,
-        "windKt": 5,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798754400,
-        "tempC": 6,
-        "windKt": 7,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798756200,
-        "tempC": 6,
-        "windKt": 8,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798758000,
-        "tempC": 6,
-        "windKt": 6,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798759800,
-        "tempC": 6,
-        "windKt": 6,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798761600,
-        "tempC": 6,
-        "windKt": 6,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798763400,
-        "tempC": 6,
-        "windKt": 5,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798765200,
-        "tempC": 6,
-        "windKt": 6,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798767000,
-        "tempC": 6,
-        "windKt": 6,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798768800,
-        "tempC": 6,
-        "windKt": 3,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798770600,
-        "tempC": 6,
-        "windKt": 7,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798772400,
-        "tempC": 6,
-        "windKt": 11,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798774200,
-        "tempC": 5,
-        "windKt": 12,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798776000,
-        "tempC": 4,
-        "windKt": 10,
-        "qnhHpa": 1000
-      },
+    "EPLB": [
       {
         "t": 1798777800,
-        "tempC": 4,
-        "windKt": 7,
-        "qnhHpa": 1000
+        "tempC": 5,
+        "windKt": 11,
+        "qnhHpa": 1001
       },
       {
         "t": 1798779600,
+        "tempC": 5,
+        "windKt": 8,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798781400,
+        "tempC": 5,
+        "windKt": 10,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798783200,
+        "tempC": 5,
+        "windKt": 8,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798785000,
+        "tempC": 5,
+        "windKt": 6,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798786800,
         "tempC": 4,
+        "windKt": 9,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798788600,
+        "tempC": 5,
         "windKt": 7,
-        "qnhHpa": 1000
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798790400,
+        "tempC": 5,
+        "windKt": 6,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798792200,
+        "tempC": 5,
+        "windKt": 7,
+        "qnhHpa": 1004
+      },
+      {
+        "t": 1798794000,
+        "tempC": 5,
+        "windKt": 8,
+        "qnhHpa": 1004
+      },
+      {
+        "t": 1798795800,
+        "tempC": 5,
+        "windKt": 10,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798797600,
+        "tempC": 5,
+        "windKt": 11,
+        "qnhHpa": 1004
+      },
+      {
+        "t": 1798799400,
+        "tempC": 6,
+        "windKt": 11,
+        "qnhHpa": 1004
+      },
+      {
+        "t": 1798801200,
+        "tempC": 5,
+        "windKt": 11,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798803000,
+        "tempC": 6,
+        "windKt": 9,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798804800,
+        "tempC": 6,
+        "windKt": 8,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798806600,
+        "tempC": 5,
+        "windKt": 6,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798808400,
+        "tempC": 6,
+        "windKt": 8,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798810200,
+        "tempC": 5,
+        "windKt": 8,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798812000,
+        "tempC": 5,
+        "windKt": 8,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798813800,
+        "tempC": 4,
+        "windKt": 8,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798815600,
+        "tempC": 3,
+        "windKt": 5,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798817400,
+        "tempC": 3,
+        "windKt": 5,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798819200,
+        "tempC": 3,
+        "windKt": 7,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798821000,
+        "tempC": 2,
+        "windKt": 5,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798822800,
+        "tempC": 3,
+        "windKt": 3,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798824600,
+        "tempC": 2,
+        "windKt": 5,
+        "qnhHpa": 1003
+      }
+    ],
+    "EPSC": [
+      {
+        "t": 1798777800,
+        "tempC": 4,
+        "windKt": 10,
+        "qnhHpa": 994
+      },
+      {
+        "t": 1798779600,
+        "tempC": 3,
+        "windKt": 8,
+        "qnhHpa": 994
       },
       {
         "t": 1798781400,
         "tempC": 3,
-        "windKt": 5,
-        "qnhHpa": 1000
+        "windKt": 8,
+        "qnhHpa": 994
       },
       {
         "t": 1798783200,
         "tempC": 3,
-        "windKt": 4,
-        "qnhHpa": 1000
+        "windKt": 8,
+        "qnhHpa": 994
+      },
+      {
+        "t": 1798785000,
+        "tempC": 4,
+        "windKt": 10,
+        "qnhHpa": 994
+      },
+      {
+        "t": 1798786800,
+        "tempC": 4,
+        "windKt": 10,
+        "qnhHpa": 994
+      },
+      {
+        "t": 1798788600,
+        "tempC": 4,
+        "windKt": 11,
+        "qnhHpa": 994
+      },
+      {
+        "t": 1798790400,
+        "tempC": 4,
+        "windKt": 9,
+        "qnhHpa": 994
+      },
+      {
+        "t": 1798792200,
+        "tempC": 4,
+        "windKt": 9,
+        "qnhHpa": 995
+      },
+      {
+        "t": 1798794000,
+        "tempC": 4,
+        "windKt": 10,
+        "qnhHpa": 995
+      },
+      {
+        "t": 1798795800,
+        "tempC": 4,
+        "windKt": 10,
+        "qnhHpa": 995
+      },
+      {
+        "t": 1798797600,
+        "tempC": 5,
+        "windKt": 11,
+        "qnhHpa": 995
+      },
+      {
+        "t": 1798799400,
+        "tempC": 5,
+        "windKt": 12,
+        "qnhHpa": 995
+      },
+      {
+        "t": 1798801200,
+        "tempC": 5,
+        "windKt": 11,
+        "qnhHpa": 995
+      },
+      {
+        "t": 1798803000,
+        "tempC": 5,
+        "windKt": 10,
+        "qnhHpa": 995
+      },
+      {
+        "t": 1798804800,
+        "tempC": 5,
+        "windKt": 9,
+        "qnhHpa": 995
+      },
+      {
+        "t": 1798806600,
+        "tempC": 5,
+        "windKt": 9,
+        "qnhHpa": 995
+      },
+      {
+        "t": 1798808400,
+        "tempC": 5,
+        "windKt": 8,
+        "qnhHpa": 994
+      },
+      {
+        "t": 1798810200,
+        "tempC": 5,
+        "windKt": 9,
+        "qnhHpa": 994
+      },
+      {
+        "t": 1798812000,
+        "tempC": 5,
+        "windKt": 7,
+        "qnhHpa": 994
+      },
+      {
+        "t": 1798813800,
+        "tempC": 5,
+        "windKt": 8,
+        "qnhHpa": 993
+      },
+      {
+        "t": 1798815600,
+        "tempC": 5,
+        "windKt": 9,
+        "qnhHpa": 993
+      },
+      {
+        "t": 1798817400,
+        "tempC": 4,
+        "windKt": 8,
+        "qnhHpa": 992
+      },
+      {
+        "t": 1798819200,
+        "tempC": 4,
+        "windKt": 8,
+        "qnhHpa": 992
+      },
+      {
+        "t": 1798821000,
+        "tempC": 3,
+        "windKt": 9,
+        "qnhHpa": 991
+      },
+      {
+        "t": 1798822800,
+        "tempC": 4,
+        "windKt": 11,
+        "qnhHpa": 991
+      },
+      {
+        "t": 1798824600,
+        "tempC": 3,
+        "windKt": 10,
+        "qnhHpa": 990
+      }
+    ],
+    "EPRA": [
+      {
+        "t": 1798777800,
+        "tempC": 4,
+        "windKt": 9,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798779600,
+        "tempC": 4,
+        "windKt": 8,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798781400,
+        "tempC": 4,
+        "windKt": 8,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798783200,
+        "tempC": 3,
+        "windKt": 6,
+        "qnhHpa": 1001
       },
       {
         "t": 1798785000,
         "tempC": 2,
-        "windKt": 5,
-        "qnhHpa": 1001
+        "windKt": 6,
+        "qnhHpa": 1002
       },
       {
         "t": 1798786800,
         "tempC": 2,
         "windKt": 5,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798788600,
+        "tempC": 2,
+        "windKt": 7,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798790400,
+        "tempC": 2,
+        "windKt": 9,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798792200,
+        "tempC": 3,
+        "windKt": 8,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798794000,
+        "tempC": 3,
+        "windKt": 8,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798795800,
+        "tempC": 4,
+        "windKt": 8,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798797600,
+        "tempC": 4,
+        "windKt": 7,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798799400,
+        "tempC": 5,
+        "windKt": 10,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798801200,
+        "tempC": 5,
+        "windKt": 9,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798803000,
+        "tempC": 5,
+        "windKt": 11,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798804800,
+        "tempC": 6,
+        "windKt": 9,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798806600,
+        "tempC": 6,
+        "windKt": 10,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798808400,
+        "tempC": 6,
+        "windKt": 9,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798810200,
+        "tempC": 5,
+        "windKt": 8,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798812000,
+        "tempC": 5,
+        "windKt": 9,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798813800,
+        "tempC": 4,
+        "windKt": 8,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798815600,
+        "tempC": 3,
+        "windKt": 6,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798817400,
+        "tempC": 3,
+        "windKt": 7,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798819200,
+        "tempC": 2,
+        "windKt": 6,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798821000,
+        "tempC": 2,
+        "windKt": 5,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798822800,
+        "tempC": 2,
+        "windKt": 5,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798824600,
+        "tempC": 1,
+        "windKt": 7,
         "qnhHpa": 1001
       }
     ],
     "EPRZ": [
       {
-        "t": 1798740000,
-        "tempC": 7,
-        "windKt": 12,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798741800,
-        "tempC": 8,
-        "windKt": 9,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798743600,
-        "tempC": 8,
-        "windKt": 6,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798745400,
-        "tempC": 8,
-        "windKt": 7,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798747200,
-        "tempC": 8,
-        "windKt": 6,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798749000,
-        "tempC": 8,
-        "windKt": 11,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798750800,
-        "tempC": 8,
-        "windKt": 12,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798752600,
-        "tempC": 9,
-        "windKt": 13,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798754400,
-        "tempC": 9,
-        "windKt": 15,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798756200,
-        "tempC": 9,
-        "windKt": 13,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798758000,
-        "tempC": 9,
-        "windKt": 11,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798759800,
-        "tempC": 9,
-        "windKt": 14,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798761600,
-        "tempC": 6,
-        "windKt": 15,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798763400,
-        "tempC": 6,
-        "windKt": 15,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798765200,
-        "tempC": 6,
-        "windKt": 15,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798767000,
-        "tempC": 5,
-        "windKt": 17,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798768800,
-        "tempC": 5,
-        "windKt": 12,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798770600,
-        "tempC": 5,
-        "windKt": 9,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798772400,
-        "tempC": 4,
-        "windKt": 7,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798774200,
-        "tempC": 4,
-        "windKt": 5,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798776000,
-        "tempC": 4,
-        "windKt": 4,
-        "qnhHpa": 1002
-      },
-      {
         "t": 1798777800,
         "tempC": 4,
         "windKt": 8,
@@ -335,645 +531,943 @@
         "tempC": 4,
         "windKt": 6,
         "qnhHpa": 1004
-      }
-    ],
-    "EPWR": [
+      },
       {
-        "t": 1798740000,
+        "t": 1798788600,
+        "tempC": 4,
+        "windKt": 6,
+        "qnhHpa": 1004
+      },
+      {
+        "t": 1798790400,
+        "tempC": 4,
+        "windKt": 6,
+        "qnhHpa": 1005
+      },
+      {
+        "t": 1798792200,
+        "tempC": 4,
+        "windKt": 6,
+        "qnhHpa": 1004
+      },
+      {
+        "t": 1798794000,
+        "tempC": 4,
+        "windKt": 7,
+        "qnhHpa": 1005
+      },
+      {
+        "t": 1798795800,
+        "tempC": 5,
+        "windKt": 7,
+        "qnhHpa": 1005
+      },
+      {
+        "t": 1798797600,
+        "tempC": 5,
+        "windKt": 7,
+        "qnhHpa": 1005
+      },
+      {
+        "t": 1798799400,
+        "tempC": 5,
+        "windKt": 9,
+        "qnhHpa": 1005
+      },
+      {
+        "t": 1798801200,
+        "tempC": 6,
+        "windKt": 7,
+        "qnhHpa": 1005
+      },
+      {
+        "t": 1798803000,
         "tempC": 7,
-        "windKt": 7,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798741800,
-        "tempC": 8,
-        "windKt": 9,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798743600,
-        "tempC": 8,
-        "windKt": 8,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798745400,
-        "tempC": 7,
-        "windKt": 6,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798747200,
-        "tempC": 7,
-        "windKt": 7,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798749000,
-        "tempC": 8,
-        "windKt": 10,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798750800,
-        "tempC": 5,
-        "windKt": 18,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798752600,
-        "tempC": 5,
-        "windKt": 15,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798754400,
-        "tempC": 5,
-        "windKt": 11,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798756200,
-        "tempC": 5,
-        "windKt": 11,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798758000,
-        "tempC": 5,
-        "windKt": 10,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798759800,
-        "tempC": 5,
-        "windKt": 8,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798761600,
-        "tempC": 4,
-        "windKt": 6,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798763400,
-        "tempC": 2,
-        "windKt": 4,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798765200,
-        "tempC": 4,
-        "windKt": 6,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798767000,
-        "tempC": 5,
-        "windKt": 7,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798768800,
-        "tempC": 4,
-        "windKt": 6,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798770600,
-        "tempC": 4,
-        "windKt": 8,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798772400,
-        "tempC": 4,
-        "windKt": 9,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798774200,
-        "tempC": 4,
-        "windKt": 9,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798776000,
-        "tempC": 4,
-        "windKt": 9,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798777800,
-        "tempC": 4,
-        "windKt": 9,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798779600,
-        "tempC": 4,
-        "windKt": 9,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798781400,
-        "tempC": 4,
-        "windKt": 9,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798783200,
-        "tempC": 4,
-        "windKt": 9,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798785000,
-        "tempC": 4,
-        "windKt": 10,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798786800,
-        "tempC": 3,
-        "windKt": 9,
-        "qnhHpa": 1002
-      }
-    ],
-    "EPGD": [
-      {
-        "t": 1798738200,
-        "tempC": 6,
-        "windKt": 9,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798740000,
-        "tempC": 6,
-        "windKt": 9,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798741800,
-        "tempC": 6,
-        "windKt": 10,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798743600,
-        "tempC": 6,
-        "windKt": 10,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798745400,
-        "tempC": 6,
-        "windKt": 9,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798747200,
-        "tempC": 5,
-        "windKt": 8,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798749000,
-        "tempC": 5,
-        "windKt": 7,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798750800,
-        "tempC": 5,
-        "windKt": 6,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798752600,
-        "tempC": 5,
-        "windKt": 7,
-        "qnhHpa": 993
-      },
-      {
-        "t": 1798754400,
-        "tempC": 5,
-        "windKt": 8,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798756200,
-        "tempC": 5,
-        "windKt": 7,
-        "qnhHpa": 993
-      },
-      {
-        "t": 1798758000,
-        "tempC": 5,
-        "windKt": 7,
-        "qnhHpa": 993
-      },
-      {
-        "t": 1798759800,
-        "tempC": 5,
-        "windKt": 9,
-        "qnhHpa": 993
-      },
-      {
-        "t": 1798761600,
-        "tempC": 5,
         "windKt": 14,
-        "qnhHpa": 994
+        "qnhHpa": 1005
       },
       {
-        "t": 1798763400,
+        "t": 1798804800,
+        "tempC": 6,
+        "windKt": 14,
+        "qnhHpa": 1005
+      },
+      {
+        "t": 1798806600,
+        "tempC": 6,
+        "windKt": 8,
+        "qnhHpa": 1005
+      },
+      {
+        "t": 1798808400,
+        "tempC": 6,
+        "windKt": 10,
+        "qnhHpa": 1005
+      },
+      {
+        "t": 1798810200,
+        "tempC": 6,
+        "windKt": 6,
+        "qnhHpa": 1005
+      },
+      {
+        "t": 1798812000,
+        "tempC": 6,
+        "windKt": 6,
+        "qnhHpa": 1005
+      },
+      {
+        "t": 1798813800,
+        "tempC": 5,
+        "windKt": 7,
+        "qnhHpa": 1004
+      },
+      {
+        "t": 1798815600,
         "tempC": 4,
-        "windKt": 13,
-        "qnhHpa": 994
+        "windKt": 4,
+        "qnhHpa": 1004
       },
       {
-        "t": 1798765200,
-        "tempC": 4,
-        "windKt": 13,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798767000,
+        "t": 1798817400,
         "tempC": 3,
-        "windKt": 13,
-        "qnhHpa": 994
+        "windKt": 5,
+        "qnhHpa": 1004
       },
       {
-        "t": 1798768800,
+        "t": 1798819200,
         "tempC": 3,
-        "windKt": 15,
-        "qnhHpa": 995
+        "windKt": 6,
+        "qnhHpa": 1004
       },
       {
-        "t": 1798770600,
+        "t": 1798821000,
         "tempC": 3,
-        "windKt": 11,
-        "qnhHpa": 995
+        "windKt": 8,
+        "qnhHpa": 1004
       },
       {
-        "t": 1798772400,
+        "t": 1798822800,
         "tempC": 3,
-        "windKt": 12,
-        "qnhHpa": 995
+        "windKt": 6,
+        "qnhHpa": 1004
       },
       {
-        "t": 1798774200,
-        "tempC": 2,
-        "windKt": 9,
-        "qnhHpa": 995
-      },
-      {
-        "t": 1798776000,
-        "tempC": 2,
-        "windKt": 9,
-        "qnhHpa": 995
-      },
+        "t": 1798824600,
+        "tempC": 3,
+        "windKt": 7,
+        "qnhHpa": 1003
+      }
+    ],
+    "EPMO": [
       {
         "t": 1798777800,
-        "tempC": 2,
-        "windKt": 9,
-        "qnhHpa": 995
+        "tempC": 4,
+        "windKt": 8,
+        "qnhHpa": 999
       },
       {
         "t": 1798779600,
-        "tempC": 2,
+        "tempC": 3,
         "windKt": 9,
-        "qnhHpa": 994
+        "qnhHpa": 999
       },
       {
         "t": 1798781400,
-        "tempC": 2,
+        "tempC": 3,
         "windKt": 8,
-        "qnhHpa": 994
+        "qnhHpa": 1000
       },
       {
         "t": 1798783200,
-        "tempC": 2,
-        "windKt": 7,
-        "qnhHpa": 994
+        "tempC": 3,
+        "windKt": 8,
+        "qnhHpa": 1000
       },
       {
         "t": 1798785000,
         "tempC": 2,
-        "windKt": 9,
-        "qnhHpa": 994
+        "windKt": 7,
+        "qnhHpa": 1000
       },
       {
         "t": 1798786800,
         "tempC": 2,
-        "windKt": 10,
-        "qnhHpa": 994
-      }
-    ],
-    "EPKK": [
-      {
-        "t": 1798738200,
-        "tempC": 7,
-        "windKt": 4,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798740000,
-        "tempC": 6,
-        "windKt": 3,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798741800,
-        "tempC": 6,
-        "windKt": 3,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798743600,
-        "tempC": 7,
-        "windKt": 4,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798745400,
-        "tempC": 7,
-        "windKt": 3,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798747200,
-        "tempC": 7,
-        "windKt": 7,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798749000,
-        "tempC": 6,
-        "windKt": 14,
+        "windKt": 6,
         "qnhHpa": 1000
       },
       {
-        "t": 1798750800,
-        "tempC": 6,
-        "windKt": 11,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798752600,
-        "tempC": 5,
-        "windKt": 13,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798754400,
-        "tempC": 5,
-        "windKt": 11,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798756200,
-        "tempC": 5,
-        "windKt": 8,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798758000,
-        "tempC": 5,
-        "windKt": 9,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798759800,
-        "tempC": 5,
-        "windKt": 7,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798761600,
-        "tempC": 5,
-        "windKt": 7,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798763400,
-        "tempC": 4,
-        "windKt": 6,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798765200,
-        "tempC": 5,
-        "windKt": 7,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798767000,
-        "tempC": 5,
-        "windKt": 9,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798768800,
-        "tempC": 5,
-        "windKt": 9,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798770600,
-        "tempC": 5,
-        "windKt": 10,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798772400,
-        "tempC": 4,
-        "windKt": 11,
-        "qnhHpa": 1003
-      },
-      {
-        "t": 1798774200,
-        "tempC": 4,
-        "windKt": 8,
-        "qnhHpa": 1003
-      },
-      {
-        "t": 1798776000,
-        "tempC": 4,
-        "windKt": 8,
-        "qnhHpa": 1003
-      },
-      {
-        "t": 1798777800,
-        "tempC": 4,
-        "windKt": 6,
-        "qnhHpa": 1003
-      },
-      {
-        "t": 1798779600,
-        "tempC": 4,
-        "windKt": 5,
-        "qnhHpa": 1003
-      },
-      {
-        "t": 1798781400,
-        "tempC": 3,
-        "windKt": 4,
-        "qnhHpa": 1003
-      },
-      {
-        "t": 1798783200,
-        "tempC": 2,
-        "windKt": 5,
-        "qnhHpa": 1003
-      },
-      {
-        "t": 1798785000,
+        "t": 1798788600,
         "tempC": 1,
-        "windKt": 5,
+        "windKt": 6,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798790400,
+        "tempC": 2,
+        "windKt": 6,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798792200,
+        "tempC": 3,
+        "windKt": 6,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798794000,
+        "tempC": 3,
+        "windKt": 7,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798795800,
+        "tempC": 3,
+        "windKt": 8,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798797600,
+        "tempC": 5,
+        "windKt": 9,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798799400,
+        "tempC": 5,
+        "windKt": 10,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798801200,
+        "tempC": 6,
+        "windKt": 8,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798803000,
+        "tempC": 6,
+        "windKt": 10,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798804800,
+        "tempC": 6,
+        "windKt": 9,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798806600,
+        "tempC": 6,
+        "windKt": 9,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798808400,
+        "tempC": 6,
+        "windKt": 8,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798810200,
+        "tempC": 5,
+        "windKt": 6,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798812000,
+        "tempC": 5,
+        "windKt": 6,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798813800,
+        "tempC": 5,
+        "windKt": 9,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798815600,
+        "tempC": 4,
+        "windKt": 6,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798817400,
+        "tempC": 3,
+        "windKt": 6,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798819200,
+        "tempC": 3,
+        "windKt": 6,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798821000,
+        "tempC": 4,
+        "windKt": 7,
+        "qnhHpa": 999
+      },
+      {
+        "t": 1798822800,
+        "tempC": 4,
+        "windKt": 8,
+        "qnhHpa": 999
+      },
+      {
+        "t": 1798824600,
+        "tempC": 4,
+        "windKt": 8,
+        "qnhHpa": 999
+      }
+    ],
+    "EPKT": [
+      {
+        "t": 1798779600,
+        "tempC": 2,
+        "windKt": 9,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798781400,
+        "tempC": 2,
+        "windKt": 8,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798783200,
+        "tempC": 2,
+        "windKt": 9,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798785000,
+        "tempC": 2,
+        "windKt": 9,
         "qnhHpa": 1003
       },
       {
         "t": 1798786800,
+        "tempC": 1,
+        "windKt": 10,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798788600,
+        "tempC": 1,
+        "windKt": 9,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798790400,
+        "tempC": 1,
+        "windKt": 8,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798792200,
+        "tempC": 2,
+        "windKt": 8,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798794000,
+        "tempC": 3,
+        "windKt": 8,
+        "qnhHpa": 1004
+      },
+      {
+        "t": 1798795800,
+        "tempC": 3,
+        "windKt": 12,
+        "qnhHpa": 1004
+      },
+      {
+        "t": 1798797600,
+        "tempC": 4,
+        "windKt": 13,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798799400,
+        "tempC": 4,
+        "windKt": 14,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798801200,
+        "tempC": 5,
+        "windKt": 12,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798803000,
+        "tempC": 5,
+        "windKt": 13,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798804800,
+        "tempC": 5,
+        "windKt": 13,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798806600,
+        "tempC": 5,
+        "windKt": 15,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798808400,
+        "tempC": 5,
+        "windKt": 10,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798810200,
+        "tempC": 5,
+        "windKt": 11,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798812000,
+        "tempC": 5,
+        "windKt": 11,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798813800,
+        "tempC": 5,
+        "windKt": 11,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798815600,
+        "tempC": 4,
+        "windKt": 11,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798817400,
+        "tempC": 4,
+        "windKt": 9,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798819200,
+        "tempC": 3,
+        "windKt": 8,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798821000,
+        "tempC": 2,
+        "windKt": 7,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798822800,
+        "tempC": 2,
+        "windKt": 8,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798824600,
+        "tempC": 2,
+        "windKt": 10,
+        "qnhHpa": 999
+      }
+    ],
+    "EPWA": [
+      {
+        "t": 1798777800,
+        "tempC": 4,
+        "windKt": 7,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798779600,
+        "tempC": 4,
+        "windKt": 7,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798781400,
+        "tempC": 3,
+        "windKt": 5,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798783200,
+        "tempC": 3,
+        "windKt": 4,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798785000,
+        "tempC": 2,
+        "windKt": 5,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798786800,
+        "tempC": 2,
+        "windKt": 5,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798788600,
         "tempC": 2,
         "windKt": 4,
-        "qnhHpa": 1004
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798790400,
+        "tempC": 2,
+        "windKt": 5,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798792200,
+        "tempC": 3,
+        "windKt": 5,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798794000,
+        "tempC": 3,
+        "windKt": 6,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798795800,
+        "tempC": 4,
+        "windKt": 7,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798797600,
+        "tempC": 4,
+        "windKt": 7,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798799400,
+        "tempC": 5,
+        "windKt": 7,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798801200,
+        "tempC": 5,
+        "windKt": 8,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798803000,
+        "tempC": 5,
+        "windKt": 8,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798804800,
+        "tempC": 6,
+        "windKt": 7,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798806600,
+        "tempC": 6,
+        "windKt": 8,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798808400,
+        "tempC": 6,
+        "windKt": 6,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798810200,
+        "tempC": 6,
+        "windKt": 7,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798812000,
+        "tempC": 5,
+        "windKt": 6,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798813800,
+        "tempC": 4,
+        "windKt": 6,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798815600,
+        "tempC": 4,
+        "windKt": 6,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798817400,
+        "tempC": 4,
+        "windKt": 6,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798819200,
+        "tempC": 4,
+        "windKt": 6,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798821000,
+        "tempC": 4,
+        "windKt": 6,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798822800,
+        "tempC": 4,
+        "windKt": 7,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798824600,
+        "tempC": 4,
+        "windKt": 8,
+        "qnhHpa": 1000
+      }
+    ],
+    "EPZG": [
+      {
+        "t": 1798777800,
+        "tempC": 3,
+        "windKt": 7,
+        "qnhHpa": 998
+      },
+      {
+        "t": 1798779600,
+        "tempC": 4,
+        "windKt": 11,
+        "qnhHpa": 998
+      },
+      {
+        "t": 1798781400,
+        "tempC": 4,
+        "windKt": 12,
+        "qnhHpa": 998
+      },
+      {
+        "t": 1798783200,
+        "tempC": 4,
+        "windKt": 7,
+        "qnhHpa": 998
+      },
+      {
+        "t": 1798785000,
+        "tempC": 3,
+        "windKt": 6,
+        "qnhHpa": 998
+      },
+      {
+        "t": 1798786800,
+        "tempC": 3,
+        "windKt": 7,
+        "qnhHpa": 998
+      },
+      {
+        "t": 1798788600,
+        "tempC": 3,
+        "windKt": 7,
+        "qnhHpa": 999
+      },
+      {
+        "t": 1798790400,
+        "tempC": 4,
+        "windKt": 9,
+        "qnhHpa": 999
+      },
+      {
+        "t": 1798792200,
+        "tempC": 4,
+        "windKt": 9,
+        "qnhHpa": 999
+      },
+      {
+        "t": 1798794000,
+        "tempC": 5,
+        "windKt": 8,
+        "qnhHpa": 999
+      },
+      {
+        "t": 1798795800,
+        "tempC": 5,
+        "windKt": 10,
+        "qnhHpa": 999
+      },
+      {
+        "t": 1798797600,
+        "tempC": 6,
+        "windKt": 9,
+        "qnhHpa": 999
+      },
+      {
+        "t": 1798799400,
+        "tempC": 6,
+        "windKt": 12,
+        "qnhHpa": 999
+      },
+      {
+        "t": 1798801200,
+        "tempC": 6,
+        "windKt": 12,
+        "qnhHpa": 999
+      },
+      {
+        "t": 1798803000,
+        "tempC": 5,
+        "windKt": 13,
+        "qnhHpa": 999
+      },
+      {
+        "t": 1798804800,
+        "tempC": 6,
+        "windKt": 10,
+        "qnhHpa": 999
+      },
+      {
+        "t": 1798806600,
+        "tempC": 5,
+        "windKt": 11,
+        "qnhHpa": 998
+      },
+      {
+        "t": 1798808400,
+        "tempC": 6,
+        "windKt": 9,
+        "qnhHpa": 998
+      },
+      {
+        "t": 1798810200,
+        "tempC": 6,
+        "windKt": 8,
+        "qnhHpa": 997
+      },
+      {
+        "t": 1798812000,
+        "tempC": 6,
+        "windKt": 10,
+        "qnhHpa": 997
+      },
+      {
+        "t": 1798813800,
+        "tempC": 6,
+        "windKt": 11,
+        "qnhHpa": 997
+      },
+      {
+        "t": 1798815600,
+        "tempC": 4,
+        "windKt": 8,
+        "qnhHpa": 996
+      },
+      {
+        "t": 1798817400,
+        "tempC": 4,
+        "windKt": 5,
+        "qnhHpa": 996
+      },
+      {
+        "t": 1798819200,
+        "tempC": 3,
+        "windKt": 6,
+        "qnhHpa": 995
+      },
+      {
+        "t": 1798821000,
+        "tempC": 3,
+        "windKt": 6,
+        "qnhHpa": 994
+      },
+      {
+        "t": 1798822800,
+        "tempC": 3,
+        "windKt": 5,
+        "qnhHpa": 993
+      },
+      {
+        "t": 1798824600,
+        "tempC": 3,
+        "windKt": 6,
+        "qnhHpa": 993
+      }
+    ],
+    "EPPO": [
+      {
+        "t": 1798779600,
+        "tempC": 4,
+        "windKt": 11,
+        "qnhHpa": 999
+      },
+      {
+        "t": 1798781400,
+        "tempC": 3,
+        "windKt": 10,
+        "qnhHpa": 999
+      },
+      {
+        "t": 1798783200,
+        "tempC": 3,
+        "windKt": 14,
+        "qnhHpa": 999
+      },
+      {
+        "t": 1798785000,
+        "tempC": 3,
+        "windKt": 8,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798786800,
+        "tempC": 3,
+        "windKt": 9,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798788600,
+        "tempC": 4,
+        "windKt": 10,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798790400,
+        "tempC": 4,
+        "windKt": 9,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798792200,
+        "tempC": 4,
+        "windKt": 8,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798794000,
+        "tempC": 4,
+        "windKt": 11,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798795800,
+        "tempC": 5,
+        "windKt": 12,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798797600,
+        "tempC": 5,
+        "windKt": 10,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798799400,
+        "tempC": 5,
+        "windKt": 12,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798801200,
+        "tempC": 6,
+        "windKt": 13,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798803000,
+        "tempC": 6,
+        "windKt": 10,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798804800,
+        "tempC": 6,
+        "windKt": 13,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798806600,
+        "tempC": 6,
+        "windKt": 12,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798808400,
+        "tempC": 6,
+        "windKt": 10,
+        "qnhHpa": 999
+      },
+      {
+        "t": 1798810200,
+        "tempC": 5,
+        "windKt": 9,
+        "qnhHpa": 999
+      },
+      {
+        "t": 1798812000,
+        "tempC": 4,
+        "windKt": 9,
+        "qnhHpa": 998
+      },
+      {
+        "t": 1798813800,
+        "tempC": 4,
+        "windKt": 7,
+        "qnhHpa": 998
+      },
+      {
+        "t": 1798815600,
+        "tempC": 3,
+        "windKt": 6,
+        "qnhHpa": 998
+      },
+      {
+        "t": 1798817400,
+        "tempC": 4,
+        "windKt": 6,
+        "qnhHpa": 997
+      },
+      {
+        "t": 1798819200,
+        "tempC": 4,
+        "windKt": 7,
+        "qnhHpa": 997
+      },
+      {
+        "t": 1798821000,
+        "tempC": 4,
+        "windKt": 6,
+        "qnhHpa": 996
+      },
+      {
+        "t": 1798822800,
+        "tempC": 4,
+        "windKt": 6,
+        "qnhHpa": 996
+      },
+      {
+        "t": 1798824600,
+        "tempC": 4,
+        "windKt": 8,
+        "qnhHpa": 995
       }
     ],
     "EPSY": [
-      {
-        "t": 1798738200,
-        "tempC": 6,
-        "windKt": 6,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798740000,
-        "tempC": 6,
-        "windKt": 8,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798741800,
-        "tempC": 6,
-        "windKt": 8,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798743600,
-        "tempC": 6,
-        "windKt": 7,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798745400,
-        "tempC": 6,
-        "windKt": 7,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798747200,
-        "tempC": 6,
-        "windKt": 7,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798749000,
-        "tempC": 6,
-        "windKt": 9,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798750800,
-        "tempC": 6,
-        "windKt": 6,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798752600,
-        "tempC": 5,
-        "windKt": 6,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798754400,
-        "tempC": 5,
-        "windKt": 6,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798756200,
-        "tempC": 5,
-        "windKt": 5,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798758000,
-        "tempC": 5,
-        "windKt": 5,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798759800,
-        "tempC": 5,
-        "windKt": 6,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798761600,
-        "tempC": 5,
-        "windKt": 6,
-        "qnhHpa": 996
-      },
-      {
-        "t": 1798763400,
-        "tempC": 5,
-        "windKt": 7,
-        "qnhHpa": 996
-      },
-      {
-        "t": 1798765200,
-        "tempC": 5,
-        "windKt": 7,
-        "qnhHpa": 996
-      },
-      {
-        "t": 1798767000,
-        "tempC": 5,
-        "windKt": 7,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798768800,
-        "tempC": 5,
-        "windKt": 6,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798770600,
-        "tempC": 5,
-        "windKt": 9,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798772400,
-        "tempC": 5,
-        "windKt": 7,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798774200,
-        "tempC": 5,
-        "windKt": 7,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798776000,
-        "tempC": 4,
-        "windKt": 7,
-        "qnhHpa": 997
-      },
       {
         "t": 1798777800,
         "tempC": 4,
@@ -1009,1230 +1503,136 @@
         "tempC": 0,
         "windKt": 6,
         "qnhHpa": 999
-      }
-    ],
-    "EPLL": [
-      {
-        "t": 1798740000,
-        "tempC": 7,
-        "windKt": 3,
-        "qnhHpa": 998
       },
       {
-        "t": 1798741800,
-        "tempC": 7,
-        "windKt": 4,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798743600,
-        "tempC": 7,
-        "windKt": 4,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798745400,
-        "tempC": 7,
-        "windKt": 3,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798747200,
-        "tempC": 6,
-        "windKt": 3,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798749000,
-        "tempC": 6,
-        "windKt": 4,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798750800,
-        "tempC": 6,
-        "windKt": 3,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798752600,
-        "tempC": 6,
-        "windKt": 5,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798754400,
-        "tempC": 6,
-        "windKt": 5,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798756200,
-        "tempC": 6,
-        "windKt": 5,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798758000,
-        "tempC": 5,
-        "windKt": 6,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798759800,
-        "tempC": 5,
-        "windKt": 6,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798761600,
-        "tempC": 6,
-        "windKt": 10,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798763400,
-        "tempC": 5,
-        "windKt": 14,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798765200,
-        "tempC": 5,
-        "windKt": 14,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798767000,
-        "tempC": 4,
-        "windKt": 12,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798768800,
-        "tempC": 3,
+        "t": 1798788600,
+        "tempC": 0,
         "windKt": 7,
-        "qnhHpa": 1000
+        "qnhHpa": 999
       },
       {
-        "t": 1798770600,
-        "tempC": 3,
-        "windKt": 8,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798772400,
-        "tempC": 3,
-        "windKt": 6,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798774200,
-        "tempC": 3,
-        "windKt": 4,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798776000,
-        "tempC": 2,
-        "windKt": 5,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798777800,
-        "tempC": 2,
-        "windKt": 4,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798779600,
-        "tempC": 2,
-        "windKt": 4,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798781400,
+        "t": 1798790400,
         "tempC": 1,
-        "windKt": 4,
-        "qnhHpa": 1000
+        "windKt": 7,
+        "qnhHpa": 999
       },
       {
-        "t": 1798783200,
-        "tempC": 2,
-        "windKt": 5,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798785000,
+        "t": 1798792200,
         "tempC": 2,
         "windKt": 7,
-        "qnhHpa": 1001
+        "qnhHpa": 999
       },
       {
-        "t": 1798786800,
+        "t": 1798794000,
         "tempC": 2,
         "windKt": 8,
-        "qnhHpa": 1001
-      }
-    ],
-    "EPSC": [
-      {
-        "t": 1798740000,
-        "tempC": 6,
-        "windKt": 9,
-        "qnhHpa": 993
+        "qnhHpa": 999
       },
       {
-        "t": 1798741800,
-        "tempC": 4,
-        "windKt": 14,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798743600,
-        "tempC": 3,
-        "windKt": 10,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798745400,
-        "tempC": 3,
-        "windKt": 6,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798747200,
-        "tempC": 3,
-        "windKt": 6,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798749000,
-        "tempC": 3,
-        "windKt": 7,
-        "qnhHpa": 995
-      },
-      {
-        "t": 1798750800,
-        "tempC": 3,
-        "windKt": 6,
-        "qnhHpa": 995
-      },
-      {
-        "t": 1798752600,
-        "tempC": 3,
-        "windKt": 5,
-        "qnhHpa": 995
-      },
-      {
-        "t": 1798754400,
-        "tempC": 2,
-        "windKt": 5,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798756200,
-        "tempC": 2,
-        "windKt": 7,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798758000,
-        "tempC": 2,
-        "windKt": 7,
-        "qnhHpa": 995
-      },
-      {
-        "t": 1798759800,
-        "tempC": 2,
-        "windKt": 6,
-        "qnhHpa": 995
-      },
-      {
-        "t": 1798761600,
-        "tempC": 2,
-        "windKt": 6,
-        "qnhHpa": 995
-      },
-      {
-        "t": 1798763400,
-        "tempC": 2,
-        "windKt": 7,
-        "qnhHpa": 995
-      },
-      {
-        "t": 1798765200,
+        "t": 1798795800,
         "tempC": 2,
         "windKt": 8,
-        "qnhHpa": 994
+        "qnhHpa": 999
       },
       {
-        "t": 1798767000,
-        "tempC": 2,
-        "windKt": 9,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798768800,
-        "tempC": 3,
-        "windKt": 9,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798770600,
-        "tempC": 3,
-        "windKt": 8,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798772400,
-        "tempC": 2,
-        "windKt": 9,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798774200,
-        "tempC": 3,
-        "windKt": 8,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798776000,
+        "t": 1798797600,
         "tempC": 4,
         "windKt": 10,
-        "qnhHpa": 994
+        "qnhHpa": 999
       },
       {
-        "t": 1798777800,
+        "t": 1798799400,
         "tempC": 4,
-        "windKt": 10,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798779600,
-        "tempC": 3,
-        "windKt": 8,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798781400,
-        "tempC": 3,
-        "windKt": 8,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798783200,
-        "tempC": 3,
-        "windKt": 8,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798785000,
-        "tempC": 4,
-        "windKt": 10,
-        "qnhHpa": 994
-      },
-      {
-        "t": 1798786800,
-        "tempC": 4,
-        "windKt": 10,
-        "qnhHpa": 994
-      }
-    ],
-    "EPRA": [
-      {
-        "t": 1798738200,
-        "tempC": 6,
-        "windKt": 6,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798740000,
-        "tempC": 6,
-        "windKt": 5,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798741800,
-        "tempC": 6,
-        "windKt": 6,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798743600,
-        "tempC": 6,
-        "windKt": 7,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798745400,
-        "tempC": 5,
-        "windKt": 6,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798747200,
-        "tempC": 5,
-        "windKt": 6,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798749000,
-        "tempC": 5,
-        "windKt": 3,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798750800,
-        "tempC": 5,
-        "windKt": 1,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798752600,
-        "tempC": 5,
-        "windKt": 3,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798754400,
-        "tempC": 5,
-        "windKt": 4,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798756200,
-        "tempC": 5,
-        "windKt": 3,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798758000,
-        "tempC": 5,
-        "windKt": 7,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798759800,
-        "tempC": 5,
-        "windKt": 6,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798761600,
-        "tempC": 5,
-        "windKt": 6,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798763400,
-        "tempC": 5,
-        "windKt": 8,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798765200,
-        "tempC": 5,
-        "windKt": 8,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798767000,
-        "tempC": 5,
-        "windKt": 8,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798768800,
-        "tempC": 5,
-        "windKt": 9,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798770600,
-        "tempC": 5,
-        "windKt": 8,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798772400,
-        "tempC": 5,
-        "windKt": 9,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798774200,
-        "tempC": 5,
-        "windKt": 13,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798776000,
-        "tempC": 5,
-        "windKt": 11,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798777800,
-        "tempC": 4,
-        "windKt": 9,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798779600,
-        "tempC": 4,
-        "windKt": 8,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798781400,
-        "tempC": 4,
-        "windKt": 8,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798783200,
-        "tempC": 3,
-        "windKt": 6,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798785000,
-        "tempC": 2,
-        "windKt": 6,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798786800,
-        "tempC": 2,
-        "windKt": 5,
-        "qnhHpa": 1002
-      }
-    ],
-    "EPMO": [
-      {
-        "t": 1798740000,
-        "tempC": 7,
-        "windKt": 5,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798741800,
-        "tempC": 7,
-        "windKt": 6,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798743600,
-        "tempC": 7,
-        "windKt": 5,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798745400,
-        "tempC": 7,
-        "windKt": 6,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798747200,
-        "tempC": 6,
-        "windKt": 6,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798749000,
-        "tempC": 6,
-        "windKt": 5,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798750800,
-        "tempC": 6,
-        "windKt": 6,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798752600,
-        "tempC": 6,
-        "windKt": 6,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798754400,
-        "tempC": 6,
-        "windKt": 6,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798756200,
-        "tempC": 6,
-        "windKt": 7,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798758000,
-        "tempC": 6,
-        "windKt": 6,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798759800,
-        "tempC": 6,
-        "windKt": 5,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798761600,
-        "tempC": 6,
-        "windKt": 7,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798763400,
-        "tempC": 6,
-        "windKt": 7,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798765200,
-        "tempC": 6,
-        "windKt": 6,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798767000,
-        "tempC": 6,
-        "windKt": 6,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798768800,
-        "tempC": 6,
-        "windKt": 9,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798770600,
-        "tempC": 6,
         "windKt": 11,
         "qnhHpa": 999
       },
       {
-        "t": 1798772400,
+        "t": 1798801200,
+        "tempC": 4,
+        "windKt": 10,
+        "qnhHpa": 999
+      },
+      {
+        "t": 1798803000,
+        "tempC": 5,
+        "windKt": 10,
+        "qnhHpa": 999
+      },
+      {
+        "t": 1798804800,
+        "tempC": 5,
+        "windKt": 9,
+        "qnhHpa": 999
+      },
+      {
+        "t": 1798806600,
+        "tempC": 5,
+        "windKt": 11,
+        "qnhHpa": 999
+      },
+      {
+        "t": 1798808400,
         "tempC": 5,
         "windKt": 12,
         "qnhHpa": 999
       },
       {
-        "t": 1798774200,
-        "tempC": 4,
-        "windKt": 11,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798776000,
-        "tempC": 4,
-        "windKt": 9,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798777800,
-        "tempC": 4,
-        "windKt": 8,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798779600,
-        "tempC": 3,
-        "windKt": 9,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798781400,
-        "tempC": 3,
-        "windKt": 8,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798783200,
-        "tempC": 3,
-        "windKt": 8,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798785000,
-        "tempC": 2,
-        "windKt": 7,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798786800,
-        "tempC": 2,
-        "windKt": 6,
-        "qnhHpa": 1000
-      }
-    ],
-    "EPZG": [
-      {
-        "t": 1798740000,
-        "tempC": 7,
-        "windKt": 6,
-        "qnhHpa": 996
-      },
-      {
-        "t": 1798741800,
-        "tempC": 7,
-        "windKt": 5,
-        "qnhHpa": 996
-      },
-      {
-        "t": 1798743600,
-        "tempC": 7,
-        "windKt": 10,
-        "qnhHpa": 996
-      },
-      {
-        "t": 1798745400,
-        "tempC": 5,
-        "windKt": 14,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798747200,
-        "tempC": 5,
-        "windKt": 10,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798749000,
-        "tempC": 4,
-        "windKt": 9,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798750800,
-        "tempC": 3,
-        "windKt": 6,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798776000,
-        "tempC": 4,
-        "windKt": 7,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798777800,
-        "tempC": 3,
-        "windKt": 7,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798779600,
-        "tempC": 4,
-        "windKt": 11,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798781400,
-        "tempC": 4,
-        "windKt": 12,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798783200,
-        "tempC": 4,
-        "windKt": 7,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798785000,
-        "tempC": 3,
-        "windKt": 6,
-        "qnhHpa": 998
-      },
-      {
-        "t": 1798786800,
-        "tempC": 3,
-        "windKt": 7,
-        "qnhHpa": 998
-      }
-    ],
-    "EPLB": [
-      {
-        "t": 1798738200,
-        "tempC": 6,
-        "windKt": 8,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798740000,
-        "tempC": 6,
-        "windKt": 8,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798741800,
-        "tempC": 6,
-        "windKt": 7,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798743600,
-        "tempC": 6,
-        "windKt": 6,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798745400,
-        "tempC": 7,
-        "windKt": 8,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798747200,
-        "tempC": 6,
-        "windKt": 10,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798749000,
-        "tempC": 7,
-        "windKt": 5,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798750800,
-        "tempC": 6,
-        "windKt": 6,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798752600,
-        "tempC": 7,
-        "windKt": 5,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798754400,
-        "tempC": 6,
-        "windKt": 5,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798756200,
-        "tempC": 6,
-        "windKt": 5,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798758000,
-        "tempC": 6,
-        "windKt": 5,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798759800,
-        "tempC": 6,
-        "windKt": 5,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798761600,
-        "tempC": 7,
-        "windKt": 7,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798763400,
-        "tempC": 7,
-        "windKt": 8,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798765200,
-        "tempC": 8,
-        "windKt": 11,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798767000,
-        "tempC": 7,
-        "windKt": 10,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798768800,
-        "tempC": 6,
-        "windKt": 14,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798770600,
-        "tempC": 6,
-        "windKt": 13,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798772400,
-        "tempC": 5,
-        "windKt": 12,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798774200,
-        "tempC": 5,
-        "windKt": 8,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798776000,
-        "tempC": 5,
-        "windKt": 9,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798777800,
-        "tempC": 5,
-        "windKt": 11,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798779600,
-        "tempC": 5,
-        "windKt": 8,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798781400,
-        "tempC": 5,
-        "windKt": 10,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798783200,
-        "tempC": 5,
-        "windKt": 8,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798785000,
-        "tempC": 5,
-        "windKt": 6,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798786800,
-        "tempC": 4,
-        "windKt": 9,
-        "qnhHpa": 1003
-      }
-    ],
-    "EPKT": [
-      {
-        "t": 1798738200,
-        "tempC": 6,
-        "windKt": 3,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798740000,
-        "tempC": 6,
-        "windKt": 3,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798741800,
-        "tempC": 5,
-        "windKt": 6,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798743600,
-        "tempC": 5,
-        "windKt": 7,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798745400,
+        "t": 1798810200,
         "tempC": 4,
         "windKt": 10,
         "qnhHpa": 999
       },
       {
-        "t": 1798747200,
+        "t": 1798812000,
         "tempC": 4,
         "windKt": 10,
-        "qnhHpa": 999
+        "qnhHpa": 998
       },
       {
-        "t": 1798749000,
+        "t": 1798813800,
+        "tempC": 3,
+        "windKt": 7,
+        "qnhHpa": 998
+      },
+      {
+        "t": 1798815600,
         "tempC": 4,
         "windKt": 7,
-        "qnhHpa": 999
+        "qnhHpa": 998
       },
       {
-        "t": 1798750800,
+        "t": 1798817400,
         "tempC": 4,
         "windKt": 9,
-        "qnhHpa": 1000
+        "qnhHpa": 998
       },
       {
-        "t": 1798752600,
-        "tempC": 4,
-        "windKt": 9,
-        "qnhHpa": 1000
+        "t": 1798819200,
+        "tempC": 3,
+        "windKt": 10,
+        "qnhHpa": 998
       },
       {
-        "t": 1798754400,
-        "tempC": 4,
+        "t": 1798821000,
+        "tempC": 2,
+        "windKt": 8,
+        "qnhHpa": 998
+      },
+      {
+        "t": 1798822800,
+        "tempC": 2,
         "windKt": 7,
-        "qnhHpa": 1000
+        "qnhHpa": 998
       },
       {
-        "t": 1798756200,
-        "tempC": 4,
-        "windKt": 8,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798758000,
-        "tempC": 4,
-        "windKt": 10,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798759800,
-        "tempC": 5,
-        "windKt": 8,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798761600,
-        "tempC": 5,
-        "windKt": 9,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798763400,
-        "tempC": 5,
-        "windKt": 13,
-        "qnhHpa": 1001
-      },
-      {
-        "t": 1798765200,
+        "t": 1798824600,
         "tempC": 3,
-        "windKt": 11,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798767000,
-        "tempC": 3,
-        "windKt": 12,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798768800,
-        "tempC": 3,
-        "windKt": 6,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798770600,
-        "tempC": 3,
-        "windKt": 5,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798772400,
-        "tempC": 2,
-        "windKt": 5,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798774200,
-        "tempC": 3,
-        "windKt": 6,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798776000,
-        "tempC": 2,
         "windKt": 9,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798777800,
-        "tempC": 2,
-        "windKt": 9,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798779600,
-        "tempC": 2,
-        "windKt": 9,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798781400,
-        "tempC": 2,
-        "windKt": 8,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798783200,
-        "tempC": 2,
-        "windKt": 9,
-        "qnhHpa": 1002
-      },
-      {
-        "t": 1798785000,
-        "tempC": 2,
-        "windKt": 9,
-        "qnhHpa": 1003
-      },
-      {
-        "t": 1798786800,
-        "tempC": 1,
-        "windKt": 10,
-        "qnhHpa": 1003
+        "qnhHpa": 998
       }
     ],
     "EPBY": [
       {
-        "t": 1798740000,
-        "tempC": 6,
-        "windKt": 7,
-        "qnhHpa": 996
-      },
-      {
-        "t": 1798741800,
-        "tempC": 6,
-        "windKt": 5,
-        "qnhHpa": 996
-      },
-      {
-        "t": 1798743600,
-        "tempC": 5,
-        "windKt": 5,
-        "qnhHpa": 996
-      },
-      {
-        "t": 1798745400,
-        "tempC": 6,
-        "windKt": 5,
-        "qnhHpa": 996
-      },
-      {
-        "t": 1798747200,
-        "tempC": 6,
-        "windKt": 6,
-        "qnhHpa": 996
-      },
-      {
-        "t": 1798749000,
-        "tempC": 6,
-        "windKt": 7,
-        "qnhHpa": 995
-      },
-      {
-        "t": 1798750800,
-        "tempC": 6,
-        "windKt": 8,
-        "qnhHpa": 995
-      },
-      {
-        "t": 1798752600,
-        "tempC": 6,
-        "windKt": 9,
-        "qnhHpa": 996
-      },
-      {
-        "t": 1798754400,
-        "tempC": 6,
-        "windKt": 11,
-        "qnhHpa": 996
-      },
-      {
-        "t": 1798756200,
-        "tempC": 5,
-        "windKt": 16,
-        "qnhHpa": 996
-      },
-      {
-        "t": 1798758000,
-        "tempC": 5,
-        "windKt": 14,
-        "qnhHpa": 996
-      },
-      {
-        "t": 1798759800,
-        "tempC": 5,
-        "windKt": 11,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798761600,
-        "tempC": 4,
-        "windKt": 12,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798763400,
-        "tempC": 4,
-        "windKt": 13,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798765200,
-        "tempC": 3,
-        "windKt": 9,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798767000,
-        "tempC": 2,
-        "windKt": 9,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798768800,
-        "tempC": 2,
-        "windKt": 6,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798770600,
-        "tempC": 2,
-        "windKt": 5,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798772400,
-        "tempC": 1,
-        "windKt": 5,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798774200,
-        "tempC": 2,
-        "windKt": 7,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798776000,
-        "tempC": 1,
-        "windKt": 6,
-        "qnhHpa": 997
-      },
-      {
-        "t": 1798777800,
-        "tempC": 2,
-        "windKt": 8,
-        "qnhHpa": 997
-      },
-      {
         "t": 1798779600,
         "tempC": 3,
         "windKt": 10,
@@ -2261,176 +1661,776 @@
         "tempC": 3,
         "windKt": 9,
         "qnhHpa": 998
-      }
-    ],
-    "EPPO": [
-      {
-        "t": 1798738200,
-        "tempC": 7,
-        "windKt": 5,
-        "qnhHpa": 997
       },
       {
-        "t": 1798740000,
-        "tempC": 7,
-        "windKt": 6,
-        "qnhHpa": 997
+        "t": 1798788600,
+        "tempC": 3,
+        "windKt": 11,
+        "qnhHpa": 998
       },
       {
-        "t": 1798741800,
-        "tempC": 7,
-        "windKt": 6,
-        "qnhHpa": 997
+        "t": 1798790400,
+        "tempC": 3,
+        "windKt": 12,
+        "qnhHpa": 998
       },
       {
-        "t": 1798743600,
-        "tempC": 6,
-        "windKt": 6,
-        "qnhHpa": 997
+        "t": 1798792200,
+        "tempC": 4,
+        "windKt": 11,
+        "qnhHpa": 998
       },
       {
-        "t": 1798745400,
-        "tempC": 7,
-        "windKt": 7,
-        "qnhHpa": 997
+        "t": 1798794000,
+        "tempC": 4,
+        "windKt": 12,
+        "qnhHpa": 998
       },
       {
-        "t": 1798747200,
-        "tempC": 7,
-        "windKt": 10,
-        "qnhHpa": 997
+        "t": 1798795800,
+        "tempC": 5,
+        "windKt": 16,
+        "qnhHpa": 998
       },
       {
-        "t": 1798749000,
+        "t": 1798797600,
+        "tempC": 5,
+        "windKt": 15,
+        "qnhHpa": 998
+      },
+      {
+        "t": 1798799400,
         "tempC": 6,
         "windKt": 17,
         "qnhHpa": 998
       },
       {
-        "t": 1798750800,
-        "tempC": 5,
-        "windKt": 11,
-        "qnhHpa": 998
+        "t": 1798801200,
+        "tempC": 6,
+        "windKt": 18,
+        "qnhHpa": 997
       },
       {
-        "t": 1798752600,
-        "tempC": 4,
+        "t": 1798803000,
+        "tempC": 6,
+        "windKt": 16,
+        "qnhHpa": 997
+      },
+      {
+        "t": 1798804800,
+        "tempC": 6,
+        "windKt": 14,
+        "qnhHpa": 997
+      },
+      {
+        "t": 1798806600,
+        "tempC": 6,
+        "windKt": 15,
+        "qnhHpa": 997
+      },
+      {
+        "t": 1798808400,
+        "tempC": 6,
+        "windKt": 14,
+        "qnhHpa": 997
+      },
+      {
+        "t": 1798810200,
+        "tempC": 6,
         "windKt": 10,
-        "qnhHpa": 999
+        "qnhHpa": 997
       },
       {
-        "t": 1798754400,
+        "t": 1798812000,
+        "tempC": 5,
+        "windKt": 10,
+        "qnhHpa": 997
+      },
+      {
+        "t": 1798813800,
+        "tempC": 5,
+        "windKt": 8,
+        "qnhHpa": 997
+      },
+      {
+        "t": 1798815600,
         "tempC": 4,
         "windKt": 7,
-        "qnhHpa": 999
+        "qnhHpa": 997
       },
       {
-        "t": 1798756200,
+        "t": 1798817400,
         "tempC": 4,
         "windKt": 8,
-        "qnhHpa": 999
+        "qnhHpa": 996
       },
       {
-        "t": 1798758000,
+        "t": 1798819200,
         "tempC": 4,
-        "windKt": 7,
-        "qnhHpa": 999
+        "windKt": 9,
+        "qnhHpa": 996
       },
       {
-        "t": 1798759800,
+        "t": 1798821000,
         "tempC": 3,
-        "windKt": 7,
-        "qnhHpa": 1000
+        "windKt": 5,
+        "qnhHpa": 996
       },
       {
-        "t": 1798761600,
-        "tempC": 3,
-        "windKt": 7,
-        "qnhHpa": 999
+        "t": 1798822800,
+        "tempC": 2,
+        "windKt": 5,
+        "qnhHpa": 996
       },
       {
-        "t": 1798763400,
-        "tempC": 3,
-        "windKt": 8,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798765200,
-        "tempC": 3,
-        "windKt": 8,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798767000,
-        "tempC": 3,
-        "windKt": 7,
-        "qnhHpa": 1000
-      },
-      {
-        "t": 1798768800,
-        "tempC": 3,
+        "t": 1798824600,
+        "tempC": 2,
         "windKt": 6,
-        "qnhHpa": 1000
-      },
+        "qnhHpa": 995
+      }
+    ],
+    "EPLL": [
       {
-        "t": 1798770600,
-        "tempC": 3,
-        "windKt": 8,
-        "qnhHpa": 999
-      },
-      {
-        "t": 1798772400,
-        "tempC": 3,
+        "t": 1798779600,
+        "tempC": 2,
         "windKt": 4,
         "qnhHpa": 1000
       },
       {
-        "t": 1798774200,
-        "tempC": 4,
+        "t": 1798781400,
+        "tempC": 1,
+        "windKt": 4,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798783200,
+        "tempC": 2,
+        "windKt": 5,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798785000,
+        "tempC": 2,
+        "windKt": 7,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798786800,
+        "tempC": 2,
         "windKt": 8,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798788600,
+        "tempC": 2,
+        "windKt": 7,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798790400,
+        "tempC": 3,
+        "windKt": 6,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798792200,
+        "tempC": 3,
+        "windKt": 8,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798794000,
+        "tempC": 3,
+        "windKt": 9,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798795800,
+        "tempC": 4,
+        "windKt": 9,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798797600,
+        "tempC": 5,
+        "windKt": 10,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798799400,
+        "tempC": 5,
+        "windKt": 10,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798801200,
+        "tempC": 5,
+        "windKt": 10,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798803000,
+        "tempC": 5,
+        "windKt": 12,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798804800,
+        "tempC": 5,
+        "windKt": 9,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798806600,
+        "tempC": 6,
+        "windKt": 10,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798808400,
+        "tempC": 5,
+        "windKt": 8,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798810200,
+        "tempC": 5,
+        "windKt": 6,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798812000,
+        "tempC": 5,
+        "windKt": 6,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798813800,
+        "tempC": 5,
+        "windKt": 6,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798815600,
+        "tempC": 4,
+        "windKt": 5,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798817400,
+        "tempC": 4,
+        "windKt": 5,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798819200,
+        "tempC": 4,
+        "windKt": 5,
         "qnhHpa": 999
       },
       {
-        "t": 1798776000,
+        "t": 1798821000,
         "tempC": 4,
-        "windKt": 10,
+        "windKt": 5,
         "qnhHpa": 999
       },
+      {
+        "t": 1798822800,
+        "tempC": 4,
+        "windKt": 4,
+        "qnhHpa": 998
+      },
+      {
+        "t": 1798824600,
+        "tempC": 3,
+        "windKt": 6,
+        "qnhHpa": 998
+      }
+    ],
+    "EPGD": [
+      {
+        "t": 1798779600,
+        "tempC": 2,
+        "windKt": 9,
+        "qnhHpa": 994
+      },
+      {
+        "t": 1798781400,
+        "tempC": 2,
+        "windKt": 8,
+        "qnhHpa": 994
+      },
+      {
+        "t": 1798783200,
+        "tempC": 2,
+        "windKt": 7,
+        "qnhHpa": 994
+      },
+      {
+        "t": 1798785000,
+        "tempC": 2,
+        "windKt": 9,
+        "qnhHpa": 994
+      },
+      {
+        "t": 1798786800,
+        "tempC": 2,
+        "windKt": 10,
+        "qnhHpa": 994
+      },
+      {
+        "t": 1798788600,
+        "tempC": 2,
+        "windKt": 9,
+        "qnhHpa": 995
+      },
+      {
+        "t": 1798790400,
+        "tempC": 2,
+        "windKt": 11,
+        "qnhHpa": 995
+      },
+      {
+        "t": 1798792200,
+        "tempC": 3,
+        "windKt": 12,
+        "qnhHpa": 995
+      },
+      {
+        "t": 1798794000,
+        "tempC": 3,
+        "windKt": 12,
+        "qnhHpa": 995
+      },
+      {
+        "t": 1798795800,
+        "tempC": 3,
+        "windKt": 12,
+        "qnhHpa": 995
+      },
+      {
+        "t": 1798797600,
+        "tempC": 3,
+        "windKt": 13,
+        "qnhHpa": 995
+      },
+      {
+        "t": 1798799400,
+        "tempC": 3,
+        "windKt": 12,
+        "qnhHpa": 995
+      },
+      {
+        "t": 1798801200,
+        "tempC": 4,
+        "windKt": 14,
+        "qnhHpa": 994
+      },
+      {
+        "t": 1798803000,
+        "tempC": 4,
+        "windKt": 14,
+        "qnhHpa": 994
+      },
+      {
+        "t": 1798804800,
+        "tempC": 4,
+        "windKt": 14,
+        "qnhHpa": 994
+      },
+      {
+        "t": 1798806600,
+        "tempC": 4,
+        "windKt": 14,
+        "qnhHpa": 994
+      },
+      {
+        "t": 1798808400,
+        "tempC": 4,
+        "windKt": 12,
+        "qnhHpa": 994
+      },
+      {
+        "t": 1798810200,
+        "tempC": 4,
+        "windKt": 12,
+        "qnhHpa": 994
+      },
+      {
+        "t": 1798812000,
+        "tempC": 4,
+        "windKt": 11,
+        "qnhHpa": 995
+      },
+      {
+        "t": 1798813800,
+        "tempC": 4,
+        "windKt": 11,
+        "qnhHpa": 994
+      },
+      {
+        "t": 1798815600,
+        "tempC": 4,
+        "windKt": 11,
+        "qnhHpa": 995
+      },
+      {
+        "t": 1798817400,
+        "tempC": 4,
+        "windKt": 9,
+        "qnhHpa": 995
+      },
+      {
+        "t": 1798819200,
+        "tempC": 4,
+        "windKt": 9,
+        "qnhHpa": 995
+      },
+      {
+        "t": 1798821000,
+        "tempC": 4,
+        "windKt": 8,
+        "qnhHpa": 994
+      },
+      {
+        "t": 1798822800,
+        "tempC": 3,
+        "windKt": 8,
+        "qnhHpa": 994
+      },
+      {
+        "t": 1798824600,
+        "tempC": 3,
+        "windKt": 7,
+        "qnhHpa": 994
+      }
+    ],
+    "EPKK": [
       {
         "t": 1798777800,
         "tempC": 4,
-        "windKt": 7,
-        "qnhHpa": 999
+        "windKt": 6,
+        "qnhHpa": 1003
       },
       {
         "t": 1798779600,
         "tempC": 4,
-        "windKt": 11,
-        "qnhHpa": 999
+        "windKt": 5,
+        "qnhHpa": 1003
       },
       {
         "t": 1798781400,
         "tempC": 3,
-        "windKt": 10,
-        "qnhHpa": 999
+        "windKt": 4,
+        "qnhHpa": 1003
       },
       {
         "t": 1798783200,
-        "tempC": 3,
-        "windKt": 14,
-        "qnhHpa": 999
+        "tempC": 2,
+        "windKt": 5,
+        "qnhHpa": 1003
       },
       {
         "t": 1798785000,
+        "tempC": 1,
+        "windKt": 5,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798786800,
+        "tempC": 2,
+        "windKt": 4,
+        "qnhHpa": 1004
+      },
+      {
+        "t": 1798788600,
+        "tempC": 2,
+        "windKt": 3,
+        "qnhHpa": 1004
+      },
+      {
+        "t": 1798790400,
+        "tempC": 2,
+        "windKt": 5,
+        "qnhHpa": 1004
+      },
+      {
+        "t": 1798792200,
         "tempC": 3,
+        "windKt": 5,
+        "qnhHpa": 1004
+      },
+      {
+        "t": 1798794000,
+        "tempC": 3,
+        "windKt": 4,
+        "qnhHpa": 1005
+      },
+      {
+        "t": 1798795800,
+        "tempC": 4,
+        "windKt": 4,
+        "qnhHpa": 1005
+      },
+      {
+        "t": 1798797600,
+        "tempC": 4,
+        "windKt": 6,
+        "qnhHpa": 1004
+      },
+      {
+        "t": 1798799400,
+        "tempC": 5,
         "windKt": 8,
-        "qnhHpa": 1000
+        "qnhHpa": 1004
+      },
+      {
+        "t": 1798801200,
+        "tempC": 5,
+        "windKt": 8,
+        "qnhHpa": 1004
+      },
+      {
+        "t": 1798803000,
+        "tempC": 6,
+        "windKt": 8,
+        "qnhHpa": 1004
+      },
+      {
+        "t": 1798804800,
+        "tempC": 6,
+        "windKt": 13,
+        "qnhHpa": 1004
+      },
+      {
+        "t": 1798806600,
+        "tempC": 6,
+        "windKt": 12,
+        "qnhHpa": 1004
+      },
+      {
+        "t": 1798808400,
+        "tempC": 6,
+        "windKt": 7,
+        "qnhHpa": 1004
+      },
+      {
+        "t": 1798810200,
+        "tempC": 6,
+        "windKt": 7,
+        "qnhHpa": 1004
+      },
+      {
+        "t": 1798812000,
+        "tempC": 5,
+        "windKt": 7,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798813800,
+        "tempC": 6,
+        "windKt": 6,
+        "qnhHpa": 1003
+      },
+      {
+        "t": 1798815600,
+        "tempC": 5,
+        "windKt": 6,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798817400,
+        "tempC": 4,
+        "windKt": 6,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798819200,
+        "tempC": 4,
+        "windKt": 2,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798821000,
+        "tempC": 3,
+        "windKt": 3,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798822800,
+        "tempC": 1,
+        "windKt": 3,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798824600,
+        "tempC": 2,
+        "windKt": 3,
+        "qnhHpa": 1001
+      }
+    ],
+    "EPWR": [
+      {
+        "t": 1798777800,
+        "tempC": 4,
+        "windKt": 9,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798779600,
+        "tempC": 4,
+        "windKt": 9,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798781400,
+        "tempC": 4,
+        "windKt": 9,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798783200,
+        "tempC": 4,
+        "windKt": 9,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798785000,
+        "tempC": 4,
+        "windKt": 10,
+        "qnhHpa": 1001
       },
       {
         "t": 1798786800,
         "tempC": 3,
         "windKt": 9,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798788600,
+        "tempC": 3,
+        "windKt": 8,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798790400,
+        "tempC": 4,
+        "windKt": 10,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798792200,
+        "tempC": 4,
+        "windKt": 10,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798794000,
+        "tempC": 5,
+        "windKt": 11,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798795800,
+        "tempC": 5,
+        "windKt": 11,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798797600,
+        "tempC": 6,
+        "windKt": 11,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798799400,
+        "tempC": 6,
+        "windKt": 11,
+        "qnhHpa": 1002
+      },
+      {
+        "t": 1798801200,
+        "tempC": 7,
+        "windKt": 14,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798803000,
+        "tempC": 7,
+        "windKt": 15,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798804800,
+        "tempC": 6,
+        "windKt": 13,
+        "qnhHpa": 1001
+      },
+      {
+        "t": 1798806600,
+        "tempC": 7,
+        "windKt": 13,
         "qnhHpa": 1000
+      },
+      {
+        "t": 1798808400,
+        "tempC": 7,
+        "windKt": 11,
+        "qnhHpa": 1000
+      },
+      {
+        "t": 1798810200,
+        "tempC": 7,
+        "windKt": 8,
+        "qnhHpa": 999
+      },
+      {
+        "t": 1798812000,
+        "tempC": 6,
+        "windKt": 10,
+        "qnhHpa": 999
+      },
+      {
+        "t": 1798813800,
+        "tempC": 6,
+        "windKt": 8,
+        "qnhHpa": 999
+      },
+      {
+        "t": 1798815600,
+        "tempC": 5,
+        "windKt": 8,
+        "qnhHpa": 998
+      },
+      {
+        "t": 1798817400,
+        "tempC": 5,
+        "windKt": 6,
+        "qnhHpa": 998
+      },
+      {
+        "t": 1798819200,
+        "tempC": 4,
+        "windKt": 8,
+        "qnhHpa": 997
+      },
+      {
+        "t": 1798821000,
+        "tempC": 4,
+        "windKt": 9,
+        "qnhHpa": 997
+      },
+      {
+        "t": 1798822800,
+        "tempC": 5,
+        "windKt": 12,
+        "qnhHpa": 996
+      },
+      {
+        "t": 1798824600,
+        "tempC": 3,
+        "windKt": 11,
+        "qnhHpa": 995
       }
     ]
   }
