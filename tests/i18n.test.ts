@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import en from '../lang/en.json';
 import pl from '../lang/pl.json';
-import { GITHUB_SPONSORS_URL, PATRONITE_URL, RELATED_AIRWISE_URL } from '../src/lib/support';
+import { BUYCOFFEE_URL, GITHUB_SPONSORS_URL, RELATED_AIRWISE_URL } from '../src/lib/support';
 
 function placeholders(text: string): string[] {
   return [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort();
@@ -24,10 +24,10 @@ describe('Skyboard i18n and support invariants', () => {
     }
   });
 
-  it('links GitHub Sponsors, Airwise and keeps PATRONITE_URL constant', () => {
+  it('links GitHub Sponsors, Buy Coffee and Airwise', () => {
     expect(GITHUB_SPONSORS_URL).toBe('https://github.com/sponsors/dawidolko');
     expect(RELATED_AIRWISE_URL).toBe('https://airwise.dawidolko.pl');
-    expect(typeof PATRONITE_URL).toBe('string');
+    expect(BUYCOFFEE_URL).toBe('https://buycoffee.to/dawidolko');
   });
 });
 

@@ -1,6 +1,7 @@
 /*
- * Support page: GitHub Sponsors, Buy Coffee and (when configured) Patronite, what the support
- * pays for, and the statement that support never unlocks features or sells OpenSky data.
+ * Support page: GitHub Sponsors and Buy Coffee, what the support pays for,
+ * and the statement that support never unlocks features or sells OpenSky
+ * data.
  */
 import { Icon } from '../components/Icons';
 import { SupportIcon } from '../components/SupportIcon';
@@ -11,7 +12,6 @@ import {
   BUYCOFFEE_URL,
   GITHUB_REPO_URL,
   GITHUB_SPONSORS_URL,
-  PATRONITE_URL,
   RELATED_AIRWISE_URL,
 } from '../lib/support';
 
@@ -57,15 +57,6 @@ export function SupportPage() {
               {t(locale, 'support.buyCoffee')}
             </a>
           </div>
-          {PATRONITE_URL ? (
-            <div className="card">
-              <h3>Patronite</h3>
-              <p className="muted">{t(locale, 'support.patroniteText')}</p>
-              <a className="btn" href={PATRONITE_URL} rel="noopener noreferrer" target="_blank">
-                {t(locale, 'support.patronite')}
-              </a>
-            </div>
-          ) : null}
           <div className="card">
             <h3>{t(locale, 'support.freeWays')}</h3>
             <p className="muted">{t(locale, 'support.freeText')}</p>

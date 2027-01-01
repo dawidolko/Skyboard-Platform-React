@@ -18,7 +18,7 @@ Every source is open and keyless. Scheduled Node jobs fetch them every three hou
 
 ## Support placements
 
-- Links live in `src/lib/support.ts` (GitHub Sponsors, Buy Coffee, Patronite while empty stays hidden).
+- Links live in `src/lib/support.ts` (GitHub Sponsors, Buy Coffee).
 - Footer: `src/components/SupportLinks.tsx`, a block with both links as equal ghost buttons (`data-support="sponsors"` and `"coffee"`).
 - Header: `src/components/NavSupport.tsx`, a heart pill before the language link that opens a panel (Base UI popover) on mouse hover or a click; Escape and an outside click close it. From 900 to 1199 px it shows only the heart; below 900 px it hides and `MenuSupport` ends the menu drawer with both options.
 - Support page: GitHub Sponsors and Buy Coffee cards.

@@ -2,13 +2,23 @@
 
 Work list for any coding agent or person. Read `AGENTS.md`, the README, [architecture](architecture.md), [data sources](data-sources.md) and [roadmap](roadmap.md) first. Tick a task only after its check passes.
 
-## State (2026-12-02)
+## State (2026-12-31)
 
-v1.0.0-rc.1: routed bilingual site with English slugs, photographic hero with live METAR widgets, section sidebar with scroll-spy, pagination, map with click-to-load interactive view, charts with table alternatives, validated data jobs refreshed every three hours with a deploy trigger, keyless sources only (2026-12-03: the Worker was removed; OpenSky anonymous snapshot, TAF and Wikidata names added). Departure-board identity: Barlow Semi Condensed signs, board-black tables, flight-strip cards, 44 px controls. Live on `https://skyboard.dawidolko.pl`.
+Version 1.1.0, live at https://skyboard.dawidolko.pl. OurAirports, METAR and TAF of aviationweather.gov, the anonymous OpenSky snapshot and Wikidata names, all without a key, refreshed every three hours with a deploy after each change.
 
-Waiting for the owner: `PATRONITE_URL`, then the `custom:` entry in `.github/FUNDING.yml`. No keys are needed.
+Ideas: wind rose per runway, history of categories per airport once the snapshots have accumulated.
 
-Ideas: TAF forecasts for Polish airports, wind rose per runway, history of categories per airport once the snapshots have accumulated.
+Progress: 82% (14 of 17 tasks of this list are done, each counts as one).
+
+## Who can take what
+
+| Who                              | Open tasks | Start with                                                                 |
+| -------------------------------- | ---------- | -------------------------------------------------------------------------- |
+| An agent alone                   | 3          | Floating buttons on phones (1.1.1).<br>Terms of the sources.<br>npm audit. |
+| An agent, then a person reads it | 0          | nothing                                                                    |
+| Any person                       | 0          | nothing                                                                    |
+| The owner                        | 0          | nothing                                                                    |
+| The lawyer                       | 0          | nothing                                                                    |
 
 ## Rules
 
@@ -43,7 +53,7 @@ Ideas: TAF forecasts for Polish airports, wind rose per runway, history of categ
 ### 3. Support
 
 - [x] **GitHub Sponsors** link in the footer and in a Support section, PL and EN.
-- [ ] **Patronite.** Read from one `PATRONITE_URL` constant, hidden while empty. The owner gives the address; then add the `custom:` entry to `.github/FUNDING.yml`.
+- [x] **Patronite** (2026-12-31): the owner decided that GitHub Sponsors and Buy Coffee are enough; the empty address is gone from `src/lib/support.ts`, with its texts and links.
 
 ### 4. Publication
 
@@ -51,3 +61,9 @@ Ideas: TAF forecasts for Polish airports, wind rose per runway, history of categ
 - [x] **Go live.** Pages with the workflow source, custom domain `skyboard.dawidolko.pl`, HTTPS enforced, the live site checked.
 - [x] **README** in the ZbudujKompa shape with a banner and real screenshots; `.docs/` and `CHANGELOG.md` up to date.
 - [x] **Release.** Version bump, tag and GitHub release with user-facing notes.
+
+### Found on 2026-12-31
+
+- [ ] **Floating buttons on phones (1.1.1).** The branch `fix/float-buttons` (commit `7b6dd3a`, marked as work in progress) puts them in the right corner and slides them away; it has its test and no pull request. Run the gates, look at a phone width, merge. Who: agent.
+- [ ] **Terms of the sources.** `.docs/data-sources.md` asks for a new check of endpoints, limits, terms and attribution before v1.0.0, and 1.1.0 is out; the last one is from 2026-11-30. Who: agent.
+- [ ] **npm audit.** On 2026-12-31 it reports high or critical advisories in vitest, tinypool, ws and js-yaml. They belong to the build and test tools; `npm audit --omit=dev` is clean. Who: agent.
