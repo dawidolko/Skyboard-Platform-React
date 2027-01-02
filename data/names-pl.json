@@ -2,8 +2,8 @@
   "source": "Wikidata",
   "sourceUrl": "https://www.wikidata.org/",
   "licence": "CC0 1.0",
-  "updatedAt": "2027-01-01T23:53:53.074Z",
-  "count": 388,
+  "updatedAt": "2027-01-02T06:50:48.224Z",
+  "count": 387,
   "airports": {
     "BIAR": {
       "name": "Port lotniczy Akureyri",
@@ -1252,10 +1252,6 @@
     "LRIA": {
       "name": "Port lotniczy Jassy",
       "city": "Jassy"
-    },
-    "LROD": {
-      "name": "Port lotniczy Oradea",
-      "city": "Oradea"
     },
     "LROP": {
       "name": "Port lotniczy Bukareszt-Otopeni",
